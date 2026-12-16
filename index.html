@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hainburger Mülltour</title><style>*{box-sizing:border-box}body{margin:0;background:#18251e;color:white;font:14px system-ui}main{max-width:480px;margin:auto}header{text-align:center;padding:12px;font-size:25px}em{color:#dafa30}#stats{display:flex;justify-content:space-around;text-align:center;font-size:12px}#stats b{display:block;font-size:21px;color:#dafa30}canvas{width:100%;display:block}button{border:0;border-radius:10px;padding:15px;background:#dafa30;color:#233321;font:bold 16px system-ui}nav{display:flex;gap:8px;padding:10px}nav button{flex:1;background:#43564a;color:white;border:1px solid #718477;min-height:62px}nav #act{background:#dafa30;color:#243021}nav #act.horn-alert,nav #act[data-horn='true']{background:#e21c29!important;color:#fff!important;border:2px solid #ff9a9a!important;box-shadow:0 0 12px #ef233c88;font-weight:900}nav button:nth-child(2){flex:3}#msg{padding:12px;background:#344b38}#wrap{position:relative}#overlay{position:absolute;inset:0;background:#15291fee;display:grid;place-content:center;text-align:center;padding:22px;gap:12px}#stats #energy.low-energy{color:#ff4248;text-shadow:0 0 7px #ff3333,0 0 16px #ff1515;animation:energyAlert .85s ease-in-out infinite alternate}#energy.low-energy{border-radius:5px;background:#681a1f44}@keyframes energyAlert{from{opacity:.52;text-shadow:0 0 3px #ff3333}to{opacity:1;text-shadow:0 0 8px #ff3333,0 0 19px #ff1515}}@media(prefers-reduced-motion:reduce){#stats #energy.low-energy{animation:none}}#voicePanel{padding:10px;background:#304438;border-radius:8px}#voicePanel select{width:100%;padding:8px;margin:4px 0 8px;background:#e8eee8;color:#18251e}#voicePanel button{padding:8px;font-size:12px}nav.hornbar{padding:0 10px 4px;justify-content:center}nav #horn{flex:0 1 50%;min-height:44px;padding:8px;background:#d7a338;color:#242b24;border-color:#efc46a}nav #horn:disabled{opacity:.42}nav #actionSlot{flex:5;min-width:0;display:flex}nav #actionSlot #act{width:100%;flex:1}nav #taskChoice{display:flex;width:100%;gap:4px}nav #taskChoice[hidden],nav #act[hidden]{display:none!important}nav #taskChoice button{flex:1;min-width:0;padding:8px 3px;font-size:clamp(10px,2.8vw,14px);line-height:1.2;overflow-wrap:anywhere}nav #skipTask{background:#a63a36;color:white;border-color:#e6877e}nav #collectTask{background:#dafa30;color:#243021}nav #left,nav #right{flex:1;padding:10px 6px;min-width:36px}#stats #score.negative-score{color:#ff4248!important;text-shadow:0 0 6px #ff333377}nav #skipTask{background:#d92e35!important;color:#fff!important}nav #collectTask{background:#65bd49!important;color:#142514!important}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em><div style="font-size:11px">EDDIE & STALLI · V15.60 · WEB</div></header><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay"><h1>Hainburger Mülltour</h1><p>Vier Karten · 24 Mülleimer · Sperrmüll</p><button id="start">DIENST BEGINNEN</button></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav style="align-items:center;font-size:11px"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><button id="voices" style="display:block;margin:4px auto 10px;padding:7px 12px;font-size:12px;background:#43564a;color:white">Stimmen einstellen</button><div id="voicePanel" hidden></div></nav></main><script>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hainburger Mülltour</title><style>*{box-sizing:border-box}body{margin:0;background:#18251e;color:white;font:14px system-ui}main{max-width:480px;margin:auto}header{text-align:center;padding:12px;font-size:25px}em{color:#dafa30}#stats{display:flex;justify-content:space-around;text-align:center;font-size:12px}#stats b{display:block;font-size:21px;color:#dafa30}canvas{width:100%;display:block}button{border:0;border-radius:10px;padding:15px;background:#dafa30;color:#233321;font:bold 16px system-ui}nav{display:flex;gap:8px;padding:10px}nav button{flex:1;background:#43564a;color:white;border:1px solid #718477;min-height:62px}nav #act{background:#dafa30;color:#243021}nav #act.horn-alert,nav #act[data-horn='true']{background:#e21c29!important;color:#fff!important;border:2px solid #ff9a9a!important;box-shadow:0 0 12px #ef233c88;font-weight:900}nav button:nth-child(2){flex:3}#msg{padding:12px;background:#344b38}#wrap{position:relative}#overlay{position:absolute;inset:0;background:#15291fee;display:grid;place-content:center;text-align:center;padding:22px;gap:12px}#stats #energy.low-energy{color:#ff4248;text-shadow:0 0 7px #ff3333,0 0 16px #ff1515;animation:energyAlert .85s ease-in-out infinite alternate}#energy.low-energy{border-radius:5px;background:#681a1f44}@keyframes energyAlert{from{opacity:.52;text-shadow:0 0 3px #ff3333}to{opacity:1;text-shadow:0 0 8px #ff3333,0 0 19px #ff1515}}@media(prefers-reduced-motion:reduce){#stats #energy.low-energy{animation:none}}#voicePanel{padding:10px;background:#304438;border-radius:8px}#voicePanel select{width:100%;padding:8px;margin:4px 0 8px;background:#e8eee8;color:#18251e}#voicePanel button{padding:8px;font-size:12px}nav.hornbar{padding:0 10px 4px;justify-content:center}nav #horn{flex:0 1 50%;min-height:44px;padding:8px;background:#d7a338;color:#242b24;border-color:#efc46a}nav #horn:disabled{opacity:.42}nav #actionSlot{flex:5;min-width:0;display:flex}nav #actionSlot #act{width:100%;flex:1}nav #taskChoice{display:flex;width:100%;gap:4px}nav #taskChoice[hidden],nav #act[hidden]{display:none!important}nav #taskChoice button{flex:1;min-width:0;padding:8px 3px;font-size:clamp(10px,2.8vw,14px);line-height:1.2;overflow-wrap:anywhere}nav #skipTask{background:#a63a36;color:white;border-color:#e6877e}nav #collectTask{background:#dafa30;color:#243021}nav #left,nav #right{flex:1;padding:10px 6px;min-width:36px}#stats #score.negative-score{color:#ff4248!important;text-shadow:0 0 6px #ff333377}nav #skipTask{background:#d92e35!important;color:#fff!important}nav #collectTask{background:#65bd49!important;color:#142514!important}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em><div style="font-size:11px">EDDIE & STALLI · V15.61 · WEB</div></header><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay"><h1>Hainburger Mülltour</h1><p>Vier Karten · 24 Mülleimer · Sperrmüll</p><button id="start">DIENST BEGINNEN</button></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav style="align-items:center;font-size:11px"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><button id="voices" style="display:block;margin:4px auto 10px;padding:7px 12px;font-size:12px;background:#43564a;color:white">Stimmen einstellen</button><div id="voicePanel" hidden></div></nav></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false;let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Sack')?6:cargo.length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -107,8 +107,8 @@ q(7.7,-3.4,7.86,-.1,'#e1e2d9');
 // Satellite-inspired neighborhood: parallel residential streets, compact blocks,
 // detached homes and commercial lots. The landmark sites remain unobstructed.
 const districtLots=[];
-for(let d of [-1,1])for(let row=0;row<4;row++)for(let t=18;t<700;t+=10){
-let k=t*7+row*53+d*17,xx=d*(15+row*11+rnd(k)*2.1);
+for(let d of [-1,1])for(let row=0;row<6;row++)for(let t=18;t<700;t+=8){
+let k=t*7+row*53+d*17,xx=d*(15+row*10.8+rnd(k)*1.5);
 if(townCrossSide(t,d,5))continue;
 if(d===1&&t>435&&t<510)continue;
 if(d===-1&&t>530&&t<615)continue;
@@ -118,7 +118,7 @@ districtLots.push({t,x:xx,k,d,row});
 }
 function districtGround(){
 const quad=(x1,t1,x2,t2,c)=>Q([[x1,t1-pos],[x2,t1-pos],[x2,t2-pos],[x1,t2-pos]],c);
-for(let d of [-1,1])for(let offset of [23,45]){
+for(let d of [-1,1])for(let offset of [22.5,44.1,65.7]){
 for(let t=Math.max(0,Math.floor((pos-12)/8)*8);t<Math.min(700,pos+180);t+=8){
 if(t>=450&&t<=505||d===1&&t>=435&&t<510||d===-1&&t>530&&t<615)continue;
 quad(d*(offset-2.6),t,d*(offset+2.6),t+8,'#bbbcb0');
@@ -135,12 +135,12 @@ Q([[x-w*.72,z-1.3],[x+w*.72,z-1.3],[x+w*.72,z+dep+2],[x-w*.72,z+dep+2]],'#71934f
 if((t>365&&t<445&&d===-1)||(t>505&&t<550&&d===1&&row<2)){
 box(x,z,w+2,dep,3.8,'#c6c7bd','#899091','#a2aaa5');
 for(let j=0;j<3;j++){Q([[x-w*.4+j*w*.3,z-.02,.5],[x-w*.4+j*w*.3+.9,z-.02,.5],[x-w*.4+j*w*.3+.9,z-.02,2.4],[x-w*.4+j*w*.3,z-.02,2.4]],'#637984')}
-}else if(s>3.7&&row<2){townHouse(x,z,k,d)}
+}else if(s>3.1&&row<4){townHouse(x,z,k,d)}
 else{let H=2.7+rnd(k+1)*2.5;
 box(x,z,w,dep,H,['#e2d6c6','#c9beb0','#d3c4b8','#d8ddd1'][k%4<0?0:k%4],'#b4aea0','#b1a99a');
 if(k%4===0)box(x,z-.1,w+.25,dep+.2,.22,'#747d7c','#919996','#626d6d',H);else roof(x,z,w+.25,dep,H,1.3);
 }
-if(row<2&&s>5&&k%3===0)tree(x+d*2.7,z+dep+.5,k);
+if(row<3&&s>4&&k%3===0)tree(x+d*2.7,z+dep+.5,k);
 }
 function townHouse(x,z,i,d){
 if(z<0||z>160)return;
@@ -159,6 +159,30 @@ let xx=d>0?a-.025:b+.025;
 for(let v of [1.2,3.5]){Q([[xx,z+v-.4,y],[xx,z+v+.4,y],[xx,z+v+.4,y+.95],[xx,z+v-.4,y+.95]],'#75919b');seg([xx,z+v,y],[xx,z+v,y+.95],'#e8e7dc',.04)}
 }
 box(x,z-.07,.82,.08,1.65,'#59615d','#767d74','#494d48');
+let detail=P(x,z)[2];
+if(detail>3.5){
+// Window shutters, stone sills and individual flower boxes.
+for(let y of (type===3?[.9,2.7,4.45]:type===0?[1]:[.9,2.8]))for(let dx of [-w*.28,w*.28]){
+let u=x+dx;
+box(u,z-.09,.94,.18,.09,'#b3b0a7','#e4dfd1','#8f9289',y-.08);
+if(type===0||type===1||type===2){for(let q of [-1,1])box(u+q*.49,z-.05,.2,.08,1.04,'#69775e','#89937a','#4e5e49',y)}
+if(k%3===0&&detail>5){box(u,z-.22,.76,.26,.18,'#8a6045','#826c52','#664d3b',y-.04);for(let j=0;j<4;j++){let p=P(u-.27+j*.18,z-.27,y+.22);o(p[0],p[1],p[2]*.105,p[2]*.09,j%2?'#edb75c':'#bc5267')}}
+}
+// Door canopy, steps, downpipes and base trim.
+box(x,z-.46,1.12,.51,.10,'#777d79','#a1a39a','#666e66',1.85);
+box(x,z-.38,1.15,.42,.13,'#b6b5aa','#d4d3c7','#979b93');
+seg([a+.15,z-.12,.15],[a+.15,z-.12,H],'#68736e',.065);
+seg([a,z-.04,.25],[b,z-.04,.25],'#aaa79d',.13);
+if(type!==3&&type!==4){
+let ridge=type===0?1:1.55;
+box(x+w*.23,z+2.6,.38,.45,.65,'#8b6451','#b1a395','#76594a',H+ridge*.56);
+for(let f of [.33,.68]){let y=H+ridge*f;for(let q of [-1,1])seg([x+q*w*.5*(1-f),z-.13,y],[x+q*w*.5*(1-f),z+depth+.13,y],'#58463d',.033)}
+let u=x-.6;Q([[u-.4,z-.17,H+.12],[u+.4,z-.17,H+.12],[u+.4,z-.17,H+.67],[u-.4,z-.17,H+.67]],'#b9beb4');Q([[u-.29,z-.18,H+.2],[u+.29,z-.18,H+.2],[u+.29,z-.18,H+.58],[u-.29,z-.18,H+.58]],'#597987');
+if(k%5===0){for(let j=0;j<3;j++){let v=z+.7+j*1.12;Q([[a+.24,v,H+.25],[a+w*.32,v,H+ridge*.64],[a+w*.32,v+.96,H+ridge*.64],[a+.24,v+.96,H+.25]],'#354d65')}}
+}
+if(detail>5&&k%4===0){let xx=x+d*(w/2+1.15);Q([[xx-1,z-.5],[xx+1,z-.5],[xx+1,z+4],[xx-1,z+4]],'#b7b9af');car(xx,z+.1,['#aeb4b6','#395b77','#9b514c','#e7e6dc'][k%4]);}
+if(detail>5&&k%3===1){for(let j=0;j<4;j++)bush(x-w*.4+j*w*.25,z-.65,k+j);}
+}
 if(type===2){for(let dx of [-w*.48,0,w*.48])seg([x+dx,z-.05,0],[x+dx,z-.05,H],'#765843',.13);seg([a,z-.05,2.4],[b,z-.05,2.4],'#765843',.12)}
 if(type===3){box(x,z-.7,w-.5,.75,.13,'#b1b5b0','#d3d5cb','#8f9590',2.55);for(let dx=-w/2+.5;dx<w/2;dx+=.55)seg([x+dx,z-.7,2.68],[x+dx,z-.7,3.18],'#687471',.045);seg([a+.25,z-.7,3.18],[b-.25,z-.7,3.18],'#687471',.055)}
 if(type===4){box(x+d*2.7,z+.25,2.4,4,2.1,'#d3d1c5','#858e89','#b0b4a9');box(x+d*2.7,z+.21,2.05,.05,1.85,'#777e7a','#939a94','#626963')}
