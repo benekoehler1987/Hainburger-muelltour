@@ -29,7 +29,7 @@ nav#utility #pf{flex:1;text-align:center;white-space:nowrap}
 .opening-fallback{padding:14px}
 #stats{padding-top:7px;padding-bottom:8px}#stats span{flex:1;border-right:1px solid #52715c}#stats span:last-child{border:0}
 header{font-weight:750;background:#09251a}
-#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 57</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 58</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false,routeIndex=0,completedRoutes=new Set();let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Bütte')?6:cargo.length;const fullTubs=()=>cargo.filter(v=>v==='Bütte').length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -1134,11 +1134,12 @@ function udoExcavator(d,z){
  for(let j=0;j<4;j++)seg([wx+d*(.47+curl),wz-.28+j*.18,wh-.35],[wx+d*(.61+curl),wz-.28+j*.18,wh-.38],'#343a3b',.07);
  if(raise>.48&&raise<.82)for(let j=0;j<5;j++){let f=(time*2+j*.18)%1,a=P(wx+d*.33,wz+(j-2)*.10,Math.max(.05,wh-.12-f*.75));o(a[0],a[1],a[2]*.035,a[2]*.027,'#8e6e44')}
 }
-function udoPlanwagen(d,z){
- let u=d*6.5,a=P(u,z);if(scenePoint(u,z)[1]<-12||a[2]<3||a[0]<-100||a[0]>540)return;
+function udoPlanwagen(d,z,parkX=null){
+ let u=parkX===null?d*6.5:parkX,a=P(u,z);if(scenePoint(u,z)[1]<-12||a[2]<3||a[0]<-100||a[0]>540)return;
  // Silver low-loader: uncluttered low deck, outer tandem wheels, drawbar and rear loading ramps.
  let silver='#a5adb0',light='#d5dad9',edge='#7b868b',dark='#303638';
- let deckZ=z+7.05,len=4.2;
+ let deckZ=z+7.05,len=4.2,backView=scenePoint(u,deckZ+2)[1]<scenePoint(u,z+2.5)[1];
+ if(backView)railRescueVan(u,z,true,0,false,true);
  let shadow=P(u,deckZ+2.1);o(shadow[0],shadow[1],shadow[2]*1.3,shadow[2]*.33,'#0004');
  for(let dx of [-1,1])for(let dz of [2.4,3.23]){
   box(u+dx*1.02,deckZ+dz-.34,.34,.68,.68,dark,'#4e5558','#22282b');
@@ -1158,7 +1159,7 @@ function udoPlanwagen(d,z){
  }
  for(let j=0;j<13;j++)seg([u-.80,deckZ+.15+j*.30,.418],[u+.80,deckZ+.15+j*.30,.418],'#b3bdbf',.018);
  box(u,z+5.89,.23,.27,.15,edge,light,dark,.43);
- railRescueVan(u,z,true,0,false,true);
+ if(!backView)railRescueVan(u,z,true,0,false,true);
 }
 const udoSites=[{at:325,d:1},{at:265,d:1},{at:418,d:1},{at:345,d:-1}];
 function udoClearing(t,d){let site=udoSites[area];return site.d===d&&t>site.at-12&&t<site.at+23}
@@ -1371,6 +1372,7 @@ const cx=8.7,cz=22.3,rx=3.55,rz=5.1,theta=time*.48,units=[
 {u:-10.1,z:37.5-pos,kind:'ladogBrush'},
 {u:-10.1,z:42.25-pos,kind:'ladogBox'},
 {u:-10.1,z:47.1-pos,kind:'ford'},
+{u:1.05,z:30.5-pos,kind:'udoParked'},
 {u:16.0,z:56.8-pos,kind:'dacia'},{u:14.45,z:56.8-pos,kind:'markusB'},
 {u:7.7,z:30-pos,kind:'steel',material:'rubble',w:2.8,depth:5.8,h:.93},
 {u:10.15,z:30-pos,kind:'steelStair'},
@@ -1386,6 +1388,7 @@ case 'blueTractor':depotTractor(v.u,v.z,v.ang,false,'blue');break;
 case 'ladogBrush':depotLadog(v.u,v.z,true);break;
 case 'ladogBox':depotLadog(v.u,v.z,false);break;
 case 'ford':if(depotFleetVisible(v.u,v.z,5.9))railRescueVan(v.u,v.z,true);break;
+case 'udoParked':udoPlanwagen(1,v.z,v.u);break;
 case 'dacia':depotDacia(v.u,v.z);break;
 case 'markusB':depotMarkusB(v.u,v.z);break;
 case 'steel':depotSteelContainer(v.u,v.z,v.w,v.h,v.material,v.depth);break;
@@ -1451,6 +1454,80 @@ function depotMarkusB(u,z){
  for(let d of [-1,1]){o(X(d*.245),Y(1.72),s*.045,s*.08,skin);o(X(d*.086),Y(1.76),s*.025,s*.018,'#51433d')}
  o(x,Y(1.65),s*.038,s*.044,'#c38d74');o(x,Y(1.57),s*.092,s*.035,'#8b5749');if(active)o(x,Y(1.58),s*.067,s*.017,'#f1d8c0');
 
+}
+// Yard paving based on the photographs: interlocking grey concrete pavers,
+// a light drainage band and circular covers. Only visible near-field joints are drawn.
+function depotPaving(){
+ const cam=depotRoute(pos),cs=Math.cos(cam.angle),sn=Math.sin(cam.angle),cy=Math.cos(camYaw),sy=Math.sin(camYaw);
+ const pt=(u,v)=>{let dx=u-cam.x,dz=v-cam.z,xx=dx*cs-dz*sn,zz=dx*sn+dz*cs+4;return [xx*cy+zz*sy,-xx*sy+zz*cy,0]};
+ const line=(u,v,U,V,limit=39)=>{let a=pt(u,v),b=pt(U,V);if(Math.min(a[1],b[1])>limit||Math.max(a[1],b[1])< -2)return;
+  if(a[1]<-2){let t=(-2-a[1])/(b[1]-a[1]);a=[a[0]+(b[0]-a[0])*t,-2,0]}
+  if(b[1]<-2){let t=(-2-b[1])/(a[1]-b[1]);b=[b[0]+(a[0]-b[0])*t,-2,0]}
+  let A=cameraProject(a),B=cameraProject(b);
+  if(Math.max(A[0],B[0])<0||Math.min(A[0],B[0])>440||Math.max(A[1],B[1])<104||Math.min(A[1],B[1])>514)return;
+  g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);
+ };
+ // Mottled concrete rather than uniform asphalt; stable world coordinates.
+ for(let v=15;v<75;v+=3){let shade=['#a6a49a','#a8a69e','#a4a39a','#aaa79e'][Math.floor(v/3)%4];Q([[-25,v-pos],[24,v-pos],[24,Math.min(v+3,75)-pos],[-25,Math.min(v+3,75)-pos]],shade)}
+ // Running-bond double-T concrete joint pattern, in two detail ranges.
+ g.save();g.strokeStyle='#7d7e7559';g.lineWidth=.60;g.beginPath();
+ const row=.42,col=.64;
+ let lo=Math.max(15,Math.floor((cam.z-31)/row)*row),hi=Math.min(75,cam.z+36);
+ let left=Math.max(-25,Math.floor((cam.x-32)/col)*col),right=Math.min(24,cam.x+32);
+ for(let v=lo;v<hi;v+=row){let j=Math.round(v/row);if(j%2===0||Math.abs(v-cam.z)<22)line(-25,v,24,v);
+  let offset=j%2?col/2:0;
+  for(let u=left+offset;u<right;u+=col){let base=pt(u,v);if(base[1]>23||base[1]<-2.8||Math.abs(base[0])>(base[1]+11)*.62+1)continue;
+   // Small stepped joint typical of interlocking pavers.
+   line(u,v,u,v+.13,24);line(u,v+.13,u+.075,v+.20,24);line(u+.075,v+.20,u+.075,v+.29,24);line(u+.075,v+.29,u,v+row,24);
+  }
+ }
+ g.stroke();g.restore();
+ // Paler single-row strip separates the container area from the driving court.
+ let strip=5.1;
+ Q([[strip-.22,15-pos],[strip+.22,15-pos],[strip+.22,43-pos],[strip-.22,43-pos]],'#bdb9ac');
+ g.save();g.strokeStyle='#817e75';g.lineWidth=.65;g.beginPath();
+ line(strip-.22,15,strip-.22,43);line(strip+.22,15,strip+.22,43);for(let z=15;z<43;z+=.42)line(strip-.22,z,strip+.22,z,33);
+ g.stroke();g.restore();
+ for(let [u,v] of [[-5.8,27.8],[-1.3,39.6],[3.3,51.9]]){
+  let circle=(rad,h)=>Array.from({length:24},(_,i)=>{let a=i*Math.PI/12;return [u+rad*Math.cos(a),v-pos+rad*Math.sin(a),h]});
+  Q(circle(.55,.012),'#77736d');Q(circle(.45,.016),'#b2ada0');Q(circle(.39,.019),'#8f8e83');
+  for(let i=0;i<16;i++){let a=i*Math.PI/8;seg([u+.46*Math.cos(a),v-pos+.46*Math.sin(a),.024],[u+.53*Math.cos(a),v-pos+.53*Math.sin(a),.024],'#575b58',.023)}
+ }
+}
+function depotVehicleHall(){
+ const x=-12.5,Z=24-pos,L=29,H=4.8;
+ box(-16,Z,7,L,H,'#d0cec5','#767f82','#aaa9a1');
+ const wall=(z1,z2,h1,h2,c,off=.025)=>Q([[x+off,z1,h1],[x+off,z2,h1],[x+off,z2,h2],[x+off,z1,h2]],c);
+ // Shallow corrugated roof with dark overhang, gutter and steel brackets.
+ Q([[-19.8,Z-.35,5.15],[-11.83,Z-.35,4.76],[-11.83,Z+L+.35,4.76],[-19.8,Z+L+.35,5.15]],'#858b8a');
+ box(-12.0,Z-.35,.25,L+.7,.20,'#424b4d','#687071','#363d3f',4.60);
+ seg([-11.85,Z-.35,4.78],[-11.85,Z+L+.35,4.78],'#565e60',.13);
+ for(let i=0;i<39;i++)seg([-19.65,Z+i*.75,5.15],[-11.86,Z+i*.75,4.76],'#959d9e',.035);
+ for(let i=0;i<10;i++){
+  let zz=Z+1+i*2.85,w=2.55,open=i%3!==1;
+  wall(zz,zz+w,.02,3.83,'#606967');wall(zz+.07,zz+w-.07,.06,3.76,'#141e21',.035);
+  if(open){
+   // Dark open bay, rear workshop window silhouettes and visible threshold.
+   wall(zz+.16,zz+w-.16,2.44,2.81,'#35484a',.046);
+   for(let j=0;j<4;j++)wall(zz+.23+j*.51,zz+.62+j*.51,2.50,2.77,'#8ba4a7',.055);
+   Q([[x+.055,zz+.08,.025],[x+.055,zz+w-.08,.025],[x+.7,zz+w-.08,.025],[x+.7,zz+.08,.025]],'#888780');
+  }
+  // Light grey folding steel leaves with tall inset dark windows.
+  for(let j=0;j<4;j++){
+   let edge=j<2?zz:zz+w,side=j<2?1:-1,start,end;
+   if(open){let k=j<2?j:3-j;start=[x+.065+k*.39,edge+side*(.06+k*.15)];end=[x+.065+(k+1)*.39,edge+side*(.06+(k+1)*.15)]}
+   else{start=[x+.065,zz+.04+j*(w-.08)/4];end=[x+.065,zz+.04+(j+1)*(w-.08)/4-.018]}
+   let p=(t,h)=>[start[0]+(end[0]-start[0])*t+.008,start[1]+(end[1]-start[1])*t,h];
+   Q([p(0,.04),p(1,.04),p(1,3.76),p(0,3.76)],j%2?'#b8bbb8':'#deded7');
+   Q([p(.19,1.56),p(.81,1.56),p(.81,2.67),p(.19,2.67)],'#525c61');
+   Q([p(.25,1.65),p(.75,1.65),p(.75,2.57),p(.25,2.57)],'#82969c');
+   seg(p(0,.04),p(0,3.76),'#5f696b',.05);seg(p(1,.04),p(1,3.76),'#646e70',.05);
+  }
+  seg([x+.11,zz,3.85],[x+.11,zz+w,3.85],'#4b5659',.09);
+  seg([x+.15,zz+.70,4.16],[x+.15,zz+1.85,4.16],'#e1dfce',.09);
+  if(i%2===0)seg([x,zz-.16,4.47],[-11.86,zz-.16,4.72],'#464e50',.13);
+ }
+ for(let v of [Z+.12,Z+L-.25])seg([x+.18,v,4.62],[x+.18,v,.12],'#8a9495',.13);
 }
 function depotOffice(){
  const Z=61-pos,wall='#e3e1d7',frame='#7c858b',glass='#748990';
@@ -1525,6 +1602,7 @@ let yard=depot&&pos+z>9;if(area!==0)Q([[-4.5,z],[4.5,z],[4.5,zz],[-4.5,zz]],yard
 if(!depot&&area===0)schillerGround();if(!depot&&area===1)forestGround();if(!depot&&area===2)railCrossing();
 if(!depot&&area===3){districtGround();townSideRoads();townFixed=true;rathausKreuzung();townFixed=false;}
 if(depot){let z=36-pos;Q([[-25,-pos], [24,-pos],[24,75-pos],[-25,75-pos]],'#a8ada8');Q([[-8,-pos],[0,-pos],[0,15-pos],[-8,15-pos]],'#777f80');
+depotPaving();
 // Street outside the closed rear gate, sidewalks and neighboring industrial building.
 Q([[24,34-pos],[34,34-pos],[34,76-pos],[24,76-pos]],'#666d70');
 Q([[24,34-pos],[25.4,34-pos],[25.4,76-pos],[24,76-pos]],'#c4c0b4');
@@ -1537,9 +1615,8 @@ box(41,41.8-pos,13.4,22.4,.35,'#626e72','#828c8d','#515b61',6.1);
 
 // Single-storey office and raised staff entrance, modelled from the reference photographs.
 depotOffice();
-// Long vehicle hall to the left: length follows yard depth, ten doors face inward to the right.
-box(-16,z-12,7,29,4.8,'#b5bdbb','#86918f','#838e89');
-for(let i=0;i<10;i++){let zz=z-11+i*2.85;Q([[-12.47,zz,0],[-12.47,zz+2.55,0],[-12.47,zz+2.55,3.8],[-12.47,zz,3.8]],'#4e6267');for(let j=1;j<6;j++)seg([-12.44,zz,j*.63],[-12.44,zz+2.55,j*.63],'#a7b3b0',.045);seg([-12.44,zz,0],[-12.44,zz,3.85],'#c1c6c1',.08);seg([-12.44,zz+2.55,0],[-12.44,zz+2.55,3.85],'#c1c6c1',.08)}
+// Hall remains left on entry and right on exit.
+depotVehicleHall();
 // Green wheeled municipal containers, with the unloading container by Eddie's passenger side.
 depotContainers();
 // Right foreground: elongated woodchip shelter, rotated 90 degrees; long open side faces left into yard.
@@ -1673,12 +1750,14 @@ b(0,2.52,2.2,3.35,.17,'#858d90','#a9afb0','#898f91',.87);
 for(let a of [-1.04,1.04]){b(a,2.54,.12,3.29,.57,'#b3b8b8','#d9dddc','#9da4a5',1.04);for(let h of [1.12,1.29,1.47])s([a,2.59,h],[a,5.78,h],'#858d90',.025)}
 b(0,5.76,2.16,.12,.57,'#b7bcbc','#d9dddc','#a1a7a7',1.04);
 // Udo uses the same white Ford-style cab with orange canvas over the flatbed.
-if(tarp){
+const tarpRear=tarp&&scenePoint(u,z+5.8)[1]<scenePoint(u,z)[1];
+const drawTarp=()=>{
  b(0,2.68,2.20,3.10,1.52,'#de7620','#f19b43','#bc5918',1.33);
  q([[-1.1,2.68,2.85],[0,2.68,3.06],[0,5.78,3.06],[-1.1,5.78,2.85]],'#f6a049');
  q([[0,2.68,3.06],[1.1,2.68,2.85],[1.1,5.78,2.85],[0,5.78,3.06]],'#e5842c');
  for(let d of [-1,1])for(let i=0;i<6;i++){let zz=2.78+i*.56;s([d*1.105,zz,1.33],[d*1.105,zz,2.84],i%2?'#c86b21':'#f3a14c',.025);s([d*1.11,zz,1.26],[d*1.11,zz+.12,1.44],'#685343',.035)}
-}else{
+};
+if(tarp){if(!tarpRear)drawTarp()}else{
 // Tall protective metal frame at the front of the cargo bed.
 for(let a of [-.96,.96])b(a,2.66,.1,.13,2.14,'#32383a','#6a7172','#252b2d',.94);
 for(let h of [1.73,2.05,2.37,2.69,3.02])s([-.96,2.72,h],[.96,2.72,h],'#4f5657',.055);
@@ -1732,6 +1811,8 @@ q([[a,.12,1.13],[a,.83,1.13],[a,.83,1.37],[a,.12,1.37]],'#cbd0cc');
 for(let zz of [.12,.42])q([[a,zz,1.13],[a,zz+.14,1.13],[a,zz+.30,1.37],[a,zz+.14,1.37]],'#df262c');
 // Two independent amber warning beacons above the cab.
 for(let d of [-1,1]){b(d*.79,1.96,.18,.18,.07,'#555d5e','#858d8d','#414849',2.89);b(d*.79,1.96,.24,.24,.2,'#eb8b18','#ffce63','#c7650b',2.96);let light=P(u+d*.79,z+2.06,3.1);if(!parked&&Math.floor(time*6+(d+1)/2)%2===0)o(light[0],light[1],light[2]*.22,light[2]*.18,'#ffb82e55')}
+if(tarpRear){b(0,2.52,2.2,3.35,.17,'#858d90','#a9afb0','#898f91',.87);for(let d of [-1,1])b(d*1.04,2.54,.12,3.29,.40,'#b3b8b8','#d9dddc','#9da4a5',1.04);b(0,5.76,2.16,.12,.4,'#b7bcbc','#d9dddc','#a1a7a7',1.04);drawTarp()}
+
 }
 function railActors(){
 railHelpX=x<0?1.5:-1.5;let t=phase-(railShakeDuration-2.8),back=railStart-pos;if(t>=8.0)t-=1.7;else if(t>=6.3)t=6.29;
