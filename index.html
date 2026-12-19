@@ -195,12 +195,9 @@ function l(x,y,a,b,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x
 function text(s,x,y,n=14,c='white'){g.fillStyle=c;g.font='bold '+n+'px system-ui';g.textAlign='center';g.fillText(s,x,y)}
 function seg(a,b,c,w=.06){let aa=scenePoint(...a),bb=scenePoint(...b);if(aa[1]<-9.5&&bb[1]<-9.5)return;let cut=(u,v)=>{let t=(-9.5-u[1])/(v[1]-u[1]);return [u[0]+(v[0]-u[0])*t,-9.5,u[2]+(v[2]-u[2])*t]};if(aa[1]<-9.5)aa=cut(aa,bb);if(bb[1]<-9.5)bb=cut(bb,aa);let a1=cameraProject(aa),b1=cameraProject(bb);l(a1[0],a1[1],b1[0],b1[1],c,Math.max(.7,w*a1[2]))}
 function box(x,z,w,d,h,f,top,s,b=0){let a=x-w/2,k=x+w/2,H=b+h;
-let faces=[{v:[[a,z,b],[k,z,b],[k,z,H],[a,z,H]],c:f},{v:[[a,z+d,b],[k,z+d,b],[k,z+d,H],[a,z+d,H]],c:s},{v:[[a,z,b],[a,z+d,b],[a,z+d,H],[a,z,H]],c:s},{v:[[k,z,b],[k,z+d,b],[k,z+d,H],[k,z,H]],c:s}];
-let visible=faces.map(f=>({...f,depth:f.v.reduce((n,p)=>n+scenePoint(...p)[1],0)/4})).sort((a,b)=>a.depth-b.depth);
-// Nearest front/back and nearest lateral face, far to near.
-let back=visible.filter(f=>f.v[0][1]===f.v[1][1])[0],side=visible.filter(f=>f.v[0][0]===f.v[1][0])[0];
-[back,side].filter(Boolean).sort((a,b)=>b.depth-a.depth).forEach(f=>Q(f.v,f.c));
-Q([[a,z,H],[k,z,H],[k,z+d,H],[a,z+d,H]],top)}
+let faces=[{v:[[a,z,b],[k,z,b],[k,z,H],[a,z,H]],c:f},{v:[[a,z+d,b],[k,z+d,b],[k,z+d,H],[a,z+d,H]],c:s},{v:[[a,z,b],[a,z+d,b],[a,z+d,H],[a,z,H]],c:s},{v:[[k,z,b],[k,z+d,b],[k,z+d,H],[k,z,H]],c:s},{v:[[a,z,H],[k,z,H],[k,z+d,H],[a,z+d,H]],c:top}];
+faces.map(f=>({...f,depth:f.v.reduce((n,p)=>n+scenePoint(...p)[1],0)/4})).sort((a,b)=>b.depth-a.depth).forEach(f=>Q(f.v,f.c));
+}
 function roof(x,z,w,d,h,j=1.5){Q([[x-w/2,z,h],[x+w/2,z,h],[x,z,h+j]],'#905d45');Q([[x-w/2,z,h],[x,z,h+j],[x,z+d,h+j],[x-w/2,z+d,h]],'#ad7759');Q([[x+w/2,z,h],[x,z,h+j],[x,z+d,h+j],[x+w/2,z+d,h]],'#76513e')}
 function label(x,z,h,s){let a=P(x,z,h);if(a[2]<4||a[2]>85)return;let w=s.length*6+14;r(a[0]-w/2,a[1]-17,w,20,'#203c31ed',5);text(s,a[0],a[1]-3,10)}
 function win(x,z,h,w=.8){Q([[x-w/2-.06,z,h-.06],[x+w/2+.06,z,h-.06],[x+w/2+.06,z,h+1.06],[x-w/2-.06,z,h+1.06]],'#eee6d4');Q([[x-w/2,z-.01,h],[x+w/2,z-.01,h],[x+w/2,z-.01,h+1],[x-w/2,z-.01,h+1]],'#709ba9');seg([x,z-.02,h],[x,z-.02,h+1],'#eee',.035);seg([x-w/2,z-.02,h+.5],[x+w/2,z-.02,h+.5],'#eee',.035)}
@@ -911,7 +908,7 @@ function deckbox(dx,along,width,length,height,front,top,side,bottom=0){box(x+dx,
 damDrawing=true;try{
 // Bow and stern taper at the waterline; red antifouling stripe, dark hull, pale deck rim.
 let shape=[[-w*.38,-len*.5],[-w*.5,-len*.42],[-w*.5,len*.32],[-w*.32,len*.44],[0,len*.5],[w*.32,len*.44],[w*.5,len*.32],[w*.5,-len*.42],[w*.38,-len*.5]];
-for(let i=0;i<shape.length;i++){let a=shape[i],b=shape[(i+1)%shape.length];face([[...a,0],[...b,0],[...b,hh],[...a,hh]],i>=4?paint:'#263f4c');face([[...a,.04],[...b,.04],[...b,.22],[...a,.22]],'#a74737')}
+for(let i of shape.map((a,i)=>({i,depth:(scenePoint(...point(...a,0))[1]+scenePoint(...point(...shape[(i+1)%shape.length],0))[1])/2})).sort((a,b)=>b.depth-a.depth).map(v=>v.i)){let a=shape[i],b=shape[(i+1)%shape.length];face([[...a,0],[...b,0],[...b,hh],[...a,hh]],i>=4?paint:'#263f4c');face([[...a,.04],[...b,.04],[...b,.22],[...a,.22]],'#a74737')}
 face(shape.map(a=>[...a,hh]),'#c5ccc6');
 for(let i=0;i<shape.length;i++){let a=shape[i],b=shape[(i+1)%shape.length];seg(point(...a,hh+.02),point(...b,hh+.02),'#edf1e9',.07)}
 // Wake behind the ship, with gently moving white foam.
@@ -948,7 +945,7 @@ damDrawing=true;try{
  for(let j=0;j<15;j++){let t=(time*.52+j/15)%1;for(let s of [-1,1]){let a=P(x+s*(1.6+t*3.4),z+len/2+t*13,.03);o(a[0],a[1],a[2]*(.15+t*.54),Math.max(.5,a[2]*.08),'#dff4fa99')}}
  let shape=[[-3,-12.5],[-3.8,-10.5],[-3.8,5.5],[-2.8,9.5],[0,12.5],[2.8,9.5],[3.8,5.5],[3.8,-10.5],[3,-12.5]];
  let top=a=>hh+Math.max(0,a[1]-5.5)*.11;
- let sides=shape.map((a,i)=>({a,b:shape[(i+1)%shape.length],i})).sort((u,v)=>((u.a[1]+u.b[1])-(v.a[1]+v.b[1])));
+ let sides=shape.map((a,i)=>({a,b:shape[(i+1)%shape.length],i,depth:(scenePoint(...pt(...a,0))[1]+scenePoint(...pt(...shape[(i+1)%shape.length],0))[1])/2})).sort((u,v)=>v.depth-u.depth);
  for(let {a,b,i} of sides){face([[...a,0],[...b,0],[...b,top(b)],[...a,top(a)]],i>=4?'#aab6bd':'#657986');face([[...a,.04],[...b,.04],[...b,.23],[...a,.23]],'#a74737')}
  face(shape.map(a=>[...a,top(a)]),'#c3c6c2');
  for(let i=0;i<shape.length;i++){let a=shape[i],b=shape[(i+1)%shape.length];line([...a,top(a)],[...b,top(b)],'#e0e5e3',.1)}
@@ -1235,7 +1232,8 @@ function zucchini(u,z,rear=false,branches=false){
  if(!rear){for(let d of [-1,1]){let a=P(u+d*.40,f-.01,1.61);o(a[0],a[1],a[2]*.14,a[2]*.17,'#d4a080');o(a[0],a[1]+a[2]*.23,a[2]*.22,a[2]*.16,'#e88b22')}box(u,cab-.04,1.8,.08,.23,'#343c42','#555d60','#343c42',.68)}
  box(u,bed,2.08,2.55,.12,'#aeb5b7','#cbd0d1','#8c9599',.73);
  for(let d of [-1,1])box(u+d*.98,bed,.12,2.55,.38,'#b9c0c2','#e1e4e4','#929b9d',.84);
- box(u,bed+(rear?0:2.43),2.08,.12,.38,'#b9c0c2','#dce1e1','#929b9d',.84);
+ for(let end of [0,2.43])box(u,bed+end,2.08,.12,.38,'#b9c0c2','#dce1e1','#929b9d',.84);
+ let bulk=rear?cab-.015:cab+1.65;Q([[u-.98,bulk,.65],[u+.98,bulk,.65],[u+.98,bulk,2.19],[u-.98,bulk,2.19]],'#e3e7e5');
  let a=P(u,cab+.75,2.25);o(a[0],a[1],a[2]*.18,a[2]*.14,'#f08a19');
  if(branches){for(let i=0;i<9;i++){let x=u+(i%3-1)*.43;seg([x,bed+.15,.93],[x+.25,bed+2.3,1.18],'#75513a',.09);let q=P(x+.25,bed+2.1,1.18);o(q[0],q[1],q[2]*.27,q[2]*.18,'#54773e')}}
  else{for(let d of [-1,1])seg([u+d*.25,bed+.1,1.05],[u+d*.25,bed+2.45,2.35],'#dce2e4',.07);for(let i=0;i<8;i++){let t=i/7;seg([u-.25,bed+.1+2.35*t,1.05+1.3*t],[u+.25,bed+.1+2.35*t,1.05+1.3*t],'#bfc9cd',.06)}}
