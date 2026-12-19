@@ -1813,9 +1813,17 @@ function depotVehicleHall(){
 }
 // Every second actual yard visit (including intermediate unloading trips),
 // Richard sprints up the side stair holding a toilet roll, then disappears inside.
-function richardUrgentActive(){return depot&&depotVisits>0&&depotVisits%2===0&&state==='drive'&&pos>=23&&pos<46.5}
+let richardFartVisit=-1,richardFartStep=-1;
+function richardFart(n){
+ if(muted)return;try{audio();if(!AC||AC.state!=='running')return;
+ let dur=.22+(n%3)*.10,rate=AC.sampleRate,buf=AC.createBuffer(1,Math.floor(rate*dur),rate),data=buf.getChannelData(0),phase=0;
+ for(let i=0;i<data.length;i++){let t=i/rate,f=t/dur;phase+=2*Math.PI*(75+(n%4)*19-32*f+12*Math.sin(t*46))/rate;let env=Math.min(1,f*18)*Math.pow(1-f,1.3);data[i]=env*(.40*Math.sin(phase)+.22*Math.sin(phase*2)+.13*Math.sin(phase*3)+.14*(Math.random()*2-1))*(.65+.35*Math.sin(t*100))}
+ let src=AC.createBufferSource(),vol=AC.createGain(),filter=AC.createBiquadFilter();src.buffer=buf;filter.type='lowpass';filter.frequency.value=650+n%3*180;vol.gain.value=.65;src.connect(filter);filter.connect(vol);vol.connect(AC.destination);src.start();
+ }catch(e){}
+}
+function richardUrgentActive(){return depot&&depotVisits>0&&depotVisits%2===0&&state==='drive'&&pos>=16&&pos<46.5}
 function richardUrgentPose(){
- if(pos<30){let f=cl((pos-23)/7,0,1);return {u:3.15-1.23*f,z:58.30+1.38*f,h:0}}
+ if(pos<30){let f=cl((pos-16)/14,0,1);return {u:3.15-1.23*f,z:58.30+1.38*f,h:0}}
  if(pos<40){let f=cl((pos-30)/10,0,1),u=1.92-2.04*f;let h=cl(Math.ceil((1.9-u)/.36)*.15,0,.75);return {u,z:59.68,h}}
  let f=cl((pos-40)/6.5,0,1);return {u:-.12-1.63*f,z:59.68+1.25*f,h:.75}
 }
@@ -1823,6 +1831,7 @@ function richardUrgent(){
  if(!richardUrgentActive())return;
  const pose=richardUrgentPose(),a=P(pose.u,pose.z-pos,pose.h),s=a[2];
  if(s<3.8||a[0]<-s||a[0]>440+s||a[1]>540)return;
+ if(richardFartVisit!==depotVisits){richardFartVisit=depotVisits;richardFartStep=-1}let fartStep=Math.floor((pos-16)/3.2);if(fartStep>richardFartStep){richardFartStep=fartStep;richardFart(fartStep)}
  let cycle=pos*1.72,bob=.05+.055*Math.abs(Math.sin(cycle)),X=v=>a[0]+v*s,Y=v=>a[1]-(v+bob)*s;
  let skin='#d6a083',shirt='#6f987f',cream='#e1d7b6',dark='#303c34',pants='#28528c';
  let limb=(a,b,c,d,col,w)=>{g.lineCap='round';l(X(a),Y(b),X(c),Y(d),col,Math.max(1,w*s));g.lineCap='butt'};
