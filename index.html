@@ -129,35 +129,35 @@ function rnd(i){let a=Math.sin(i*129.7+seed)*43758;return a-Math.floor(a)}
 function path(z){if(depot)return z<9?0:6*(1-Math.cos(cl((z-9)/26,0,1)*Math.PI))/2;if(area===1){let q=z<85?z-85:z>380?z-380:0;return 20*Math.sin(q*.022)-20*q*.022*Math.exp(-Math.abs(q)/45)}if(area===0){let q=z<235?z-235:z>560?z-560:0;return 12*Math.sin(q*.015)-12*q*.015*Math.exp(-Math.abs(q)/55)}if(area===3){let q=z<420?z-420:z>550?z-550:0;return 24*Math.sin(q*.023)-24*q*.023*Math.exp(-Math.abs(q)/55)}if(area===2){let q=z<240?z-240:z>440?z-440:0;return 20*Math.sin(q*.022)-20*q*.022*Math.exp(-Math.abs(q)/45)}let k=[.016,.027,.02,.023][area],a=[14,23,20,24][area];return a*Math.sin(z*k)+a*.35*Math.sin(z*k*1.9)}
 let depotLocal=false,townFixed=false,truckDrawing=false,camYaw=0,truckYaw=0,camBank=0,camZoom=1,camShift=0,chapelView=0,camLastPos=NaN,camKey='',curveCache=new Map();
 const townTurn=463,townRadius=9,townEnd=townTurn+townRadius*Math.PI/2;
-// Field route: Stadtweg, right into Ostring, second right along the lake,
-// then left and left back onto the normal field roads. Route distance t
-// remains the physical distance travelled, including the four rounded turns.
-const lakeTurnStart=70,lakeRadius=9,lakeArc=lakeRadius*Math.PI/2,
- lakeSecond=lakeTurnStart+lakeArc+46,lakeAlongStart=lakeSecond+lakeArc,
- lakeThird=lakeAlongStart+64,lakeFourth=lakeThird+lakeArc+25,
- lakeRouteEnd=lakeFourth+lakeArc,
- farmRadius=8,farmTurnStart=lakeRouteEnd+31,farmArc=farmRadius*Math.PI/2,farmTurnEnd=farmTurnStart+farmArc;
+// Badesee/Feldwege: a mostly straight approach, the lake on Eddie's right,
+// one left-hand bend, and then a straight lane past the farm.
+const fieldGentleEnd=85,lakeAlongStart=105,lakeThird=202,fieldLeftAt=215,
+ fieldLeftRadius=20,fieldLeftArc=fieldLeftRadius*Math.PI/2,
+ fieldLeftEnd=fieldLeftAt+fieldLeftArc,fieldFarmAt=295,fieldFarmEnd=327;
+const fieldFarmNorth=fieldLeftAt+fieldLeftRadius;
 let fieldFixed=false;
 function fieldRoute(t){
- if(t<=lakeTurnStart)return {x:0,z:t,a:0};
- if(t<lakeTurnStart+lakeArc){let a=(t-lakeTurnStart)/lakeRadius;return {x:lakeRadius*(1-Math.cos(a)),z:lakeTurnStart+lakeRadius*Math.sin(a),a}}
- if(t<=lakeSecond)return {x:lakeRadius+t-lakeTurnStart-lakeArc,z:79,a:Math.PI/2};
- if(t<lakeAlongStart){let a=(t-lakeSecond)/lakeRadius;return {x:55+lakeRadius*Math.sin(a),z:79-lakeRadius*(1-Math.cos(a)),a:Math.PI/2+a}}
- if(t<=lakeThird)return {x:64,z:70-(t-lakeAlongStart),a:Math.PI};
- if(t<lakeThird+lakeArc){let a=(t-lakeThird)/lakeRadius;return {x:64+lakeRadius*(1-Math.cos(a)),z:6-lakeRadius*Math.sin(a),a:Math.PI-a}}
- if(t<=lakeFourth)return {x:73+t-lakeThird-lakeArc,z:-3,a:Math.PI/2};
- if(t<lakeRouteEnd){let a=(t-lakeFourth)/lakeRadius;return {x:98+lakeRadius*Math.sin(a),z:-3+lakeRadius*(1-Math.cos(a)),a:Math.PI/2-a}}
- if(t<=farmTurnStart)return {x:107,z:6+t-lakeRouteEnd,a:0};
- if(t<farmTurnEnd){let a=(t-farmTurnStart)/farmRadius;return {x:107+farmRadius*(1-Math.cos(a)),z:37+farmRadius*Math.sin(a),a}}
- return {x:115+t-farmTurnEnd,z:45,a:Math.PI/2};
+ if(t<=0)return {x:0,z:t,a:0};
+ if(t<fieldGentleEnd){
+  const u=t/fieldGentleEnd,v=Math.PI*u;
+  const x=3*Math.sin(2*v)*Math.sin(v)**2;
+  const deriv=3*Math.PI/fieldGentleEnd*(2*Math.cos(2*v)*Math.sin(v)**2+Math.sin(2*v)*Math.sin(2*v));
+  return {x,z:t,a:Math.atan(deriv)};
+ }
+ if(t<=fieldLeftAt)return {x:0,z:t,a:0};
+ if(t<fieldLeftEnd){const a=(t-fieldLeftAt)/fieldLeftRadius;return {x:-fieldLeftRadius*(1-Math.cos(a)),z:fieldLeftAt+fieldLeftRadius*Math.sin(a),a:-a}}
+ return {x:-fieldLeftRadius-(t-fieldLeftEnd),z:fieldFarmNorth,a:-Math.PI/2};
 }
 function fieldPoint(u,v,h=0){
- const cam=fieldRoute(pos),a=fieldFixed?{x:u,z:v+pos,a:0}:fieldRoute(pos+v),
-  wx=fieldFixed?a.x:a.x+u*Math.cos(a.a),wz=fieldFixed?a.z:a.z-u*Math.sin(a.a),
+ const cam=fieldRoute(pos),a=fieldFixed?{x:u,z:v+pos,a:0}:fieldRoute(pos+v);
+ // Keep the existing detailed scenery intact, relocated beside the new route.
+ if(fieldFixed==='lake'){a.x=(64-u)*1.12;a.z=lakeAlongStart+(70-a.z)*1.47;}
+ if(fieldFixed==='farm'){a.x=55-u;a.z=fieldFarmNorth+45-a.z;}
+ const wx=fieldFixed?a.x:a.x+u*Math.cos(a.a),wz=fieldFixed?a.z:a.z-u*Math.sin(a.a),
   dx=wx-cam.x,dz=wz-cam.z,cs=Math.cos(cam.a),sn=Math.sin(cam.a);
  return [dx*cs-dz*sn,dx*sn+dz*cs,h];
 }
-function fieldLakeClear(t){return t>lakeTurnStart-23&&t<farmTurnEnd+15}
+function fieldLakeClear(t){return t>85&&t<fieldFarmEnd}
 function fieldObjectVisible(u,z){let a=scenePoint(u,z),p=P(u,z);return a[1]>-5&&a[1]<180&&p[0]>-p[2]*2.5&&p[0]<440+p[2]*2.5}
 
 function townRoute(t){if(t<=townTurn)return {x:0,z:t,a:0};if(t<townEnd){let a=(t-townTurn)/townRadius;return {x:townRadius*(1-Math.cos(a)),z:townTurn+townRadius*Math.sin(a),a}}return {x:townRadius+t-townEnd,z:townTurn+townRadius,a:Math.PI/2}}
@@ -196,8 +196,8 @@ function cameraSetup(){
 chapelView=0;
 if(depot){let look=depotLook(pos);camYaw=look.yaw;camKey='depot';camLastPos=pos;truckYaw=0;camBank=0;camShift=0;camZoom=look.zoom;curveCache.clear();return}
 let heading=roadHeading(pos+5),behind=roadHeading(pos-5),ahead=roadHeading(pos+12),diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),bend=cl(diff(ahead,behind),-1.15,1.15);
-let lakeLook=area===2?depotSmooth(lakeAlongStart+4,lakeAlongStart+16,pos)*(1-depotSmooth(lakeThird-17,lakeThird-4,pos)):0;
-let farmLook=area===2?depotSmooth(lakeRouteEnd+1,lakeRouteEnd+9,pos)*(1-depotSmooth(farmTurnStart-10,farmTurnStart-2,pos)):0;
+let lakeLook=area===2?depotSmooth(lakeAlongStart-32,lakeAlongStart-3,pos)*(1-depotSmooth(lakeThird-9,lakeThird+4,pos)):0;
+let farmLook=area===2?depotSmooth(fieldLeftEnd+7,fieldLeftEnd+21,pos)*(1-depotSmooth(fieldFarmAt+6,fieldFarmEnd-2,pos)):0;
 let desired=cl(diff(heading,behind)-.33*lakeLook-.23*farmLook,-.46,.32),key=area+':road';
 if(key!==camKey||!Number.isFinite(camLastPos)||Math.abs(pos-camLastPos)>30){camYaw=desired;camKey=key}else camYaw+=(desired-camYaw)*(1-Math.exp(-Math.abs(pos-camLastPos)/3));camLastPos=pos;
 truckYaw=cl(camYaw+diff(ahead,heading)*.18,-.4,.4);
@@ -1258,6 +1258,7 @@ function fieldLandscape(){
    if(q[1]<95)for(let j=2;j<27;j+=4.5)lakeQ([[x+j,t],[x+j+.22,t],[x+j+.22,t+27.1],[x+j,t+27.1]],'#626c4626');
    lakeQ([[x+27.1,t],[x+28,t],[x+28,t+28],[x+27.1,t+28]],'#81985d');
   }
+  fieldFixed='lake';
   // Seamless green shoreline, irregular teal water and lighter shallows.
   const expanded=lakeOutline.map(([x,z])=>[32+(x-32)*1.12,38+(z-38)*1.10]);
   lakeQ(expanded,'#688e50');lakeQ(lakeOutline,'#508f91');
@@ -1276,40 +1277,32 @@ function fieldLandscape(){
    let a=fieldPoint(x,z-pos);if(a[1]<-5||a[1]>100||Math.abs(a[0])>Math.max(11,a[1]*.65+9))continue;
    let f=.20+.38*(.5+.5*Math.sin(time*.7+i));lakeQ([[x-.4,z,.015],[x+.4,z,.015],[x+.65,z+.10,.015],[x-.2,z+.10,.015]],'rgba(219,242,231,'+f+')');
   }
-  // The road stubs turn the curved driving line into recognisable junctions.
-  const asphalt='#646b6b';
-  lakeQ([[-2.8,69], [2.8,69],[2.8,116],[-2.8,116]],asphalt);
-  lakeQ([[-24,76], [9,76],[9,82],[-24,82]],'#aaa391');
-  lakeQ([[54,76],[88,76],[88,82],[54,82]],'#aaa391');
-  lakeQ([[61,8],[67,8],[67,-23],[61,-23]],asphalt);
-  lakeQ([[96,-6],[129,-6],[129,0],[96,0]],asphalt);
  }finally{fieldFixed=old}
 }
 // Continuous road geometry in travelled-distance coordinates. We draw it
-// over the fixed world ground, avoiding warped crop strips at the hairpins.
+// over the fixed world ground, with just one sweeping left bend.
 // Hofgut Mainau: stylised farm buildings and livestock, fixed in world space.
-// The fifth right turn passes the farm's entrance and leads into the fields.
+// The farm is on the right of the straight road after the lake.
 function mainauGround(){
- const old=fieldFixed;fieldFixed=true;
+ const old=fieldFixed;fieldFixed='farm';
  try{
   // Yard and farm entrance on the right, with a fenced green paddock.
   lakeQ([[109.8,17],[114.5,17],[114.5,14],[136,14],[136,34.8],[112.5,34.8],[112.5,23],[109.8,23]],'#a8a69a');
   lakeQ([[112,7],[129,7],[129,13.3],[112,13.3]],'#91a965');
   lakeQ([[113.0,25],[122.5,25],[122.5,35.8],[113.0,35.8]],'#89a75d');
-  // Road junction at Hof Mainau continues ahead while Eddie turns right.
-  lakeQ([[104.1,34],[109.9,34],[109.9,67],[104.1,67]],'#aaa391');
-  lakeQ([[107,42.1],[116,42.1],[116,47.9],[107,47.9]],'#aaa391');
+  // A short farm driveway meets the through road, not another turn.
+  lakeQ([[109.8,20],[113,20],[113,42.2],[109.8,42.2]],'#aaa391');
  }finally{fieldFixed=old}
 }
 function mainauDetails(){
- const old=fieldFixed;fieldFixed=true;
+ const old=fieldFixed;fieldFixed='farm';
  try{
   const a=scenePoint(121,24-pos);if(a[1]<-28||a[1]>145||Math.abs(a[0])>Math.max(28,a[1]+35))return;
   const items=[];
   const add=(x,z,kind,data)=>{let q=scenePoint(x,z-pos);if(q[1]>-9&&q[1]<150)items.push({x,z:z-pos,kind,data,depth:q[1]})};
   add(119.5,17.1,'farmhouse');add(130.2,25.9,'barn');add(132,12.4,'shed');add(128.5,34,'silo');
    add(118.8,37.4,'longhall');add(128.7,7.8,'longhall');add(114.1,10.5,'roundtank',false);add(124.2,35.9,'roundtank',true);
-  add(113.8,20.0,'sign');add(114,10,'tree',933);add(135.5,12,'tree',934);add(135.8,33.5,'tree',935);
+  add(110.2,39.7,'sign');add(114,10,'tree',933);add(135.5,12,'tree',934);add(135.8,33.5,'tree',935);
   add(117.1,28.6,'cow',0);add(120,33.1,'cow',1);add(119.8,27.3,'cow',2);add(115.8,34.1,'cow',3);
   add(124,18.3,'hay',0);add(125,17.3,'hay',1);
   // Paddock fencing is drawn as short segments to maintain sensible
@@ -1371,10 +1364,10 @@ function mainauDetails(){
      continue
     }
    if(kind==='sign'){
-    for(let d of [-1,1])seg([x+d*.98,z,0],[x+d*.98,z,1.85],'#79776b',.09);
-    Q([[x-1.36,z-.05,1.30],[x+1.36,z-.05,1.30],[x+1.36,z-.05,1.88],[x-1.36,z-.05,1.88]],'#eee5cb');
-    Q([[x-1.29,z-.055,1.36],[x+1.29,z-.055,1.36],[x+1.29,z-.055,1.82],[x-1.29,z-.055,1.82]],'#556b4a');
-    let p=P(x,z-.06,1.46);if(p[2]>5)text('Hofgut Mainau',p[0],p[1],Math.max(4,p[2]*.174),'#f8f2d8');continue
+    for(let d of [-1,1])seg([x,z+d*.98,0],[x,z+d*.98,1.85],'#79776b',.09);
+    Q([[x-.05,z-1.36,1.30],[x-.05,z+1.36,1.30],[x-.05,z+1.36,1.88],[x-.05,z-1.36,1.88]],'#eee5cb');
+    Q([[x-.055,z-1.29,1.36],[x-.055,z+1.29,1.36],[x-.055,z+1.29,1.82],[x-.055,z-1.29,1.82]],'#556b4a');
+    let p=P(x-.06,z,1.46);if(p[2]>5)text('Hofgut Mainau',p[0],p[1],Math.max(4,p[2]*.174),'#f8f2d8');continue
    }
    if(kind==='cow'){cow(x,z,data);continue}
    if(kind==='hay'){box(x,z,.98,.89,.82,'#c6af65','#dfc88b','#ab9559');continue}
@@ -1391,20 +1384,19 @@ function fieldRoadSurface(){
  for(let t=lo;t<hi;t+=2){let z=t-pos,depth=fieldPoint(0,z+1)[1];if(depth<-18)continue;pieces.push({t,z,depth})}
  pieces.sort((a,b)=>b.depth-a.depth);
  for(let {t,z} of pieces){
-  const paved=(t>lakeTurnStart-26&&t<lakeTurnStart+lakeArc*.46)||(t>lakeSecond+lakeArc*.42&&t<lakeRouteEnd+12);
+  const paved=t>=lakeAlongStart-28&&t<fieldLeftEnd+3;
   Q([[-4.45,z],[4.45,z],[4.45,z+2.01],[-4.45,z+2.01]],paved?'#a1a794':'#c0b9a6');
   Q([[-3,z],[3,z],[3,z+2.01],[-3,z+2.01]],paved?'#646b6b':'#aaa391');
  }
 }
 function lakeDetails(){
- const old=fieldFixed;fieldFixed=true;
+ const old=fieldFixed;fieldFixed='lake';
  try{
   let props=[];
   const add=(x,z,kind,data)=>{let q=scenePoint(x,z-pos),p=P(x,z-pos);if(q[1]>(kind==='tree'?4:-4)&&q[1]<130&&p[0]>-p[2]*2&&p[0]<440+p[2]*2)props.push({x,z:z-pos,kind,data,depth:q[1]})}
   // Deliberately spaced trees preserve the sightline across the beach.
   for(let [i,p] of [[6,17],[9,57],[16,65],[26,70],[39,70],[49,66],[48,61],[46,63],[41,7],[46,7],[38,5],[22,7],[12,21],[16,55],[29,64]].entries())add(p[0],p[1],'tree',i+820);
   add(54.9,12.5,'service');add(57.8,43.5,'watch');add(59.8,22.0,'sign','Badesee Hainburg');
-  add(4.0,74,'sign','Stadtweg');add(14.5,75.2,'sign','Ostring');
   for(let [i,p] of [[55.6,21.5],[56.5,34.3],[57.5,42.6]].entries())add(p[0],p[1],'umbrella',i);
   for(let [i,p] of [[56.5,19],[54.8,22.8],[57.0,24.7],[54.7,31],[56.8,32.4],[55.3,38.5],[57.4,44],[58.3,38],[47.7,35],[52.4,40]].entries())add(p[0],p[1],i<8?'visitor':'swimmer',i);
   add(60.1,16.3,'bench');add(60.2,45.1,'bench');
