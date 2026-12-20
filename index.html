@@ -1438,7 +1438,121 @@ function serviceMesh(u,z,L,rear=false){
 function waterworksRear(u,z,small){waterworksVehicle(u,z,small,true)}
 function seppelVan(u,z){waterworksVehicle(u,z,true,false)}
 function waterworksSprinter(u,z){waterworksVehicle(u,z,false,false)}
+// The long, high-roof Gemeindewerke Sprinter belonging to Richard/Marcel.
+// Its silhouette, closed rear doors and waterworks livery follow the reference.
+function richardSprinter(u,z,rear=false){
+ const L=6.15,W=1.04,H=2.77,M=serviceMesh(u,z,L,rear);
+ const white='#f4f3ec',side='#e5e5de',edge='#d8dcd8',black='#343b40',trim='#666e70';
+ M.shadow(W*2.12);
+ for(let d of [-1,1])for(let t of [1.04,4.76])M.wheel(d*(W-.07),t,.39,.30);
+ const spec=[[0,.87,.49,1.07],[.15,.98,.43,1.21],[.48,1.02,.39,1.34],[.86,W,.38,1.48],[1.51,W,.38,2.22],[1.88,W,.38,H-.08],[2.25,W,.38,H],[5.88,W,.38,H-.015],[6.06,1.01,.40,H-.044],[L,.96,.47,H-.14]];
+ const ring=([d,w,b,h])=>{
+  let f=t=>b+(h-b)*t;
+  return [[-w*.84,d,b],[w*.84,d,b],[w*.96,d,b+.10],[w,d,b+.23],[w,d,f(.31)],[w,d,f(.65)],[w*.985,d,f(.83)],[w*.935,d,f(.92)],[w*.82,d,h-.035],[w*.64,d,h],[-w*.64,d,h],[-w*.82,d,h-.035],[-w*.935,d,f(.92)],[-w*.985,d,f(.83)],[-w,d,f(.65)],[-w,d,f(.31)],[-w,d,b+.23],[-w*.96,d,b+.10]];
+ };
+ const rings=spec.map(ring),C=[0,L/2,1.35];
+ const patch=(v,s0,t0,s1,t1,c)=>M.patchShape(v,[[s0,t0],[s1,t0],[s1,t1],[s0,t1]],c);
+ function paint(A,B,D,kind){
+  const a=M.project(A),b=M.project(B),d=M.project(D),xx=(b[0]-a[0])/300,xy=(b[1]-a[1])/300,yx=(d[0]-a[0])/100,yy=(d[1]-a[1])/100;
+  if(Math.abs(xx*yy-xy*yx)<.00014)return;
+  g.save();g.transform(xx,xy,yx,yy,a[0],a[1]);g.textAlign='left';g.textBaseline='middle';
+  const logo=(x,y,k,ky=k)=>{
+   g.save();g.translate(x,y);g.scale(k,ky);
+   // Three nested blue water arcs, with the original two-line wordmark.
+   for(let [i,c] of [[0,'#1b79bc'],[1,'#52b3da'],[2,'#9bcee4']]){g.strokeStyle=c;g.lineWidth=7;g.beginPath();g.moveTo(5+i*7,57);g.lineTo(5+i*7,29);g.bezierCurveTo(5+i*7,-3+i*8,56-i*7,-3+i*8,56-i*7,29);g.lineTo(56-i*7,57);g.stroke()}
+   g.font='900 23px sans-serif';g.lineWidth=1.5;g.strokeStyle='#4b5357';g.fillStyle='#f8f6ee';g.strokeText('TRINK',60,28,92);g.fillText('TRINK',60,28,92);g.strokeText('WASSER',56,50,100);g.fillText('WASSER',56,50,100);g.restore();
+  };
+  if(kind==='side'){logo(4,12,.67,1.08);g.fillStyle='#3d4140';g.font='bold 31px sans-serif';g.fillText('Gemeindewerke Hainburg',111,54,185)}
+  else if(kind==='rear'){g.fillStyle='#515454';g.font='bold 24px sans-serif';g.fillText('Gemeindewerke Hainburg',8,14,285);logo(57,30,1.16)}
+  else{logo(82,12,.78);g.fillStyle='#505955';g.font='bold 18px sans-serif';g.textAlign='center';g.fillText('Gemeindewerke Hainburg',150,86,280)}
+  g.restore();
+ }
+ const crease='#aeb5b3',panel='#c8ccc7';
+ function sideDecor(j,k,v){
+  let right=j<9,T=t=>right?t:1-t;
+  const P=(s,t)=>M.uv(v,s,T(t)),line=(a,b,c,w)=>M.line(P(...a),P(...b),c,w);
+  // Long black/grey protective moulding and orange side marker lights.
+  if(j===3||j===15){M.patchShape(v,[[0,T(.02)],[1,T(.02)],[1,T(.44)],[0,T(.44)]],trim);
+   if(k===6){for(let s of [.20,.89])M.patchShape(v,[[s-.022,T(.13)],[s+.022,T(.13)],[s+.022,T(.28)],[s-.022,T(.28)]],'#d99030')}}
+  if(j===4||j===14){
+   // Continuous white cargo panel with a single logo and horizontal name.
+   if(k===6){
+    line([.02,.92],[.98,.92],panel,.017);
+    let s0=right?.045:.955,s1=right?.955:.045;
+    paint(P(s0,.90),P(s1,.90),P(s0,.10),'side');
+    line([.44,.0],[.44,.94],crease,.017);line([.44,.15],[.48,.15],black,.040);
+   }
+   if(k===5){line([.95,.0],[.95,1],crease,.022);line([.43,.10],[.67,.10],black,.050)}
+   if(k>=3&&k<=5&&k!==6){
+    if(k===4||k===5){M.patchShape(v,[[.10,T(.63)],[.91,T(.63)],[.91,T(.99)],[.15,T(.99)]],'#2d4149');M.patchShape(v,[[.16,T(.68)],[.86,T(.68)],[.86,T(.96)],[.20,T(.96)]],'#537582')}
+   }
+  }
+  if(j===5||j===13){
+   if(k===3||k===4||k===5){M.patchShape(v,[[.08,T(.04)],[.93,T(.04)],[.93,T(.86)],[.19,T(.86)]],'#2e434b');M.patchShape(v,[[.13,T(.10)],[.88,T(.10)],[.88,T(.79)],[.24,T(.79)]],'#547784')}
+   if(k===6){line([.004,.08],[.996,.08],panel,.013);line([.44,0],[.44,.85],crease,.016)}
+  }
+  // Red municipal shield on front doors and reflective stripes on front wings.
+  if((j===4||j===14)&&k===4){let s=.65;M.patchShape(v,[[s-.17,T(.13)],[s+.15,T(.13)],[s+.15,T(.47)],[s,T(.58)],[s-.17,T(.47)]],'#d53e3d');let c=P(s,.32);M.line(P(s-.08,.21),P(s+.07,.47),'#fff3e5',.030);M.line(P(s-.09,.43),P(s+.08,.28),'#fff3e5',.030)}
+  if((j===3||j===15)&&k===2)for(let s of [.13,.52])M.patchShape(v,[[s,T(.47)],[s+.24,T(.47)],[s+.43,T(.90)],[s+.19,T(.90)]],'#d32e34');
+ }
+ for(let k=0;k<rings.length-1;k++)for(let j=0;j<18;j++){
+  const n=(j+1)%18,v=[rings[k][j],rings[k+1][j],rings[k+1][n],rings[k][n]];
+  let c=j===0?'#687074':j>=7&&j<=11?'#fbfaf4':j===6||j===12?'#edede6':side;
+  M.face(v,c,C,()=>{
+   if([3,4,5,13,14,15].includes(j))sideDecor(j,k,v);
+   // Full-width, raked front windscreen over the flowing bonnet.
+   if(k===3&&j>=7&&j<=11){patch(v,.055,j===7?.23:0,.94,j===11?.77:1,'#293c45');patch(v,.095,j===7?.29:.01,.90,j===11?.71:.99,'#587a88');if(j===9){M.line(M.uv(v,.13,.06),M.uv(v,.23,.49),'#28353a',.026);M.line(M.uv(v,.13,.55),M.uv(v,.23,.95),'#28353a',.026)}}
+   if(k===2&&j===9)paint(M.uv(v,.95,.93),M.uv(v,.95,.07),M.uv(v,.05,.93),'front');
+  });
+ }
+ // Front cap: dark grille with the Mercedes three-pointed emblem, clear lamps.
+ M.face(rings[0],white,C,()=>{
+  const f=-.009,q=(x0,x1,h0,h1,c)=>M.poly([[x0,f,h0],[x1,f,h0],[x1,f,h1],[x0,f,h1]],c);
+  q(-.72,.72,.49,.67,black);q(-.47,.47,.74,.98,'#293237');for(let h of [.79,.86,.93])M.line([-.44,f-.003,h],[.44,f-.003,h],'#b0b7b7',.023);
+  for(let d of [-1,1])M.poly([[d*.50,f,.76],[d*.75,f,.77],[d*.77,f,1.03],[d*.50,f,.97]],'#e4e9e3');
+  q(-.24,.24,.52,.62,'#f3f2e7');
+  let a=M.project([0,f-.015,.87]),s=a[2];o(a[0],a[1],s*.091,s*.087,'#d7dcda');o(a[0],a[1],s*.065,s*.065,'#445056');for(let i=0;i<3;i++){let t=i*2*Math.PI/3-Math.PI/2;l(a[0],a[1],a[0]+s*.065*Math.cos(t),a[1]+s*.065*Math.sin(t),'#f8f8ed',Math.max(.7,s*.018))}
+ });
+ // Closed split rear doors with recessed outlines, hinges and handle.
+ M.face(rings.at(-1),white,C,()=>{
+  const b=L+.009,w=.88,top=H-.18,p=(x,h)=>[x,b,h],line=(a,c,d,e)=>M.line(p(...a),p(...c),d,e);
+  const q=(x0,x1,h0,h1,c)=>M.poly([p(x0,h0),p(x1,h0),p(x1,h1),p(x0,h1)],c);
+  let frame=[[-w,.76],[-w,top-.12],[-w+.12,top],[w-.12,top],[w,top-.12],[w,.76],[w-.11,.69],[-w+.11,.69],[-w,.76]];
+  for(let i=0;i<frame.length-1;i++)line(frame[i],frame[i+1],'#899497',.018);
+  line([0,.72],[0,top],'#7e898c',.022);line([-.83,1.03],[.83,1.03],panel,.012);
+  paint(p(.80,top-.12),p(-.80,top-.12),p(.80,1.54),'rear');
+  // Alternating red/clear segments on tall vertical Sprinter tail lights.
+  for(let d of [-1,1]){
+   const x=d*.88;
+   q(x-.083,x+.083,.80,1.47,'#9f3030');
+   for(let [h,col] of [[.81,'#d52c30'],[.93,'#e4e9e6'],[1.02,'#cd2830'],[1.15,'#e9eee9'],[1.24,'#d02c32']])q(x-.075,x+.075,h,h+.085,col);
+   for(let h of [1.15,2.01])q(d*.815-.045,d*.815+.045,h,h+.05,'#959e9f');
+   // Reflective red/white panels in the lower two doors, not the cargo sides.
+   q(d*.43-.28,d*.43+.28,.97,1.20,'#e2e4df');
+   for(let j=0;j<2;j++){let x=d*.43-.26+j*.26;M.poly([p(x,.98),p(x+.13,.98),p(x+.25,1.19),p(x+.12,1.19)],'#c73537')}
+  }
+  line([.06,1.30],[.26,1.30],'#343a3b',.045);line([-.48,1.29],[-.44,1.29],'#424a4d',.062);line([.49,1.29],[.53,1.29],'#424a4d',.062);
+  let emblem=M.project(p(0,1.49)),s=emblem[2];o(emblem[0],emblem[1],s*.070,s*.070,'#828b8c');o(emblem[0],emblem[1],s*.055,s*.055,'#3f494b');for(let i=0;i<3;i++){let t=i*2*Math.PI/3-Math.PI/2;l(emblem[0],emblem[1],emblem[0]+s*.052*Math.cos(t),emblem[1]+s*.052*Math.sin(t),'#e9ede9',Math.max(.7,s*.012))}
+  q(-.78,.78,.49,.68,black);q(-.62,-.09,.73,.85,'#dce1dc');q(-.60,-.12,.75,.83,'#f3f3e7');q(-.59,-.55,.755,.825,'#3970b3');
+  q(-.16,.16,top+.018,top+.065,'#ae2530');
+ });
+ // Curved tyre arches, dark side skirts, door mirrors and rear bumper.
+ for(let d of [-1,1]){
+  for(let ax of [1.04,4.76])for(let i=0;i<12;i++){
+   let t=i*Math.PI/12,T=(i+1)*Math.PI/12,x=d*(W+.008),v=(a,r)=>[x,ax+r*Math.cos(a),.37+r*Math.sin(a)];
+   M.face([v(t,.43),v(T,.43),v(T,.392),v(t,.392)],'#565f60',[0,ax,.37]);
+  }
+  M.solid(d*(W+.105),1.37,.23,.24,1.47,.29,[black,'#586367',black,black]);
+  M.solid(d*(W+.042),1.49,.18,.11,1.51,.075,[black,trim]);
+ }
+ M.solid(0,L-.045,1.88,.13,.35,.21,[black,black,trim,trim,'#636d71']);
+ M.draw();
+ // Two orange warning lights forward and one at the rear.
+ M.beacon(-.69,2.13,H);M.beacon(.69,2.13,H);M.beacon(0,L-.42,H);
+}
+
 function waterworksVehicle(u,z,small,rear){
+ if(!small){richardSprinter(u,z,rear);return}
  const L=small?4.45:6.15,W=small?1.04:1.19,H=small?2.08:2.84,M=serviceMesh(u,z,L,rear);
  const h0=small?1.23:1.40,wind=small?1.91:2.48,frontAx=small?.88:1.05,backAx=small?3.5:4.7;
  const roof0=small?1.65:2.12,cabEnd=small?2.35:2.87;
