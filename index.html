@@ -299,7 +299,7 @@ const passingColors=['#b8c5cc','#b64439','#285f9a','#e1e3df','#41484c','#608267'
 const passingLengths={seppel:4.45,sprinter:6.15,zucchini:4.75,dacia:3.74,ford:5.94,udo:11.35,ladogBrush:5.30,ladogBox:4.32,tractor:4.16,blueTractor:3.98,mower:4.30,car:4.1,suv:4.55,van:4.8};
 const fullRoadFleet=Object.keys(passingLengths);
 const slowFleet=new Set(['ladogBrush','ladogBox','tractor','blueTractor','mower']);
-let fleetDeck=[],lastFleetKind=null,junctionPlan=[],roadSightings=[],crossVehicleTransform=null,crossBrake=false;
+let fleetDeck=[],lastFleetKind=null,junctionPlan=[],roadSightings=[],crossVehicleTransform=null,crossBrake=false,udoWorkHere=false;
 function resetFleetDeck(){fleetDeck=[];lastFleetKind=null}
 function chooseFleetVehicle(avoid=[]){
  if(!fleetDeck.length)fleetDeck=shuffleTraffic(fullRoadFleet.slice());
@@ -329,6 +329,8 @@ function planJunctionTraffic(){
    color:passingColors[Math.floor(Math.random()*passingColors.length)],branches:Math.random()<.5,
    started:false,finished:false,u:0,z:0,speed:modes[i]<0?(slow?7+Math.random()*2:10+Math.random()*3):(slow?21+Math.random()*3:24+Math.random()*4)}
  });
+ // A single Udo: a worksite only when the loaded rig is not seen in traffic on this map.
+ udoWorkHere=![...junctionPlan,...roadSightings].some(a=>a.kind==='udo')&&(area===3||Math.random()<.64);
 }
 function updateJunctionTraffic(dt){
  if(depot)return;
@@ -441,7 +443,7 @@ function drawJunctionVehicle(a,cross){
   else if(a.kind==='zucchini')zucchini(p.u,z,false,a.branches);
   else if(a.kind==='dacia')depotDacia(p.u,z);
   else if(a.kind==='ford')railRescueVan(p.u,z,false,0,true,false);
-  else if(a.kind==='udo')udoPlanwagen(1,z,p.u);
+  else if(a.kind==='udo')udoPlanwagen(1,z,p.u,true);
   else if(a.kind==='ladogBrush')depotLadog(p.u,z+1.34,true);
   else if(a.kind==='ladogBox')depotLadog(p.u,z+.32,false);
   else if(a.kind==='tractor'||a.kind==='blueTractor')depotTractor(p.u,z+1.23,0,true,a.kind==='blueTractor'?'blue':'green');
@@ -1266,7 +1268,7 @@ for(let y of [.12,1.04])seg([-7.75,z-13,y],[-7.75,z+13,y],'#9ba6a2',.065);
 const marcelSite={get at(){return area===1?110:56},d:-1};
 function marcelActive(){return area===3}
 function seppelRepair(){return routeIndex%2!==0}
-function udoActive(){return area===3||(area===1?routeIndex%5===0:(routeIndex+area)%2===0)}
+function udoActive(){return udoWorkHere}
 const seppelSite={at:390,d:-1};
 function marcelClearing(t,d){return marcelActive()&&d===marcelSite.d&&Math.abs(t-marcelSite.at)<18}
 function marcelGround(){
@@ -1670,82 +1672,148 @@ function udoGround(){if(!udoActive())return;
  // Spoil heap on the far side of the pit.
  for(let i=0;i<12;i++){let a=i*2*Math.PI/12,b=(i+1)*2*Math.PI/12;Q([[d*11.7+1.02*Math.cos(a),z-1.6+.86*Math.sin(a),.015],[d*11.7+1.02*Math.cos(b),z-1.6+.86*Math.sin(b),.015],[d*11.7,z-1.6,.65]],['#9b7952','#ae8a5b','#896c47'][i%3])}
 }
-function udoExcavator(d,z){
- let u=d*7.15,p0=P(u,z);if(scenePoint(u,z)[1]<-6||p0[2]<3.2||p0[0]<-100||p0[0]>540)return;
- let yellow='#e9aa31',hi='#f6cc58',shade='#af7623',black='#30363a',glass='#53717a',mesh=[];
- let turn=d*(.36+.24*Math.sin(time*1.6)),cs=Math.cos(turn),sn=Math.sin(turn);
- const basePt=(a,b,h)=>[u+a,z+b,h],topPt=(a,b,h)=>[u+a*cs+b*sn,z-a*sn+b*cs,h];
- const face=(pts,col)=>mesh.push({pts,col,depth:pts.reduce((a,p)=>a+scenePoint(...p)[1],0)/pts.length});
- const block=(pt,a,b,w,l,h,base,f,t,si)=>{
- let L=a-w/2,R=a+w/2,H=base+h;
- face([[L,b,base],[R,b,base],[R,b,H],[L,b,H]].map(v=>pt(...v)),f);face([[L,b+l,base],[R,b+l,base],[R,b+l,H],[L,b+l,H]].map(v=>pt(...v)),si);
- for(let x of [L,R])face([[x,b,base],[x,b+l,base],[x,b+l,H],[x,b,H]].map(v=>pt(...v)),si);
- face([[L,b,H],[R,b,H],[R,b+l,H],[L,b+l,H]].map(v=>pt(...v)),t);
- };
- // Compact black rubber crawler tracks with visible tread and steel rollers.
- for(let side of [-1,1]){
- let a=side*.70;block(basePt,a,-1.15,.42,2.44,.45,.04,black,'#494f51','#272d30');
- for(let j=0;j<10;j++){let v=-1.05+j*.24;block(basePt,a,v,.45,.065,.045,.49,'#545a5d','#63686a','#434a4d')}
- for(let j=0;j<4;j++){let v=-.81+j*.58;let pts=Array.from({length:10},(_,i)=>{let t=i*2*Math.PI/10;return [a+side*.218,v+.16*Math.cos(t),.27+.16*Math.sin(t)]});face(pts.map(q=>basePt(...q)),'#70787a')}
+// CAT 301.6 compact excavator. A shared mesh is used both at the worksite
+// and as a folded, unoccupied load on the low-loader.
+function udoBaggerMesh(M,origin,angle,base,loaded){
+ const yellow='#ebba29',bright='#f7d15a',shade='#ac811c',black='#242c2e',glass='#47616a',grey='#536064';
+ const cs=Math.cos(angle),sn=Math.sin(angle),pt=([x,z,h])=>[origin[0]+x*cs+z*sn,origin[1]-x*sn+z*cs,base+h];
+ const face=(v,c,centre,extra)=>M.face(v.map(pt),c,centre?pt(centre):null,extra?()=>extra():null);
+ const poly=(v,c)=>M.poly(v.map(pt),c),line=(a,b,c,w)=>M.line(pt(a),pt(b),c,w),project=p=>M.project(pt(p));
+ function block(x,z,w,len,b,h,colors){
+  const A=x-w/2,B=x+w/2,D=z+len,H=b+h,C=[x,z+len/2,b+h/2];
+  const vs=[[[A,z,b],[B,z,b],[B,z,H],[A,z,H]],[[B,D,b],[A,D,b],[A,D,H],[B,D,H]],[[A,D,b],[A,z,b],[A,z,H],[A,D,H]],[[B,z,b],[B,D,b],[B,D,H],[B,z,H]],[[A,z,H],[B,z,H],[B,D,H],[A,D,H]],[[A,D,b],[B,D,b],[B,z,b],[A,z,b]]];
+  vs.forEach((v,i)=>face(v,colors[i]||colors[0],C));
  }
- block(basePt,0,-.96,1.30,1.92,.17,.48,black,'#555b5d','#242c30');
- block(topPt,0,-.93,1.64,1.80,.69,.65,yellow,hi,shade);
- // Rear CAT counterweight and red/white markings.
- for(let side of [-1,1]){face([[side*.57,-.941,.76],[side*.79,-.941,.76],[side*.79,-.941,1.24],[side*.57,-.941,1.24]].map(v=>topPt(...v)),'#e1e4dc');face([[side*.57,-.946,.76],[side*.79,-.946,.91],[side*.79,-.946,1.24],[side*.57,-.946,1.10]].map(v=>topPt(...v)),'#d64336')}
- block(topPt,-.29,-.74,1.11,1.39,1.05,1.30,black,'#424e51','#26383d');
- const plate=(v,c)=>face(v.map(q=>topPt(...q)),c);
- plate([[-.76,-.75,1.42],[.17,-.75,1.42],[.17,-.75,2.25],[-.76,-.75,2.25]],glass);
- plate([[-.76,.655,1.42],[.17,.655,1.42],[.17,.655,2.25],[-.76,.655,2.25]],'#72939b');
- for(let x of [-.85,.27])plate([[x,-.59,1.43],[x,.54,1.43],[x,.54,2.24],[x,-.59,2.24]],glass);
- // Udo's seated orange-clad operator, silhouetted through the glass.
- plate([[-.56,-.758,1.46],[-.05,-.758,1.46],[-.10,-.758,1.85],[-.48,-.758,1.85]],'#de862e');
- plate([[-.45,-.76,1.85],[-.16,-.76,1.85],[-.17,-.76,2.05],[-.44,-.76,2.05]],'#aa896f');
- plate([[-.56,.663,1.47],[-.05,.663,1.47],[-.10,.663,1.85],[-.48,.663,1.85]],'#dc852d');
- plate([[-.45,.665,1.85],[-.16,.665,1.85],[-.17,.665,2.05],[-.44,.665,2.05]],'#b99a7c');
- block(topPt,-.29,-.76,1.20,1.44,.15,2.32,yellow,hi,shade);
- for(let side of [-1,1])block(topPt,side*.48,-.75,.10,.10,.17,2.47,'#e7a334','#ffd779','#a56a24');
- // Blade in front of the crawlers.
- block(basePt,0,.98,1.77,.16,.41,.13,'#545b5c','#797e7e','#343a3b');
- mesh.sort((a,b)=>b.depth-a.depth);for(let f of mesh)Q(f.pts,f.col);
- let rear=P(...topPt(0,-.955,1.03)),front=P(...topPt(.40,.88,1.04));let lab=scenePoint(...topPt(0,-.955,1))[1]<scenePoint(...topPt(.4,.88,1))[1]?rear:front;if(lab[2]>8){r(lab[0]-lab[2]*.23,lab[1]-lab[2]*.12,lab[2]*.46,lab[2]*.24,'#252a2a',2);text('CAT',lab[0],lab[1]+lab[2]*.065,Math.max(5,lab[2]*.16),'#f8f2d4')}
- // Two pinned articulated hydraulic sections, moving the toothed scoop through a digging cycle.
- let cycle=time*1.65,raise=.5+.5*Math.sin(cycle),swing=Math.sin(cycle*.5);
- let shoulder=[u+d*.45,z+.30,1.19],elbow=[u+d*1.45,z+.32+swing*.32,2.62+.23*raise],wrist=[u+d*(2.70+.26*raise),z+1.0+swing*.52,.24+raise*1.53];
- seg(shoulder,elbow,shade,.33);seg(shoulder,elbow,yellow,.24);seg(elbow,wrist,shade,.30);seg(elbow,wrist,hi,.20);
- seg([shoulder[0],shoulder[1]+.13,shoulder[2]+.16],[elbow[0]-d*.30,elbow[1]+.13,elbow[2]-.26],'#5d6363',.085);seg([elbow[0]+d*.09,elbow[1]+.10,elbow[2]-.13],[wrist[0]-d*.25,wrist[1]+.10,wrist[2]+.25],'#a9b0ad',.065);
- for(let p of [shoulder,elbow,wrist]){let a=P(...p);o(a[0],a[1],a[2]*.10,a[2]*.10,'#555b5c')}
- let curl=(1-raise)*.33,wx=wrist[0],wz=wrist[1],wh=wrist[2];Q([[wx-d*.14,wz-.36,wh+.11],[wx+d*.38,wz-.36,wh-.10],[wx+d*(.47+curl),wz-.36,wh-.35],[wx-d*.04,wz-.36,wh-.32]],'#454c4e');
- Q([[wx-d*.14,wz-.36,wh+.11],[wx-d*.14,wz+.36,wh+.11],[wx+d*.38,wz+.36,wh-.10],[wx+d*.38,wz-.36,wh-.10]],'#717779');
- Q([[wx+d*.38,wz-.36,wh-.10],[wx+d*.38,wz+.36,wh-.10],[wx+d*(.47+curl),wz+.36,wh-.35],[wx+d*(.47+curl),wz-.36,wh-.35]],'#596063');
- for(let j=0;j<4;j++)seg([wx+d*(.47+curl),wz-.28+j*.18,wh-.35],[wx+d*(.61+curl),wz-.28+j*.18,wh-.38],'#343a3b',.07);
- if(raise>.48&&raise<.82)for(let j=0;j<5;j++){let f=(time*2+j*.18)%1,a=P(wx+d*.33,wz+(j-2)*.10,Math.max(.05,wh-.12-f*.75));o(a[0],a[1],a[2]*.035,a[2]*.027,'#8e6e44')}
+ function sideSignLabel(x,d,h,small=false){
+  let a=project([x,d,h]);if(a[2]<6)return;let s=a[2];
+  r(a[0]-s*.20,a[1]-s*.095,s*.40,s*.21,'#24292a',1);
+  text('CAT',a[0],a[1]+s*.065,Math.max(3.2,s*.145),'#fff8df');
+  if(s>13&&!small)text('301.6',a[0],a[1]+s*.19,Math.max(3,s*.08),'#f8f6e8');
+ }
+ // Closed rounded continuous rubber tracks; the side profiles include
+ // recessed rollers, sprockets and raised individual tread pads.
+ const prof=[[-1.00,.15],[-.93,.08],[.91,.08],[1.00,.17],[1.00,.36],[.88,.47],[-.88,.47],[-1.00,.35]];
+ for(let d of [-1,1]){
+  const cx=d*.48,A=cx-.16,B=cx+.16,C=[cx,0,.26],a=prof.map(([z,h])=>[A,z,h]),b=prof.map(([z,h])=>[B,z,h]);
+  for(let i=0;i<prof.length;i++){let j=(i+1)%prof.length;face([a[i],b[i],b[j],a[j]],i%2?'#343b3c':'#404748',C)}
+  for(let x of [A,B])face(prof.map(([z,h])=>[x,z,h]),'#272d2e',C,()=>{
+   let e=x+(x<C[0]?-.004:.004);poly([[-.87,.17],[.87,.17],[.90,.32],[.79,.39],[-.79,.39],[-.90,.32]].map(([z,h])=>[e,z,h]),'#555e60');
+   for(let j=0;j<5;j++){let v=-.74+j*.37,rr=j===0||j===4?.135:.105;poly(Array.from({length:12},(_,k)=>[e,v+rr*Math.cos(k*Math.PI/6),.26+rr*Math.sin(k*Math.PI/6)]),'#343b3c')}
+  });
+  for(let j=0;j<10;j++){let t=-.89+j*.195;block(cx,t,.34,.052,.466,.025,['#666b69','#575e5c','#4f5553'])}
+ }
+ block(0,-.8,.90,1.60,.40,.19,[black,'#353f41','#394244']);
+ // Blade and linkage at the front of the track frame.
+ for(let x of [-.39,.39])block(x,-1.23,.10,.41,.19,.10,['#40494b','#50595b']);
+ block(0,-1.35,1.34,.14,.12,.34,['#43494b','#3b4445','#667074','#667074','#848c8b']);
+ // Yellow counterweight around the lower black cabin.
+ block(0,-.73,1.23,1.55,.59,.56,[yellow,shade,shade,yellow,bright]);
+ block(.08,.47,1.11,.36,.91,.38,[yellow,shade,shade,yellow,bright]);
+ // Closed black cab framing and deep glass all around (black roof as in photo).
+ const ca=-.26,front=-.71,back=.70,left=-.61,right=.09,bottom=1.03,top=2.19,centre=[ca,0,1.6];
+ face([[left,front,bottom],[right,front,bottom],[right,front,top],[left,front,top]],black,centre,()=>{
+  poly([[left+.065,front-.006,1.13],[right-.06,front-.006,1.13],[right-.06,front-.006,2.10],[left+.065,front-.006,2.10]],'#526f77');
+  poly([[left+.10,front-.009,1.17],[left+.29,front-.009,1.17],[left+.18,front-.009,2.05],[left+.08,front-.009,2.05]],'#87a1a2');
+  if(!loaded){poly([[-.48,front-.012,1.20],[-.12,front-.012,1.20],[-.17,front-.012,1.68],[-.44,front-.012,1.68]],'#d78936');let a=project([-.30,front-.016,1.81]);o(a[0],a[1],a[2]*.115,a[2]*.145,'#b99579')}
+  line([-.45,front-.016,1.20],[-.24,front-.016,1.54],'#242d31',.022);
+ });
+ face([[right,back,bottom],[left,back,bottom],[left,back,top],[right,back,top]],black,centre,()=>{
+  poly([[left+.07,back+.006,1.21],[right-.07,back+.006,1.21],[right-.07,back+.006,2.10],[left+.07,back+.006,2.10]],'#536e76');
+ });
+ for(let x of [left,right])face([[x,front,bottom],[x,back,bottom],[x,back,top],[x,front,top]],black,centre,()=>{
+  let xx=x+(x===left?-.007:.007);
+  poly([[xx,front+.075,1.14],[xx,.22,1.14],[xx,.22,2.10],[xx,front+.075,2.10]],glass);
+  poly([[xx,.29,1.20],[xx,back-.07,1.20],[xx,back-.07,2.10],[xx,.29,2.10]],'#435b65');
+  if(!loaded){poly([[xx,-.25,1.22],[xx,.11,1.22],[xx,.05,1.72],[xx,-.22,1.72]],'#d78936');let a=project([xx,-.07,1.85]);o(a[0],a[1],a[2]*.102,a[2]*.13,'#c0987a')}
+  line([xx,.23,1.11],[xx,.23,2.16],'#293234',.052);line([xx,.20,1.37],[xx,.05,1.37],'#242b2d',.045);
+ });
+ block(ca,front-.065,.82,1.54,2.18,.15,['#303739','#272e30','#252b2d','#303839','#454d50']);
+ for(let x of [-.53,.03])block(x,front-.09,.15,.13,2.18,.12,['#dce1d7','#3e4748','#3a4547']);
+ for(let d of [-1,1])face([[d*.618,.39,.69],[d*.618,.73,.69],[d*.618,.73,1.14],[d*.618,.39,1.14]],shade,[0,.56,.90],()=>sideSignLabel(d*.625,.56,.99));
+ face([[-.42,.84,.72],[.42,.84,.72],[.42,.84,1.16],[-.42,.84,1.16]],shade,[0,.60,.94],()=>sideSignLabel(0,.847,1.03,true));
+ // Curved two-section yellow boom, exposed hydraulic cylinders and black hoses.
+ let lift=loaded?0:.5+.5*Math.sin(time*1.65),x=.37;
+ let pivot=[x,-.49,1.03],elbow=loaded?[x,-.44,2.09]:[x,-1.39,2.38+.17*lift],
+ wrist=loaded?[x,-1.18,.67]:[x,-2.36-.18*lift,.28+1.23*lift];
+ let curve=loaded?[x,-.73,1.58]:[x,-.75,1.79+.08*lift];
+ function bar(a,b,width,height,c){
+  const dz=b[1]-a[1],dh=b[2]-a[2],len=Math.hypot(dz,dh)||1,ny=-dh/len*height/2,nh=dz/len*height/2;
+  const v=(p,dx,sign)=>[p[0]+dx,p[1]+sign*ny,p[2]+sign*nh];
+  const v0=v(a,-width/2,-1),v1=v(a,width/2,-1),v2=v(a,width/2,1),v3=v(a,-width/2,1),v4=v(b,-width/2,-1),v5=v(b,width/2,-1),v6=v(b,width/2,1),v7=v(b,-width/2,1),C=a.map((n,i)=>(n+b[i])/2);
+  [[v0,v1,v2,v3],[v4,v7,v6,v5],[v0,v4,v5,v1],[v1,v5,v6,v2],[v2,v6,v7,v3],[v3,v7,v4,v0]].forEach((v,i)=>face(v,Array.isArray(c)?c[i% c.length]:c,C));
+ }
+ bar(pivot,curve,.23,.28,[shade,yellow,shade,yellow,bright,yellow]);bar(curve,elbow,.22,.24,[shade,yellow,shade,yellow,bright,yellow]);bar(elbow,wrist,.18,.20,[shade,yellow,shade,yellow,bright,yellow]);
+ const cylinder=(a,b)=>{let mid=a.map((n,i)=>n+(b[i]-n)*.57);bar(a,mid,.115,.115,['#292f31','#434c50','#343c40']);bar(mid,b,.055,.055,['#d4dbd9','#aab5b7','#c9d0ce'])};
+ const off=(p,dx,dz,dh)=>[p[0]+dx,p[1]+dz,p[2]+dh];
+ cylinder(off(pivot,.15,.08,.08),off(elbow,.15,.16,-.16));
+ cylinder(off(elbow,-.14,.06,-.10),off(wrist,-.14,.07,.18));
+ for(let d of [-1,1])for(let q of [pivot,elbow,wrist]){
+  const a=off(q,d*.13,0,0);M.item([pt(a)],()=>{let p=project(a);o(p[0],p[1],p[2]*.063,p[2]*.063,'#555d5d');o(p[0],p[1],p[2]*.027,p[2]*.027,'#b8bebb')});
+ }
+ const w=wrist,reach=loaded?.33:.44,tip=[w[0],w[1]-reach,w[2]-.20];
+ // Solid curved steel bucket, open scoop and individual teeth.
+ let section=[[w[1]+.09,w[2]+.08],[w[1]-.11,w[2]+.10],[tip[1],tip[2]],[tip[1]+.09,tip[2]-.14],[w[1]+.01,w[2]-.13],[w[1]+.13,w[2]-.04]];
+ for(let xx of [w[0]-.24,w[0]+.24])face(section.map(([d,h])=>[xx,d,h]),'#4a5355',[w[0],w[1],w[2]-.06]);
+ for(let i=0;i<section.length-1;i++){let [d,h]=section[i],[e,f]=section[i+1];face([[w[0]-.24,d,h],[w[0]+.24,d,h],[w[0]+.24,e,f],[w[0]-.24,e,f]],i===2?'#818a87':'#5c6669',[w[0],w[1],w[2]-.06])}
+ for(let i=0;i<4;i++)block(w[0]-.18+i*.12,tip[1]-.07,.061,.10,tip[2]-.035,.055,['#343b3e','#596364']);
+ if(!loaded&&lift>.48&&lift<.72)for(let j=0;j<5;j++){let f=(time*2+j*.18)%1,a=project([w[0]+(j-2)*.08,w[1]-.30,Math.max(.05,w[2]-.12-f*.75)]);o(a[0],a[1],a[2]*.035,a[2]*.027,'#8e6e44')}
 }
-function udoPlanwagen(d,z,parkX=null){
- let u=parkX===null?d*6.5:parkX,a=P(u,z);if(scenePoint(u,z)[1]<-12||a[2]<3||a[0]<-100||a[0]>540)return;
- // Silver low-loader: uncluttered low deck, outer tandem wheels, drawbar and rear loading ramps.
- let silver='#a5adb0',light='#d5dad9',edge='#7b868b',dark='#303638';
- let deckZ=z+7.05,len=4.2,backView=scenePoint(u,deckZ+2)[1]<scenePoint(u,z+2.5)[1];
- if(backView)railRescueVan(u,z,true,0,false,true);
- let shadow=P(u,deckZ+2.1);o(shadow[0],shadow[1],shadow[2]*1.3,shadow[2]*.33,'#0004');
- for(let dx of [-1,1])for(let dz of [2.4,3.23]){
-  box(u+dx*1.02,deckZ+dz-.34,.34,.68,.68,dark,'#4e5558','#22282b');
-  let p=P(u+dx*1.20,deckZ+dz,.34);o(p[0],p[1],p[2]*.10,p[2]*.14,'#aab0b0');
+function udoExcavator(d,z){
+ const u=d*7.15,p=P(u,z);if(scenePoint(u,z)[1]<-6||p[2]<3.2||p[0]<-100||p[0]>540)return;
+ const M=serviceMesh(u,z,0);o(p[0],p[1],p[2]*1.05,p[2]*.22,'#0003');
+ udoBaggerMesh(M,[0,0],-d*(Math.PI/2+.24+.13*Math.sin(time*.8)),0,false);M.draw();
+}
+function udoPlanwagen(d,z,parkX=null,loaded=false){
+ const u=parkX===null?d*6.5:parkX,L=11.35,a=P(u,z+L/2);if(scenePoint(u,z+L/2)[1]<-13||a[2]<3||a[0]<-a[2]*7||a[0]>440+a[2]*7)return;
+ const M=serviceMesh(u,z,L),white='#f3f5ef',side='#d9dfdc',dark='#343c40',silver=['#aeb7ba','#9da8ad','#89949a','#a7b2b5','#dce1e0'],W=1.06,bed=2.55,end=5.86;
+ M.shadow(2.5);
+ for(let d of [-1,1])for(let t of [.86,4.78])M.wheel(d*.97,t,.39,.30);
+ M.solid(0,.27,1.88,5.50,.36,.28,[dark,'#3f4b51','#3e4649']);
+ // Short white cab with raked windscreen and contrasting black bumper;
+ // separate from the Ford flatbed model.
+ const cab=[[0,.91,.50,.92,1.11],[.17,1.04,.47,.97,1.22],[.48,W,.53,1.09,1.39],[1.22,W,.54,1.19,2.32],[1.50,W,.54,1.19,2.47],[2.28,W,.54,1.19,2.47],[2.50,.97,.56,1.18,2.35]];
+ const q=(a,b,h0,h1,c)=>M.poly([[a,-.012,h0],[b,-.012,h0],[b,-.012,h1],[a,-.012,h1]],c);
+ M.shell(cab,j=>j===5?'#fbfcf8':j===4||j===6?'#edf0ed':j===2||j===3||j===7||j===8?side:white,(j,k,v)=>{
+  if(j===5&&k===2){M.patch(v,.06,.04,.96,.96,'#293c44');M.patch(v,.09,.07,.94,.93,'#55727e');M.patchShape(v,[[.13,.09],[.86,.09],[.86,.26],[.14,.29]],'#75919b');M.line(M.uv(v,.13,.09),M.uv(v,.19,.48),'#28373e',.035);M.line(M.uv(v,.13,.52),M.uv(v,.19,.88),'#28373e',.035);
+   if(loaded){let a=M.project(M.uv(v,.45,.28)),s=a[2];o(a[0],a[1],s*.115,s*.15,'#d3a184');o(a[0],a[1]+s*.22,s*.18,s*.13,'#354658')}
+  }
+  if(j===3||j===7){const T=t=>j===7?1-t:t;
+   if(k===2||k===3||k===4){M.patchShape(v,[[.08,T(.10)],[.93,T(.10)],[.93,T(.88)],[.19,T(.88)]],'#2f4249');M.patchShape(v,[[.15,T(.15)],[.87,T(.15)],[.87,T(.82)],[.22,T(.82)]],'#526f79')}
+  }
+  if(j===2||j===8){const T=t=>j===8?1-t:t;if(k===4){M.line(M.uv(v,.95,T(.12)),M.uv(v,.95,T(.96)),'#a1afaf',.025);M.line(M.uv(v,.71,T(.81)),M.uv(v,.91,T(.81)),dark,.053)}}
+  if(j===10){q(-.78,.78,.50,.69,'#292f32');q(-.52,.52,.79,1.00,'#232b30');for(let d of [-1,1])q(d*.67-.15,d*.67+.15,.81,1.04,'#dce5e3');q(-.24,.24,.55,.65,'#efefe7');let e=M.project([0,-.019,.90]);o(e[0],e[1],e[2]*.075,e[2]*.065,'#b8bec0');o(e[0],e[1],e[2]*.045,e[2]*.040,'#343c40')}
+  if(j===11)M.poly([[-.72,2.508,1.39],[.72,2.508,1.39],[.66,2.508,2.15],[-.66,2.508,2.15]],'#617a83');
+  if(j===5&&k===1)for(let t of [.1,.28,.67,.85])M.patchShape(v,[[.15,t],[.37,t],[.50,t+.055],[.28,t+.055]],'#b84b41');
+ });
+ for(let d of [-1,1]){M.solid(d*1.12,.91,.22,.28,1.66,.25,[white,white,dark,dark]);M.solid(d*1.02,1.02,.16,.09,1.70,.075,[dark,dark]);}
+ // Rectangular orange canvas body, slightly rounded upper corners, silver sill.
+ M.solid(0,bed,2.22,end-bed,.83,.30,silver);
+ const tarp=[[bed,1.11,1.10,2.69,2.83],[bed+.10,1.12,1.10,2.74,2.94],[end-.10,1.12,1.10,2.74,2.94],[end,1.11,1.10,2.69,2.83]];
+ M.shell(tarp,j=>j===5?'#ffc36d':j===4||j===6?'#f0a045':j===10?'#d48a3e':j===11?'#c8792e':'#eca04a',(j,k,v)=>{
+  if((j===2||j===3||j===7||j===8)&&k===1){for(let i=0;i<7;i++){let s=.055+i*.145;M.line(M.uv(v,s,.06),M.uv(v,s,.94),i%2?'#d18a3d':'#f9b761',.024)}}
+  if(j===11){M.line([0,end+.009,1.15],[0,end+.009,2.69],'#ac6829',.035);for(let d of [-1,1])M.line([d*.91,end+.008,1.17],[d*.91,end+.008,2.65],'#b97532',.033)}
+ });
+ M.solid(0,end-.04,2.11,.12,.42,.18,[dark,dark]);for(let d of [-1,1])M.solid(d*.82,end+.07,.29,.05,.53,.14,['#b9342d','#da4739']);
+ // Hitched, low-loading tandem trailer, with raised rear ramps and solid deck.
+ const deck=7.02,D=4.23,deckH=.43;
+ for(let d of [-1,1])for(let t of [deck+2.35,deck+3.16])M.wheel(d*.97,t,.34,.29);
+ for(let i=0;i<14;i++){let t=deck+i*D/14;M.solid(0,t,1.82,D/14,.22,deckH-.22,silver)}
+ for(let d of [-1,1]){
+  M.solid(d*.88,deck,.09,D,.38,.085,silver);M.solid(d*1.00,deck+1.92,.34,1.72,.68,.12,silver);
+  M.solid(d*.53,deck+D-.11,.47,.12,.42,1.15,silver);
+  for(let j=0;j<6;j++){const h=.55+j*.17;M.item([[d*.53,deck+D+.015,h]],()=>M.line([d*.53-.18,deck+D+.015,h],[d*.53+.18,deck+D+.015,h],'#657379',.035))}
+  M.solid(d*.72,deck+D+.012,.21,.08,.35,.13,['#b52e28','#e25743']);
+  // Drawbar angles converge onto the truck's hitch.
+  const A=[d*.76,deck,.28],B=[0,5.96,.49];M.item([A,B],()=>M.line(A,B,'#9ba6aa',.10));
  }
- box(u,deckZ,1.74,len,.20,edge,silver,'#606b70',.14);
- box(u,deckZ,1.84,len,.075,silver,light,edge,.34);
- for(let dx of [-1,1]){
-  box(u+dx*.87,deckZ,.075,len,.09,silver,'#f1f3ef',edge,.39);
-  box(u+dx*1.04,deckZ+1.98,.46,1.67,.13,silver,light,edge,.69);
-  for(let j=0;j<4;j++){let p=P(u+dx*.81,deckZ+.30+j*1.05,.44);o(p[0],p[1],p[2]*.045,p[2]*.035,'#5c6669')}
-  // Two upright, perforated loading ramps at the rear.
-  box(u+dx*.53,deckZ+len-.04,.48,.12,1.17,silver,light,edge,.39);
-  for(let j=0;j<6;j++)seg([u+dx*.53-.20,deckZ+len-.058,.48+j*.18],[u+dx*.53+.20,deckZ+len-.058,.48+j*.18],'#687378',.05);
-  box(u+dx*.78,deckZ+len-.09,.21,.16,.12,'#b52e28','#e25743','#7b2726',.22);
-  seg([u+dx*.75,deckZ,.26],[u,z+5.91,.54],silver,.105);
+ M.solid(0,5.91,.26,.25,.42,.16,[dark,silver[0]]);
+ if(loaded){
+  // Machine is secured with the folded boom entirely within the trailer
+  // footprint. The tracks rest on the top surface (not inside the bed).
+  udoBaggerMesh(M,[0,deck+2.18],Math.PI,deckH-.08,true);
+  for(let d of [-1,1])for(let t of [deck+1.45,deck+2.94]){const A=[d*.91,t,.45],B=[d*.50,t+.25,.72];M.item([A,B],()=>M.line(A,B,'#e0ad35',.045))}
  }
- for(let j=0;j<13;j++)seg([u-.80,deckZ+.15+j*.30,.418],[u+.80,deckZ+.15+j*.30,.418],'#b3bdbf',.018);
- box(u,z+5.89,.23,.27,.15,edge,light,dark,.43);
- if(!backView)railRescueVan(u,z,true,0,false,true);
+ M.draw();
 }
 const udoSites=[{at:325,d:1},{at:265,d:1},{at:418,d:1},{at:345,d:-1}];
 function udoClearing(t,d){if(!udoActive())return false;let site=udoSites[area];return site.d===d&&t>site.at-12&&t<site.at+23}
