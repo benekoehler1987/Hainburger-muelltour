@@ -135,7 +135,8 @@ const townTurn=463,townRadius=9,townEnd=townTurn+townRadius*Math.PI/2;
 const lakeTurnStart=70,lakeRadius=9,lakeArc=lakeRadius*Math.PI/2,
  lakeSecond=lakeTurnStart+lakeArc+46,lakeAlongStart=lakeSecond+lakeArc,
  lakeThird=lakeAlongStart+64,lakeFourth=lakeThird+lakeArc+25,
- lakeRouteEnd=lakeFourth+lakeArc;
+ lakeRouteEnd=lakeFourth+lakeArc,
+ farmRadius=8,farmTurnStart=lakeRouteEnd+31,farmArc=farmRadius*Math.PI/2,farmTurnEnd=farmTurnStart+farmArc;
 let fieldFixed=false;
 function fieldRoute(t){
  if(t<=lakeTurnStart)return {x:0,z:t,a:0};
@@ -146,7 +147,9 @@ function fieldRoute(t){
  if(t<lakeThird+lakeArc){let a=(t-lakeThird)/lakeRadius;return {x:64+lakeRadius*(1-Math.cos(a)),z:6-lakeRadius*Math.sin(a),a:Math.PI-a}}
  if(t<=lakeFourth)return {x:73+t-lakeThird-lakeArc,z:-3,a:Math.PI/2};
  if(t<lakeRouteEnd){let a=(t-lakeFourth)/lakeRadius;return {x:98+lakeRadius*Math.sin(a),z:-3+lakeRadius*(1-Math.cos(a)),a:Math.PI/2-a}}
- return {x:107,z:6+t-lakeRouteEnd,a:0};
+ if(t<=farmTurnStart)return {x:107,z:6+t-lakeRouteEnd,a:0};
+ if(t<farmTurnEnd){let a=(t-farmTurnStart)/farmRadius;return {x:107+farmRadius*(1-Math.cos(a)),z:37+farmRadius*Math.sin(a),a}}
+ return {x:115+t-farmTurnEnd,z:45,a:Math.PI/2};
 }
 function fieldPoint(u,v,h=0){
  const cam=fieldRoute(pos),a=fieldFixed?{x:u,z:v+pos,a:0}:fieldRoute(pos+v),
@@ -154,7 +157,7 @@ function fieldPoint(u,v,h=0){
   dx=wx-cam.x,dz=wz-cam.z,cs=Math.cos(cam.a),sn=Math.sin(cam.a);
  return [dx*cs-dz*sn,dx*sn+dz*cs,h];
 }
-function fieldLakeClear(t){return t>lakeTurnStart-23&&t<lakeRouteEnd+26}
+function fieldLakeClear(t){return t>lakeTurnStart-23&&t<farmTurnEnd+15}
 function fieldObjectVisible(u,z){let a=scenePoint(u,z),p=P(u,z);return a[1]>-5&&a[1]<180&&p[0]>-p[2]*2.5&&p[0]<440+p[2]*2.5}
 
 function townRoute(t){if(t<=townTurn)return {x:0,z:t,a:0};if(t<townEnd){let a=(t-townTurn)/townRadius;return {x:townRadius*(1-Math.cos(a)),z:townTurn+townRadius*Math.sin(a),a}}return {x:townRadius+t-townEnd,z:townTurn+townRadius,a:Math.PI/2}}
@@ -194,10 +197,11 @@ chapelView=0;
 if(depot){let look=depotLook(pos);camYaw=look.yaw;camKey='depot';camLastPos=pos;truckYaw=0;camBank=0;camShift=0;camZoom=look.zoom;curveCache.clear();return}
 let heading=roadHeading(pos+5),behind=roadHeading(pos-5),ahead=roadHeading(pos+12),diff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b)),bend=cl(diff(ahead,behind),-1.15,1.15);
 let lakeLook=area===2?depotSmooth(lakeAlongStart+4,lakeAlongStart+16,pos)*(1-depotSmooth(lakeThird-17,lakeThird-4,pos)):0;
-let desired=cl(diff(heading,behind)-.33*lakeLook,-.46,.32),key=area+':road';
+let farmLook=area===2?depotSmooth(lakeRouteEnd+1,lakeRouteEnd+9,pos)*(1-depotSmooth(farmTurnStart-10,farmTurnStart-2,pos)):0;
+let desired=cl(diff(heading,behind)-.33*lakeLook-.23*farmLook,-.46,.32),key=area+':road';
 if(key!==camKey||!Number.isFinite(camLastPos)||Math.abs(pos-camLastPos)>30){camYaw=desired;camKey=key}else camYaw+=(desired-camYaw)*(1-Math.exp(-Math.abs(pos-camLastPos)/3));camLastPos=pos;
 truckYaw=cl(camYaw+diff(ahead,heading)*.18,-.4,.4);
-camBank=-bend*.012;camZoom=1-Math.abs(bend)*.035-.09*lakeLook;camShift=-camYaw*16;curveCache.clear();
+camBank=-bend*.012;camZoom=1-Math.abs(bend)*.035-.09*lakeLook-.045*farmLook;camShift=-camYaw*16;curveCache.clear();
 }
 function roadPoint(u,v,h=0){
 let a=curveCache.get(v);if(!a){let t=pos+v,ang=roadHeading(pos),sn=Math.sin(ang),cs=Math.cos(ang),slope=roadHeading(t),dx=path(t)-path(pos);a=[dx*cs-v*sn,dx*sn+v*cs,Math.cos(slope-ang),Math.sin(slope-ang)];curveCache.set(v,a)}
@@ -1274,20 +1278,102 @@ function fieldLandscape(){
   // The road stubs turn the curved driving line into recognisable junctions.
   const asphalt='#646b6b';
   lakeQ([[-2.8,69], [2.8,69],[2.8,116],[-2.8,116]],asphalt);
-  lakeQ([[-24,76], [9,76],[9,82],[-24,82]],asphalt);
-  lakeQ([[54,76],[88,76],[88,82],[54,82]],asphalt);
+  lakeQ([[-24,76], [9,76],[9,82],[-24,82]],'#aaa391');
+  lakeQ([[54,76],[88,76],[88,82],[54,82]],'#aaa391');
   lakeQ([[61,8],[67,8],[67,-23],[61,-23]],asphalt);
   lakeQ([[96,-6],[129,-6],[129,0],[96,0]],asphalt);
  }finally{fieldFixed=old}
 }
 // Continuous road geometry in travelled-distance coordinates. We draw it
 // over the fixed world ground, avoiding warped crop strips at the hairpins.
+// Hofgut Mainau: stylised farm buildings and livestock, fixed in world space.
+// The fifth right turn passes the farm's entrance and leads into the fields.
+function mainauGround(){
+ const old=fieldFixed;fieldFixed=true;
+ try{
+  // Yard and farm entrance on the right, with a fenced green paddock.
+  lakeQ([[109.8,17],[114.5,17],[114.5,14],[136,14],[136,34.8],[112.5,34.8],[112.5,23],[109.8,23]],'#a8a69a');
+  lakeQ([[112,7],[129,7],[129,13.3],[112,13.3]],'#91a965');
+  lakeQ([[113.0,25],[122.5,25],[122.5,35.8],[113.0,35.8]],'#89a75d');
+  // Road junction at Hof Mainau continues ahead while Eddie turns right.
+  lakeQ([[104.1,34],[109.9,34],[109.9,67],[104.1,67]],'#aaa391');
+  lakeQ([[107,42.1],[116,42.1],[116,47.9],[107,47.9]],'#aaa391');
+ }finally{fieldFixed=old}
+}
+function mainauDetails(){
+ const old=fieldFixed;fieldFixed=true;
+ try{
+  const a=scenePoint(121,24-pos);if(a[1]<-28||a[1]>145||Math.abs(a[0])>Math.max(28,a[1]+35))return;
+  const items=[];
+  const add=(x,z,kind,data)=>{let q=scenePoint(x,z-pos);if(q[1]>-9&&q[1]<150)items.push({x,z:z-pos,kind,data,depth:q[1]})};
+  add(119.5,17.1,'farmhouse');add(130.2,25.9,'barn');add(132,12.4,'shed');add(128.5,34,'silo');
+  add(113.8,20.0,'sign');add(114,10,'tree',933);add(135.5,12,'tree',934);add(135.8,33.5,'tree',935);
+  add(117.1,28.6,'cow',0);add(120,33.1,'cow',1);add(119.8,27.3,'cow',2);add(115.8,34.1,'cow',3);
+  add(124,18.3,'hay',0);add(125,17.3,'hay',1);
+  // Paddock fencing is drawn as short segments to maintain sensible
+  // occlusion while Eddie approaches and turns at the farm.
+  for(let x=113;x<122.5;x+=1.75){add(x,25,'fenceX',1.75);add(x,35.8,'fenceX',1.75)}
+  for(let z=25;z<35.8;z+=1.8){add(113,z,'fenceZ',1.8);add(122.5,z,'fenceZ',1.8)}
+  items.sort((a,b)=>b.depth-a.depth);
+  function cow(x,z,k){
+   const b=k%2===0?'#e7e4d8':'#af7954',dark=k%2===0?'#383b38':'#7b5139';
+   // Broad body, head, legs, dark patches and small ears.
+   let p=P(x,z,0);if(p[2]<3.4||p[0]<-p[2]*2||p[0]>440+p[2]*2)return;
+   for(let d of [-1,1])for(let t of [-.54,.48])box(x+d*.31,z+t,.15,.19,.53,'#544a40','#75695b','#51443a');
+   box(x,z-.67,.88,1.42,.70,b,'#f1e9d8',b,.50);box(x+.02,z-.89,.44,.49,.42,b,'#e5d7c5',b,.61);
+   box(x+.02,z-1.10,.42,.25,.23,'#b49a86','#d4c2b0','#8c7265',.57);for(let d of [-1,1])box(x+d*.28,z-.93,.16,.12,.09,dark,'#b2957d',dark,.95);
+   for(let d of [-1,1])Q([[x+d*.446,z-.26,.63],[x+d*.446,z+.28,.62],[x+d*.446,z+.45,1.10],[x+d*.446,z-.12,1.14]],dark);
+   seg([x,z+.73,1.00],[x-.08,z+.87,.51],dark,.055);
+  }
+  for(let {x,z,kind,data} of items){
+   if(kind==='tree'){let p=P(x,z);if(scenePoint(x,z)[1]>3&&p[0]>-p[2]*2&&p[0]<440+p[2]*2)tree(x,z,data);continue}
+   if(kind==='farmhouse'){
+    box(x,z-3.1,6.0,6.2,2.85,'#e9dfc9','#efe7d2','#c6bdab');roof(x,z-3.25,6.35,6.5,2.85,1.66);
+    for(let d of [-1,1])for(let j of [0,1])win(x+d*1.35,z-3.13,.62+j*1.15,.85);
+    box(x,z-3.17,.82,.08,1.69,'#76614e','#887560','#6f5c49');
+    box(x+1.6,z+.6,.47,.45,1.32,'#a67e66','#b89379','#866454',3.65);
+    continue
+   }
+   if(kind==='barn'){
+    const W=12.4,D=13.8;box(x,z-D/2,W,D,3.05,'#ad9e88','#c5b7a0','#968673');
+    roof(x,z-D/2-.16,W+.48,D+.32,3.05,2.45);
+    // Wide dark cattle-shed bays and timber cladding.
+    for(let j=0;j<5;j++){let v=z-D/2+1.0+j*2.52;Q([[x-W/2-.012,v,.32],[x-W/2-.012,v+1.84,.32],[x-W/2-.012,v+1.84,2.65],[x-W/2-.012,v,2.65]],'#524f48');
+     for(let k=0;k<4;k++)seg([x-W/2-.027,v,.63+k*.37],[x-W/2-.027,v+1.84,.63+k*.37],'#9da097',.046)}
+    for(let d of [-1,1])box(x+d*2.34,z-D/2-.035,2.8,.075,2.50,'#746a5d','#928375','#655b50');
+    seg([x,z-D/2-.05,0],[x,z-D/2-.05,2.54],'#807467',.095);continue
+   }
+   if(kind==='shed'){
+    box(x,z-1.8,5.5,3.6,2.10,'#9b9281','#b0aa96','#8b8576');roof(x,z-1.9,5.8,3.8,2.10,.85);
+    box(x,z-1.85,2.8,.065,1.8,'#55564e','#76786d','#444941');continue
+   }
+   if(kind==='silo'){
+    const rad=.85,H=4.5;
+    for(let j=0;j<16;j++){let a=j*Math.PI/8,b=(j+1)*Math.PI/8;Q([[x+rad*Math.cos(a),z+rad*Math.sin(a),0],[x+rad*Math.cos(b),z+rad*Math.sin(b),0],[x+rad*Math.cos(b),z+rad*Math.sin(b),H],[x+rad*Math.cos(a),z+rad*Math.sin(a),H]],j%2?'#9ea9aa':'#bcc4c4');Q([[x+rad*Math.cos(a),z+rad*Math.sin(a),H],[x+rad*Math.cos(b),z+rad*Math.sin(b),H],[x,z,H+.42]],'#cbd1ce')}
+    continue
+   }
+   if(kind==='sign'){
+    for(let d of [-1,1])seg([x+d*.98,z,0],[x+d*.98,z,1.85],'#79776b',.09);
+    Q([[x-1.36,z-.05,1.30],[x+1.36,z-.05,1.30],[x+1.36,z-.05,1.88],[x-1.36,z-.05,1.88]],'#eee5cb');
+    Q([[x-1.29,z-.055,1.36],[x+1.29,z-.055,1.36],[x+1.29,z-.055,1.82],[x-1.29,z-.055,1.82]],'#556b4a');
+    let p=P(x,z-.06,1.46);if(p[2]>5)text('Hofgut Mainau',p[0],p[1],Math.max(4,p[2]*.174),'#f8f2d8');continue
+   }
+   if(kind==='cow'){cow(x,z,data);continue}
+   if(kind==='hay'){box(x,z,.98,.89,.82,'#c6af65','#dfc88b','#ab9559');continue}
+   if(kind==='fenceX'||kind==='fenceZ'){
+    let xx=x+(kind==='fenceX'?data:0),zz=z+(kind==='fenceZ'?data:0);
+    seg([x,z,0],[x,z,1.04],'#7b725c',.09);for(let h of [.30,.76])seg([x,z,h],[xx,zz,h],'#93876e',.08)
+   }
+  }
+ }finally{fieldFixed=old}
+}
+
 function fieldRoadSurface(){
  const pieces=[],lo=Math.floor((pos-25)/2)*2,hi=pos+235;
  for(let t=lo;t<hi;t+=2){let z=t-pos,depth=fieldPoint(0,z+1)[1];if(depth<-18)continue;pieces.push({t,z,depth})}
  pieces.sort((a,b)=>b.depth-a.depth);
  for(let {t,z} of pieces){
-  const paved=t>lakeTurnStart-26&&t<lakeRouteEnd+12;
+  const paved=(t>lakeTurnStart-26&&t<lakeTurnStart+lakeArc*.46)||(t>lakeSecond+lakeArc*.42&&t<lakeRouteEnd+12);
   Q([[-4.45,z],[4.45,z],[4.45,z+2.01],[-4.45,z+2.01]],paved?'#a1a794':'#c0b9a6');
   Q([[-3,z],[3,z],[3,z+2.01],[-3,z+2.01]],paved?'#646b6b':'#aaa391');
  }
@@ -1345,7 +1431,7 @@ for(let j=0;j<4;j++){let v=d*(9+j*2.7);Q([[v,z],[v+d*1.7,z],[v+d*1.7,z+6],[v,z+6
 box(u,z+6,3,2.4,2,'#9b8a6c','#595951','#786d59');for(let j=0;j<5;j++)box(d*(7+j*3),z-2,.12,.12,1,'#737d6c','#c9c7ab','#59634f');
 }
 function railCrossing(){
-if(area===2&&pos<lakeRouteEnd-6)return;let z=railAt-pos;if(z< -22||z>170)return;
+if(area===2&&pos<farmTurnEnd-6)return;let z=railAt-pos;if(z< -22||z>170)return;
 Q([[-65,z-2.6],[65,z-2.6],[65,z+2.6],[-65,z+2.6]],'#77766f');
 for(let u=-65;u<65;u+=1.3)Q([[u,z-1.6],[u+.27,z-1.6],[u+.27,z+1.6],[u,z+1.6]],'#514941');
 for(let d of [-1,1]){Q([[-65,z+d*.85],[65,z+d*.85],[65,z+d*.85+.13],[-65,z+d*.85+.13]],'#d0d5d4');Q([[-65,z+d*.85+.13],[65,z+d*.85+.13],[65,z+d*.85+.19],[-65,z+d*.85+.19]],'#41484b')}
@@ -2713,7 +2799,7 @@ function depotTip(q){
  o(0,s*.22,s*.22,s*.07,'#303536');o(0,-s*.16,s*.30,s*.10,'#686d6b');o(0,-s*.17,s*.26,s*.077,f<.46?'#746650':'#161b1c');g.restore();
  if(f>.30&&f<.78)for(let j=0;j<8;j++){let t=(f*3+j*.13)%1;let u=P(q.x+.95+t*.30,q.z+(j%3-1)*.10,1.9-t*.67);o(u[0],u[1],Math.max(1,s*.045),Math.max(1,s*.035),['#bcb59c','#776650','#9b9e88'][j%3])}
 }
-function world(){let sky=g.createLinearGradient(0,0,0,180);sky.addColorStop(0,'#72b3d9');sky.addColorStop(1,'#e2efe2');g.fillStyle=sky;g.fillRect(0,0,440,510);o(354,45,24,24,'#fff0b6');for(let i=0;i<5;i++){o(28+i*97,54+(i%2)*18,29,9,'#ffffffaa');o(40+i*97,47+(i%2)*18,16,12,'#ffffffaa')}r(0,105,440,405,depot?'#aab0a6':['#8baa69','#506b3c','#b7b76c','#8baa69'][area]);if(!depot&&area===2){fieldLandscape();fieldRoadSurface();}for(let i=75;i>=-3;i--){let z=i*4-pos%4;if(z<-10)continue;let zz=z+4;if(depot||area===2)continue;if(!depot&&area===0){Q([[-95,z],[-63,z],[-63,zz],[-95,zz]],'#8da66c');Q([[-63,z],[-5.5,z],[-5.5,zz],[-63,zz]],'#559ab6');Q([[-64,z],[-63,z],[-63,zz],[-64,zz]],'#a9b2a1');Q([[-62.7,z],[-5.8,z],[-5.8,z+.12],[-62.7,z+.12]],'#83b3c4')}if(!depot&&area===2)fieldGround(z,zz);if(area===1){
+function world(){let sky=g.createLinearGradient(0,0,0,180);sky.addColorStop(0,'#72b3d9');sky.addColorStop(1,'#e2efe2');g.fillStyle=sky;g.fillRect(0,0,440,510);o(354,45,24,24,'#fff0b6');for(let i=0;i<5;i++){o(28+i*97,54+(i%2)*18,29,9,'#ffffffaa');o(40+i*97,47+(i%2)*18,16,12,'#ffffffaa')}r(0,105,440,405,depot?'#aab0a6':['#8baa69','#506b3c','#b7b76c','#8baa69'][area]);if(!depot&&area===2){fieldLandscape();mainauGround();fieldRoadSurface();}for(let i=75;i>=-3;i--){let z=i*4-pos%4;if(z<-10)continue;let zz=z+4;if(depot||area===2)continue;if(!depot&&area===0){Q([[-95,z],[-63,z],[-63,zz],[-95,zz]],'#8da66c');Q([[-63,z],[-5.5,z],[-5.5,zz],[-63,zz]],'#559ab6');Q([[-64,z],[-63,z],[-63,zz],[-64,zz]],'#a9b2a1');Q([[-62.7,z],[-5.8,z],[-5.8,z+.12],[-62.7,z+.12]],'#83b3c4')}if(!depot&&area===2)fieldGround(z,zz);if(area===1){
 // Natural brown earth path, no paving, sidewalk, curb or continuous pale strips.
 let k=Math.round((pos+z)/4),edge=j=>2.75+.23*Math.sin(j*1.73)+.14*Math.cos(j*.81),w=edge(k),wn=edge(k+1);
 Q([[-w,z],[w,z],[wn,zz],[-wn,zz]],'#987044');
@@ -2723,7 +2809,7 @@ for(let j=0;j<(z<60?4:1);j++){let v=(rnd(k*23+j+11)-.5)*.65,t=z+rnd(k*17+j+7)*3.
 continue;
 }
 let yard=depot&&pos+z>9;if(area!==0)Q([[-4.5,z],[4.5,z],[4.5,zz],[-4.5,zz]],yard?'#a8ada8':'#c0b9a6');Q([[-3,z],[3,z],[3,zz],[-3,zz]],yard?'#a8ada8':area===1&&!depot?'#998970':area===2&&!depot?'#aaa391':'#555d61');if(!yard&&(area===3||depot)&&i%2===0)Q([[-.05,z],[.05,z],[.05,z+2],[-.05,z+2]],'#e5e5db')}
-if(!depot&&area===0){schillerGround();natoGround();}if(!depot&&area===1)forestGround();if(!depot&&area===2){fieldSideRoads();railCrossing();lakeDetails();}
+if(!depot&&area===0){schillerGround();natoGround();}if(!depot&&area===1)forestGround();if(!depot&&area===2){fieldSideRoads();railCrossing();lakeDetails();mainauDetails();}
 if(!depot&&area===3){districtGround();townSideRoads();townFixed=true;rathausKreuzung();townFixed=false;}
 if(depot){let z=36-pos;Q([[-25,-pos], [24,-pos],[24,75-pos],[-25,75-pos]],'#a8ada8');Q([[-8,-pos],[0,-pos],[0,15-pos],[-8,15-pos]],'#777f80');
 depotPaving();
