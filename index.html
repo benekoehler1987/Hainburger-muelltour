@@ -29,7 +29,7 @@ nav#utility #pf{flex:1;text-align:center;white-space:nowrap}
 .opening-fallback{padding:14px}
 #stats{padding-top:7px;padding-bottom:8px}#stats span{flex:1;border-right:1px solid #52715c}#stats span:last-child{border:0}
 header{font-weight:750;background:#09251a}
-main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="startbild-ohne-musikhinweis.jpg?v=80" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 81</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="startbild-ohne-musikhinweis.jpg?v=80" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 82</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Badesee und Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false,routeIndex=0,completedRoutes=new Set(),depotVisits=0,depotStalliPresent=false;let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Bütte')?6:cargo.length;const fullTubs=()=>cargo.filter(v=>v==='Bütte').length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -127,7 +127,7 @@ function move(d){if(depot||paused||parkedLane!==null)return;if(['skipevent','cho
 function update(dt){let before=phase;phase+=dt;time+=dt;lakeBounce=Math.max(0,lakeBounce-dt);if(state==='railbreak'){updateRail();return;}updateJunctionTraffic(dt);ft=Math.max(0,ft-dt);doorOpen+=( ((['exit','eventwalk','entry','entryclean','specialentry'].includes(state)&&phase<.4)||(state==='depotentry'&&phase>1.8&&phase<2.53)?1:0)-doorOpen)*Math.min(1,dt*14);if(!depot&&parkedLane!==null){lane=parkedLane;x=parkedX}else x+=(lane*1.5-x)*Math.min(1,dt*9);if(AC){osc.frequency.setTargetAtTime(state==='drive'?440:190,AC.currentTime,.12);gain.gain.setTargetAtTime(!muted&&state==='drive'?.025:0,AC.currentTime,.1)}if(!depot&&['ready','drive','wait','park','stubborn'].includes(state)){clock-=dt;if(clock<0){let dir=Math.random()<.65?-1:1;traffic.push({dir,z:pos+55+Math.random()*35,lane:dir<0?-1:1,k:area===0&&Math.random()<.3?'walk':area<2?'bike':['car','bike','motor','van'][Math.floor(Math.random()*4)],col:['#b8c5cc','#b64439','#285f9a','#e1e3df','#41484c'][Math.floor(Math.random()*5)]});clock=area===0?3+Math.random()*2:5+Math.random()*5}traffic.forEach(a=>{if(!['wait','stubborn'].includes(state)||!trafficAhead(a,45)||a.lane!==lane)a.z+=a.dir*(a.k==='walk'?2:8)*dt;if(a.stubborn&&a.z-pos< -2)a.stubborn=false;if(a.yield)a.roadX+=(a.lane*5.7-a.roadX)*Math.min(1,dt*12)});if(hazard&&hazard.stubborn&&hazard.z-pos< -2){hazard.stubborn=false;hazard.done=true}if(hazard&&hazard.yield)hazard.roadX+=(hazard.lane*5.7-hazard.roadX)*Math.min(1,dt*12);traffic=traffic.filter(a=>a.z-pos>-10&&a.z-pos<170)}
 if(state==='wait'&&!blockers().length)set('drive','Fahrbahn frei','ANHALTEN');
 if(state==='stubborn'){stubbornTime=Math.max(0,stubbornTime-dt);E('act').textContent='WARTEN / AUSWEICHEN';if(stubbornTime===0)clearHornRoad()}
-if(state==='drive'){if(!depot&&event&&!event.done&&pos>=event.z-5.65){chooseEvent();return}if(!depot&&blockers().length){set('wait','Fahrbahn blockiert – jetzt hupen','HUPEN');return}let stopAt=!depot&&event&&!event.done?Math.min(target,event.z-5.65):target;let oldPos=pos;pos=junctionLimit(Math.min(stopAt,pos+dt*(depot?depotEntrySpeed(pos):17)));updateLakeBumps(oldPos,pos);if(!depot&&area===1&&!railDone&&oldPos<=railAt-5.65-railApproach&&pos>=railAt-5.65-railApproach){pos=railAt-5.65-railApproach;railStart=railAt-5.65;railDone=true;railStage='shake';traffic=[];hazard=null;out=false;railRattleTick=-1;x=lane<0?-1.5:1.5;railHelpX=-x;set('railbreak','Oh nein – Eddies Elektroauto spinnt!','PANNE…');playRailAudio();return}if(!depot&&event&&!event.done&&pos===event.z-5.65){chooseEvent();return}if(!depot&&area===3&&pos>=townTurn&&pos<townEnd)E('msg').textContent='Am Rathaus rechts abbiegen';if(depot)E('msg').textContent=pos<10?'Durch das Bauhoftor':pos<24?'Rechts: die Traktoren bei der Arbeit':pos<40?'Links: der Fuhrpark vor der Fahrzeughalle':pos<47.9?'Rechts abbiegen – zu den Containern':'Zum Abladeplatz rechts an den Containern';if(hazard&&!hazard.done&&hazard.z-pos<7.25){hazard.done=true;score+=50;hud()}if(pos===target){if(depot)set('park','Großcontainer erreicht','AUSSTEIGEN');else chooseBin()}}
+if(state==='drive'){if(!depot&&event&&!event.done&&pos>=event.z-5.65){chooseEvent();return}if(!depot&&blockers().length){set('wait','Fahrbahn blockiert – jetzt hupen','HUPEN');return}let stopAt=!depot&&event&&!event.done?Math.min(target,event.z-5.65):target;let oldPos=pos;pos=junctionLimit(Math.min(stopAt,pos+dt*(depot?depotEntrySpeed(pos):17)));updateLakeBumps(oldPos,pos);if(!depot&&area===1&&!railDone&&oldPos<=railAt-5.65-railApproach&&pos>=railAt-5.65-railApproach){pos=railAt-5.65-railApproach;railStart=railAt-5.65;railDone=true;railStage='shake';traffic=[];hazard=null;out=false;railRattleTick=-1;x=lane<0?-1.5:1.5;railHelpX=-x;set('railbreak','Oh nein – Eddies Elektroauto spinnt!','PANNE…');playRailAudio();return}if(!depot&&event&&!event.done&&pos===event.z-5.65){chooseEvent();return}if(!depot&&area===3&&pos>=townTurn&&pos<townEnd)E('msg').textContent='Am Rathaus rechts abbiegen';if(depot)E('msg').textContent=pos<10?'Durch das Bauhoftor':pos<24?'Rechts: Metall, Grünschnitt, Bauschutt und Papierpresse':pos<40?'Links: der Fuhrpark vor der Fahrzeughalle':pos<47.9?'Rechts abbiegen – zu den Containern':'Zum Abladeplatz rechts an den Containern';if(hazard&&!hazard.done&&hazard.z-pos<7.25){hazard.done=true;score+=50;hud()}if(pos===target){if(depot)set('park','Großcontainer erreicht','AUSSTEIGEN');else chooseBin()}}
 if(state==='transition'&&phase>1.3){depotVisits++;depotStalliPresent=Math.random()<.5;depot=true;pos=0;target=59;traffic=[];event=hazard=null;blocked=false;lane=0;x=0;set('drive','Auf den Hof fahren','ANHALTEN')}if(state==='honk'&&phase>1.5){blocked=false;chooseBin()}if(state==='exit'&&phase>(depot?.8:1.5)&&depot&&!cargo.length)depotAfterUnload();else if(state==='exit'&&phase>1.5)set(depot?'unload':'tubwalk',depot?'Ladung abladen':'Leere Bütte zum Mülleimer tragen',depot?'ABLADEN':'BÜTTE HOLEN…');if(state==='tubwalk'&&phase>1.7)set('empty','Mülleimer in die Bütte entleeren','LEEREN 0%');if(state==='carry'&&phase>2.1){noise();set('entry','Eddie steigt ein','EINSTEIGEN…')}if(state==='entry'&&phase>1.5)finish();if(state==='curse'&&phase>1.2){out=true;step=0;set('eventwalk','Eddie steigt aus und läuft zum Fundort','ZUM MÜLL LAUFEN…')}if(state==='eventwalk'&&phase>1.5){set(event.kind==='Müll'?'sweep':'special',event.kind==='Müll'?'Straße kehren':event.kind==='Reifen'?'Vier Reifen gemeinsam aufladen':'Fahrrad aufladen',event.kind==='Müll'?'KEHREN 0/8':'AUFLADEN')}if(state==='entryclean'&&phase>1.5){out=false;if(energy===0){cleanBreak=true;set('menu','Getränkepause','PAUSE');menu('GETRÄNKEPAUSE','Der König braucht Kraft.',[['Glaabsbräu-Bier',()=>power('Bier')],['Haselnuss-Schnaps',()=>power('Schnaps')]])}else set('ready','Straße sauber','WEITERFAHREN')}if(state==='specialcarry'&&phase>2.1){energy=Math.max(0,energy-(event.kind==='Reifen'?15:10));cargo.push(event.kind);score+=200;hud();noise();set('specialentry','Pritsche voll!','EINSTEIGEN…')}if(state==='specialentry'&&phase>1.5)toDepot(true);if(state==='unloadcarry'&&phase>(cargo[0]==='Bütte'?2.1:1.5)){cargo.shift();noise();hud();if(cargo.length)set('unload','Weitere Ladung abladen','ABLADEN');else{score+=150;hud();depotAfterUnload()}}if(state==='depotentry'&&phase>2.65){out=false;set('depart','Eddie wendet am Abladeplatz','WENDEN…')}if(state==='stalliwalk'&&phase>3.2){set('stallihand','Stalli reicht Eddie sein Belohnungsbier','ÜBERGABE…');say('Hier, Eddie! Gut gemacht!')}if(state==='stallihand'&&phase>1.3){tone(1900,.15,.035,900);set('reward','Eddie hat sein Belohnungsbier bekommen','BELOHNUNGSBIER')}if(state==='drink'){if(before<1.1&&phase>=1.1&&!laughing){if(reward)playRewardDrink();else{noise(.2);tone(2100,.4);say('Ah, das tut gut!')}}if(phase>1)energy=Math.min(drinkTargetEnergy,Math.round(drinkStartEnergy+(drinkTargetEnergy-drinkStartEnergy)*cl(phase-1,0,1)));hud();if(phase>(reward?4.8:laughing?3.5:2.8)){laughing=false;energy=drinkTargetEnergy;hud();out=false;if(reward)set('depart','Eddie wendet am Abladeplatz','WENDEN…');else if(cleanBreak){cleanBreak=false;set('ready','Straße sauber – Müllrunde fortsetzen','WEITERFAHREN')}else advance()}}if(state==='depart'){pos=Math.min(depotExitEnd,pos+dt*depotDepartureSpeed(pos));if(pos>=depotExitStraight){E('msg').textContent=pos>=depotRoadTurnEnd?'Eddie folgt der Straße zurück zur Mülltour':pos>=depotRoadTurn?'Rechts auf die Straße abbiegen':'Eddie fährt langsam durch das Bauhoftor';E('act').textContent='AUSFAHRT…'}if(pos>=depotExitEnd)resume()}}
 function cl(v,a,b){return Math.max(a,Math.min(b,v))}
 function rnd(i){let a=Math.sin(i*129.7+seed)*43758;return a-Math.floor(a)}
@@ -220,9 +220,9 @@ function depotDepartureSpeed(t){
 }
 function depotLook(t){
  if(t<=depotArrival){
-  // First focus the working tractors on the right, then the parked fleet on the left.
-  let right=depotSmooth(3,8,t)-depotSmooth(13,20,t),left=depotSmooth(14,21,t)-depotSmooth(36,43,t);
-  let park=depotSmooth(54,59,t),yaw=-.55*right+.34*left+.25*park;
+  // First focus the large disposal containers on the right, then the parked fleet on the left.
+  let right=depotSmooth(1,6,t)-depotSmooth(15,22,t),left=depotSmooth(16,23,t)-depotSmooth(36,43,t);
+  let park=depotSmooth(54,59,t),yaw=-.82*right+.34*left+.25*park;
    if(depotVisits>0&&depotVisits%2===0){let a=depotPhysicalRoute(t),dx=8-a.x,dz=depotLayoutZ(59.55)-a.z,cs=Math.cos(a.angle),sn=Math.sin(a.angle),viewX=dx*cs-dz*sn,viewZ=dx*sn+dz*cs+4;
     let look=cl(-Math.atan2(viewX,Math.max(3,viewZ))+.10,-.58,.40),mix=depotSmooth(16,25,t)*(1-depotSmooth(46,53,t));yaw+=(look-yaw)*mix}
    return {yaw,zoom:1+.12*(depotSmooth(0,10,t)-depotSmooth(38,57,t))-.12*park};
@@ -3590,38 +3590,38 @@ if(scenePoint(u,z+3.69)[1]<scenePoint(u,z)[1]-.12){
  q([[-.25,3.71,.59],[.25,3.71,.59],[.25,3.71,.72],[-.25,3.71,.72]],'#f6f7ed');
 }else{let logo=P(u,z-.035,.94);if(logo[2]>9)text('DACIA',logo[0],logo[1],Math.max(4,logo[2]*.17),'#e6e9d8');}
 }
+// The five big disposal units are arranged in the exact order seen on entry.
+// All are clear of the main driving corridor; their dimensions are local world units.
+const depotDisposalRow=[
+ {u:15.4,z:18.0,kind:'steel',material:'metal',w:3.25,depth:7.10,h:2.55,yaw:Math.PI/2},
+ {u:15.4,z:21.6,kind:'steel',material:'green',w:3.55,depth:8.25,h:3.15,yaw:Math.PI/2},
+ {u:15.4,z:25.1,kind:'steel',material:'green',w:3.55,depth:8.25,h:3.15,yaw:Math.PI/2},
+ {u:15.4,z:28.6,kind:'steel',material:'rubble',w:3.5,depth:8.85,h:1.26,yaw:Math.PI/2},
+ {u:15.4,z:33.9,kind:'compactor',w:3.55,depth:8.6,h:3.40,yaw:-Math.PI/2}
+];
 function depotTractors(){
-const cx=8.7,cz=25.8,rx=3.55,rz=5.1,theta=time*.48,units=[
-{u:16.0,z:56.8-pos,kind:'dacia'},{u:14.45,z:56.8-pos,kind:'markusB'},
-{u:18.65,z:21.0-pos,kind:'steel',material:'green',w:2.79,depth:5.75,h:2.05,yaw:Math.PI/2},
-{u:18.65,z:24.50-pos,kind:'steel',material:'green',w:2.79,depth:5.75,h:2.05,yaw:Math.PI/2},
-{u:18.35,z:28.0-pos,kind:'steel',material:'rubble',w:2.75,depth:5.1,h:.94,yaw:Math.PI/2},
-{u:18.28,z:31.05-pos,kind:'skip',yaw:Math.PI/2},
-{u:17.65,z:34.10-pos,kind:'compactor',yaw:Math.PI/2},
-{u:18.75,z:18.68-pos,kind:'steelStair',yaw:Math.PI/2},
-{u:5.95,z:17.06-pos,kind:'steel',material:'rubble',w:2.40,depth:5.9,h:.99,yaw:Math.PI/2},
-{u:22.0,z:28.0-pos,kind:'steel',material:'metal',w:2.35,depth:3.2,h:1.7,yaw:0}];
-for(let i=0;i<2;i++){let a=theta+i*Math.PI;units.push({u:cx+rx*Math.cos(a),z:cz+rz*Math.sin(a)-pos,ang:Math.atan2(rx*Math.sin(a),-rz*Math.cos(a)),moving:true,kind:'tractor'})}
-units.sort((a,b)=>scenePoint(b.u,b.z)[1]-scenePoint(a.u,a.z)[1]);
-for(let v of units){
- const office=v.kind==='dacia'||v.kind==='markusB',paired=v.material==='green'||v.kind==='steelStair',press=v.kind==='compactor';
- withDepotAnchor(office?5.5:press?16:v.u,office?61:paired?21:press?41.5:v.z+pos,()=>{
- const old=crossVehicleTransform;
- if(v.yaw!==undefined)crossVehicleTransform={u:v.u,z:v.z,cs:Math.cos(v.yaw),sn:Math.sin(v.yaw)};
- try{switch(v.kind){
- case 'tractor':depotTractor(v.u,v.z,v.ang,v.moving);break;
- case 'udoParked':udoPlanwagen(1,v.z,v.u);break;
- case 'dacia':depotDacia(v.u,v.z);break;
- case 'markusB':depotMarkusB(v.u,v.z);break;
- case 'steel':depotSteelContainer(v.u,v.z-v.depth/2,v.w,v.h,v.material,v.depth);break;
- case 'steelStair':depotSteelStair(v.u,v.z-2.8);break;
- case 'skip':depotOpenSkip(v.u,v.z-1.9);break;
- case 'compactor':depotPaperCompactor(v.u,v.z-2.8);break;
- }}finally{crossVehicleTransform=old}
- });
+ // Moving tractors are temporarily removed; the parked fleet stays in the workshop.
+ const units=[
+ {u:16.0,z:56.8,kind:'dacia'},{u:14.45,z:56.8,kind:'markusB'},
+ ...depotDisposalRow,
+ {u:12.8,z:25.1,kind:'steelStair',yaw:0}
+ ];
+ units.sort((a,b)=>scenePoint(b.u,b.z-pos)[1]-scenePoint(a.u,a.z-pos)[1]);
+ for(const v of units){
+  const office=v.kind==='dacia'||v.kind==='markusB',z=v.z-pos;
+  withDepotAnchor(office?5.5:v.u,office?61:v.z,()=>{
+   const old=crossVehicleTransform;
+   if(v.yaw!==undefined)crossVehicleTransform={u:v.u,z,cs:Math.cos(v.yaw),sn:Math.sin(v.yaw)};
+   try{switch(v.kind){
+    case 'dacia':depotDacia(v.u,z);break;
+    case 'markusB':depotMarkusB(v.u,z);break;
+    case 'steel':depotSteelContainer(v.u,z-v.depth/2,v.w,v.h,v.material,v.depth);break;
+    case 'steelStair':depotSteelStair(v.u,z-2.8);break;
+    case 'compactor':depotPaperCompactor(v.u,z-v.depth/2,v.w,v.depth,v.h);break;
+   }}finally{crossVehicleTransform=old}
+  });
+ }
 }
-}
-
 function depotSteelContainer(u,z,w,h,material,depth=3.05){
  const view=scenePoint(u,z+depth/2),sc=P(u,z+depth/2);if(view[1]<-8||view[1]>120||sc[0]<-sc[2]*8||sc[0]>440+sc[2]*8)return;
  const metal=material==='metal',rubble=material==='rubble',col=metal?'#596b73':rubble?'#c87645':'#cd9458',bright=metal?'#81929a':rubble?'#df9463':'#e2af77',shade=metal?'#3e5059':rubble?'#97523a':'#97683f';
@@ -3689,22 +3689,31 @@ function depotOpenSkip(u,z){
  for(let x of [l,r])for(let t of [z+.10,z+L-.1])seg([x,t,h],[u+(x===l?-.72:.72),t,2.52],'#b4a08a',.028);
  for(let d of [-1,1])seg([u+d*.47,z+.35,.3],[u+d*.47,z+L-.35,.3],'#6f594a',.11);
 }
-function depotPaperCompactor(u,z){
- // Ribbed orange roll-off cardboard press: tall rear box and low hydraulic head.
- const W=2.56,L=5.6,c='#b96146',top='#cd8260',dark='#8f4839';
- box(u,z+.10,W,3.55,2.53,c,top,dark,.15);
- box(u,z+3.65,W,1.85,1.49,c,top,dark,.15);
+function depotPaperCompactor(u,z,W=3.55,L=8.6,H=3.4){
+ // Oversize orange roll-off cardboard press: tall reinforced container, lower
+ // hydraulic compression head toward the open courtyard, heavy transport rails.
+ const c='#b96146',top='#cd8260',dark='#8f4839',rear=L*.61,head=L-rear,low=H*.59;
+ box(u,z+.10,W,rear-.10,H,c,top,dark,.15);
+ box(u,z+rear,W,head-.08,low,c,top,dark,.15);
  for(let d of [-1,1]){
-   let x=u+d*W/2;
-   for(let t=z+.23;t<z+3.64;t+=.56)box(x,t,.12,.12,2.50,'#ac593e','#cb825d','#984c36',.18);
-   for(let h of [.72,1.38,2.10])seg([x,z+.1,h],[x,z+3.65,h],'#954c37',.06);
-   box(x,z+3.97,.10,1.35,1.22,'#bb6e50','#c98768','#98563e',.30);
+   const x=u+d*W/2;
+   for(let t=z+.22;t<z+rear-.08;t+=.67)box(x,t,.17,.15,H-.05,'#ac593e','#cb825d','#984c36',.18);
+   for(let h of [H*.26,H*.52,H*.79])seg([x,z+.1,h],[x,z+rear,h],'#954c37',.10);
+   box(x,z+rear+.42,.15,head-.82,low-.29,'#bb6e50','#c98768','#98563e',.30);
+   for(let t=z+rear+.25;t<z+L-.25;t+=.77)box(x,t,.13,.13,low-.12,'#aa513b','#cf8867','#984e3a',.19);
  }
- box(u,z+5.52,W-.10,.12,1.44,'#b36347','#c98461','#8e4937',.18);
- seg([u-.56,z+5.62,1.60],[u-.56,z+5.62,1.92],'#313c39',.09);seg([u-.56,z+5.62,1.92],[u+.32,z+5.62,1.83],'#313c39',.09);
- for(let q of [-1,1])box(u+q*.8,z+.1,.30,L-.05,.14,'#665b53','#8d8272','#514c43');
- const v=z+5.66;Q([[u-.35,v,.79],[u+.40,v,.79],[u+.40,v,1.13],[u-.35,v,1.13]],'#345d78');
- let p=P(u,v+.01,.96);if(p[2]>10)text('EISERT',p[0],p[1],Math.max(3.2,p[2]*.14),'#e1e4dc');
+ // Dark loading mouth and reinforced hopper edge are visible at the lower end.
+ box(u,z+rear-.07,W+.05,.17,.16,dark,top,dark,H+.13);
+ box(u,z+L-.15,W-.10,.15,low-.07,'#b36347','#c98461','#8e4937',.18);
+ const v=z+L+.018;
+ seg([u-.80,v,low+.10],[u-.80,v,low+.47],'#313c39',.11);
+ seg([u-.80,v,low+.47],[u+.43,v,low+.36],'#313c39',.11);
+ for(let q of [-1,1])box(u+q*W*.32,z+.1,.33,L-.12,.17,'#665b53','#8d8272','#514c43');
+ for(let q of [-1,1])box(u+q*(W*.36),z+L-.40,.30,.34,.22,'#605951','#897662','#4a453e');
+ Q([[u-.52,v,.9],[u+.59,v,.9],[u+.59,v,1.34],[u-.52,v,1.34]],'#345d78');
+ let p=P(u,v+.01,1.13);if(p[2]>8)text('PAPIERPRESSE',p[0],p[1],Math.max(3.2,p[2]*.115),'#e1e4dc');
+ // Visible end plate and corner reinforcement on the high part.
+ for(let d of [-1,1])box(u+d*W*.43,z+.04,.14,.14,H,'#a7513e','#d28a65','#914835',.15);
 }
 
 function depotMarkusB(u,z){
@@ -4235,10 +4244,7 @@ function depotAcrossEntrance(){withDepotAnchor(-4,-10,()=>{
  // Green mesh screening across the opposite parking apron.
  for(let u=-27;u<27;u+=2.6){seg([u,-8.0-pos,0],[u,-8.0-pos,1.65],'#4f7852',.10);for(let n=0;n<9;n++)seg([u+n*.28,-8.0-pos,.06],[u+n*.28,-8.0-pos,1.57],'#4c8b51',.045)}
  for(let h of [.12,1.58])seg([-27,-8.0-pos,h],[27,-8.0-pos,h],'#47864d',.075);
- // The transport rig is parked well to the side of the driveway; the
- // photographed workshop apron remains open for turning.
- const oldRig=crossVehicleTransform;crossVehicleTransform={u:-23,z:-4.8-pos,cs:0,sn:1};
- try{udoPlanwagen(1,-4.8-pos-5.67,-23)}finally{crossVehicleTransform=oldRig}
+ // Udo's transport rig is temporarily absent at the depot; ordinary parked cars stay.
  // The cars are parked beyond the street rather than blocking Eddie's route.
  for(let [x,t,c,kind] of [[-13,-4.8,'#aeb4b6','suv'],[-7.6,-4.8,'#52595b','car'],[5.4,-4.8,'#939c9e','car'],[12.1,-4.8,'#68747b','van']]){
   const old=crossVehicleTransform;crossVehicleTransform={u:x,z:t-pos,cs:0,sn:1};try{passingCivilian(x,t-pos-passingLengths[kind]/2,kind,c)}finally{crossVehicleTransform=old}
