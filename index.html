@@ -29,7 +29,7 @@ nav#utility #pf{flex:1;text-align:center;white-space:nowrap}
 .opening-fallback{padding:14px}
 #stats{padding-top:7px;padding-bottom:8px}#stats span{flex:1;border-right:1px solid #52715c}#stats span:last-child{border:0}
 header{font-weight:750;background:#09251a}
-#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 77</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 78</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Badesee und Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false,routeIndex=0,completedRoutes=new Set(),depotVisits=0,depotStalliPresent=false;let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Bütte')?6:cargo.length;const fullTubs=()=>cargo.filter(v=>v==='Bütte').length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -206,7 +206,7 @@ function depotLook(t){
    return {yaw,zoom:1+.12*(depotSmooth(0,10,t)-depotSmooth(38,57,t))-.12*park};
  }
  let d=t-depotExitStraight,show=depotSmooth(5,12,d)-depotSmooth(22,31,d);
- let park=1-depotSmooth(depotArrival,depotArrival+4,t);return {yaw:.31*show+.25*park,zoom:1+.09*(depotSmooth(0,5,d)-depotSmooth(36,50,d))-.12*park};
+ let park=1-depotSmooth(depotArrival,depotArrival+4,t),shed=depotSmooth(2,10,d)*(1-depotSmooth(20,29,d)),hall=depotSmooth(-5,0,d)*(1-depotSmooth(2,9,d))+.60*depotSmooth(28,32,d)*(1-depotSmooth(34,40,d));return {yaw:.64*shed-.47*hall+.25*park,zoom:1-.17*(depotSmooth(-5,3,d)-depotSmooth(33,42,d))-.12*park};
 }
 function depotCameraPoint(x,z,h=0){let a=depotRoute(pos),sn=Math.sin(a.angle),cs=Math.cos(a.angle),dx=x-a.x,dz=z+pos-a.z;return [dx*cs-dz*sn,dx*sn+dz*cs+4,h]}
 function roadHeading(t){if(!depot&&area===1)return forestRoute(t).a;if(!depot&&area===2)return fieldRoute(t).a;if(depot)return depotRoute(t).angle;if(area===3&&t>=390)return townRoute(t).a;return Math.atan((path(t+1)-path(t-1))/2)}
@@ -3534,38 +3534,37 @@ if(scenePoint(u,z+3.69)[1]<scenePoint(u,z)[1]-.12){
 }else{let logo=P(u,z-.035,.94);if(logo[2]>9)text('DACIA',logo[0],logo[1],Math.max(4,logo[2]*.17),'#e6e9d8');}
 }
 function depotTractors(){
-const cx=8.7,cz=22.3,rx=3.55,rz=5.1,theta=time*.48,units=[
-{u:-10.1,z:32.7-pos,ang:-.20,moving:false,kind:'tractor'},
-{u:-10.2,z:26.8-pos,kind:'mower'},
-{u:-10.2,z:20.8-pos,ang:-.13,moving:false,kind:'blueTractor'},
-{u:-10.1,z:37.5-pos,kind:'ladogBrush'},
-{u:-10.1,z:42.25-pos,kind:'ladogBox'},
-{u:-10.1,z:47.1-pos,kind:'ford'},
-{u:1.05,z:30.5-pos,kind:'udoParked'},
+const cx=8.7,cz=25.8,rx=3.55,rz=5.1,theta=time*.48,units=[
 {u:16.0,z:56.8-pos,kind:'dacia'},{u:14.45,z:56.8-pos,kind:'markusB'},
-{u:7.7,z:30-pos,kind:'steel',material:'rubble',w:2.8,depth:5.8,h:.93},
-{u:10.15,z:30-pos,kind:'steelStair'},
-{u:12.45,z:30-pos,kind:'steel',material:'green',w:2.8,depth:4.8,h:1.9},
-{u:16.05,z:30-pos,kind:'steel',material:'green',w:2.8,depth:4.8,h:1.9},
-{u:21.35,z:30-pos,kind:'steel',material:'metal',w:3.0,depth:4.8,h:1.9}];
+{u:18.65,z:21.0-pos,kind:'steel',material:'green',w:2.79,depth:5.75,h:2.05,yaw:Math.PI/2},
+{u:18.65,z:24.50-pos,kind:'steel',material:'green',w:2.79,depth:5.75,h:2.05,yaw:Math.PI/2},
+{u:18.35,z:28.0-pos,kind:'steel',material:'rubble',w:2.75,depth:5.1,h:.94,yaw:Math.PI/2},
+{u:18.28,z:31.05-pos,kind:'skip',yaw:Math.PI/2},
+{u:17.65,z:34.10-pos,kind:'compactor',yaw:Math.PI/2},
+{u:18.75,z:18.68-pos,kind:'steelStair',yaw:Math.PI/2},
+{u:5.95,z:17.06-pos,kind:'steel',material:'rubble',w:2.40,depth:5.9,h:.99,yaw:Math.PI/2},
+{u:22.0,z:28.0-pos,kind:'steel',material:'metal',w:2.35,depth:3.2,h:1.7,yaw:0}];
 for(let i=0;i<2;i++){let a=theta+i*Math.PI;units.push({u:cx+rx*Math.cos(a),z:cz+rz*Math.sin(a)-pos,ang:Math.atan2(rx*Math.sin(a),-rz*Math.cos(a)),moving:true,kind:'tractor'})}
 units.sort((a,b)=>scenePoint(b.u,b.z)[1]-scenePoint(a.u,a.z)[1]);
-for(let v of units){switch(v.kind){
-case 'mower':{let depth=scenePoint(v.u,v.z)[1];if(depth>-5&&depth<100)isekiMower(v.u,v.z,false);break}
-case 'tractor':depotTractor(v.u,v.z,v.ang,v.moving);break;
-case 'blueTractor':depotTractor(v.u,v.z,v.ang,false,'blue');break;
-case 'ladogBrush':depotLadog(v.u,v.z,true);break;
-case 'ladogBox':depotLadog(v.u,v.z,false);break;
-case 'ford':if(depotFleetVisible(v.u,v.z,5.9))railRescueVan(v.u,v.z,true);break;
-case 'udoParked':udoPlanwagen(1,v.z,v.u);break;
-case 'dacia':depotDacia(v.u,v.z);break;
-case 'markusB':depotMarkusB(v.u,v.z);break;
-case 'steel':depotSteelContainer(v.u,v.z,v.w,v.h,v.material,v.depth);break;
-case 'steelStair':depotSteelStair(v.u,v.z);break;}}
+for(let v of units){
+ const old=crossVehicleTransform;
+ if(v.yaw!==undefined)crossVehicleTransform={u:v.u,z:v.z,cs:Math.cos(v.yaw),sn:Math.sin(v.yaw)};
+ try{switch(v.kind){
+ case 'tractor':depotTractor(v.u,v.z,v.ang,v.moving);break;
+ case 'udoParked':udoPlanwagen(1,v.z,v.u);break;
+ case 'dacia':depotDacia(v.u,v.z);break;
+ case 'markusB':depotMarkusB(v.u,v.z);break;
+ case 'steel':depotSteelContainer(v.u,v.z-v.depth/2,v.w,v.h,v.material,v.depth);break;
+ case 'steelStair':depotSteelStair(v.u,v.z-2.8);break;
+ case 'skip':depotOpenSkip(v.u,v.z-1.9);break;
+ case 'compactor':depotPaperCompactor(v.u,v.z-2.8);break;
+ }}finally{crossVehicleTransform=old}
 }
+}
+
 function depotSteelContainer(u,z,w,h,material,depth=3.05){
  const view=scenePoint(u,z+depth/2),sc=P(u,z+depth/2);if(view[1]<-8||view[1]>120||sc[0]<-sc[2]*8||sc[0]>440+sc[2]*8)return;
- const metal=material==='metal',rubble=material==='rubble',col=metal?'#596b73':'#e57c20',bright=metal?'#81929a':'#fa9b36',shade=metal?'#3e5059':'#b45213';
+ const metal=material==='metal',rubble=material==='rubble',col=metal?'#596b73':rubble?'#c87645':'#cd9458',bright=metal?'#81929a':rubble?'#df9463':'#e2af77',shade=metal?'#3e5059':rubble?'#97523a':'#97683f';
  const a=u-w/2,b=u+w/2,H=h+.17,mesh=[];
  const face=(v,c)=>mesh.push({v,c,d:v.reduce((n,p)=>n+scenePoint(...p)[1],0)/v.length});
  // Thick steel floor and reinforced, slightly sloping end walls, open on top.
@@ -3591,16 +3590,63 @@ function depotSteelContainer(u,z,w,h,material,depth=3.05){
  if(material==='green')for(let i=0;i<5;i++){let x=a+.4+(w-.8)*rnd(i+707+u),y=z+.3+(depth-.6)*rnd(i+722);seg([x,y,H-.09],[x+.25,y+.24,H+.18],'#75694b',.045)}
 }
 function depotSteelStair(u,z){
- // Galvanised stairs from the yard to the left green-waste container rim.
- let w=1.2,steps=8,depth=2.55;for(let i=0;i<steps;i++){
- let a=z+i*depth/steps,H=.23*(i+1);
- box(u,a,w,depth/steps+.015,.075,'#89969a','#bdc6c7','#65757b',H-.075);
- for(let d of [-1,1])if(i%2===0)seg([u+d*.56,a,H],[u+d*.56,a,H+.88],'#879498',.055);
+ // Portable double-flight galvanized step platform beside the roll-off container.
+ const w=1.18,steps=7,run=2.15,landing=1.3,total=run*2+landing,H=1.63;
+ for(let i=0;i<steps;i++){
+  const h=H*(i+1)/steps,t=z+i*run/steps,t2=z+total-(i+1)*run/steps;
+  for(let zz of [t,t2]){
+   box(u,zz,w,run/steps+.015,.075,'#828f93','#aebbbd','#5f6e72',h-.075);
+   for(let k=0;k<5;k++)seg([u-w*.44,zz+.05+k*.045,h+.008],[u+w*.44,zz+.05+k*.045,h+.008],'#687679',.018);
+  }
  }
- for(let d of [-1,1]){seg([u+d*.57,z,.16],[u+d*.57,z+depth,1.84],'#727f84',.12);seg([u+d*.57,z,1.1],[u+d*.57,z+depth,2.77],'#9da9ac',.075)}
- box(u+.23,z+depth,w+.46,.43,.10,'#889598','#c5cdcb','#6a787d',1.79);
- seg([u-.57,z+depth+.50,1.84],[u-.57,z+depth+.50,2.78],'#89989c',.06);seg([u-.57,z+depth,2.77],[u-.57,z+depth+.5,2.78],'#89989c',.07);
+ box(u,z+run,w,landing,.12,'#879498','#bac5c5','#6a7779',H-.12);
+ for(let d of [-1,1]){
+  const X=u+d*w*.48;
+  for(let [a,b,h,h2] of [[z,z+run,.07,H],[z+run,z+run+landing,H,H],[z+run+landing,z+total,H,.07]]){
+   seg([X,a,h],[X,b,h2],'#637175',.10);seg([X,a,h+.92],[X,b,h2+.92],'#9aa9aa',.082);
+   for(let k=0;k<=3;k++){let f=k/3,t=a+(b-a)*f,hh=h+(h2-h)*f;seg([X,t,hh],[X,t,hh+.92],'#849396',.058)}
+  }
+  seg([X,z,.07],[X,z+total,.07],'#6b7779',.09);
+  for(let t of [z+run,z+run+landing])seg([X,t,.07],[X,t,H],'#68777b',.085);
+  for(let t of [z+.33,z+total-.33]){let p=P(X,t,.13);o(p[0],p[1],p[2]*.115,p[2]*.12,'#4e5556')}
+ }
 }
+function depotOpenSkip(u,z){
+ // Rusty open trapezoidal skip with two raised black steel covers.
+ const W=2.65,L=3.8,h=1.57,l=u-W/2,r=u+W/2,mesh=[];
+ const face=(v,c)=>mesh.push({v,c,d:v.reduce((s,p)=>s+scenePoint(...p)[1],0)/v.length});
+ const A=z+.55,B=z+L-.55;
+ face([[l+.18,A,.13],[r-.18,A,.13],[r-.18,B,.13],[l+.18,B,.13]],'#564a3e');
+ face([[l+.18,A,.13],[r-.18,A,.13],[r,z,h],[l,z,h]],'#b47750');
+ face([[l+.18,B,.13],[r-.18,B,.13],[r,z+L,h],[l,z+L,h]],'#b67850');
+ for(let x of [l,r])face([[x+(x===l?.18:-.18),A,.13],[x+(x===l?.18:-.18),B,.13],[x,z+L,h],[x,z,h]],'#9e6849');
+ for(let x of [l,r])face([[x-.065,z,h],[x+.065,z,h],[x+.065,z+L,h],[x-.065,z+L,h]],'#cb925e');
+ for(let k=0;k<4;k++)for(let x of [l,r]){let t=z+.2+k*(L-.4)/3;face([[x,t,h],[x,t+.09,h],[x+(x===l?.18:-.18),z+.55+(t-z)*.71,.19],[x+(x===l?.18:-.18),z+.51+(t-z)*.71,.19]],'#895d44')}
+ // Long raised lids; chain supports keep the openings visible.
+ face([[l,z+.09,h],[l,z+L-.06,h],[u-.72,z+L-.06,2.52],[u-.72,z+.09,2.52]],'#353838');
+ face([[r,z+.09,h],[r,z+L-.06,h],[u+.72,z+L-.06,2.52],[u+.72,z+.09,2.52]],'#484948');
+ for(let f of mesh.sort((a,b)=>b.d-a.d))Q(f.v,f.c);
+ for(let x of [l,r])for(let t of [z+.10,z+L-.1])seg([x,t,h],[u+(x===l?-.72:.72),t,2.52],'#b4a08a',.028);
+ for(let d of [-1,1])seg([u+d*.47,z+.35,.3],[u+d*.47,z+L-.35,.3],'#6f594a',.11);
+}
+function depotPaperCompactor(u,z){
+ // Ribbed orange roll-off cardboard press: tall rear box and low hydraulic head.
+ const W=2.56,L=5.6,c='#b96146',top='#cd8260',dark='#8f4839';
+ box(u,z+.10,W,3.55,2.53,c,top,dark,.15);
+ box(u,z+3.65,W,1.85,1.49,c,top,dark,.15);
+ for(let d of [-1,1]){
+   let x=u+d*W/2;
+   for(let t=z+.23;t<z+3.64;t+=.56)box(x,t,.12,.12,2.50,'#ac593e','#cb825d','#984c36',.18);
+   for(let h of [.72,1.38,2.10])seg([x,z+.1,h],[x,z+3.65,h],'#954c37',.06);
+   box(x,z+3.97,.10,1.35,1.22,'#bb6e50','#c98768','#98563e',.30);
+ }
+ box(u,z+5.52,W-.10,.12,1.44,'#b36347','#c98461','#8e4937',.18);
+ seg([u-.56,z+5.62,1.60],[u-.56,z+5.62,1.92],'#313c39',.09);seg([u-.56,z+5.62,1.92],[u+.32,z+5.62,1.83],'#313c39',.09);
+ for(let q of [-1,1])box(u+q*.8,z+.1,.30,L-.05,.14,'#665b53','#8d8272','#514c43');
+ const v=z+5.66;Q([[u-.35,v,.79],[u+.40,v,.79],[u+.40,v,1.13],[u-.35,v,1.13]],'#345d78');
+ let p=P(u,v+.01,.96);if(p[2]>10)text('EISERT',p[0],p[1],Math.max(3.2,p[2]*.14),'#e1e4dc');
+}
+
 function depotMarkusB(u,z){
  let a=P(u,z),s=a[2],x=a[0],y=a[1];if(scenePoint(u,z)[1]<-4||s<5||x<-25||x>465||y>530)return;
  let X=v=>x+s*v,Y=v=>y-s*v,skin='#d7a087',orange='#ef9425',dark='#343b40';
@@ -3637,7 +3683,7 @@ function depotPaving(){
   g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);
  };
  // Mottled concrete rather than uniform asphalt; stable world coordinates.
- for(let v=15;v<75;v+=3){let shade=['#a6a49a','#a8a69e','#a4a39a','#aaa79e'][Math.floor(v/3)%4];Q([[-25,v-pos],[24,v-pos],[24,Math.min(v+3,75)-pos],[-25,Math.min(v+3,75)-pos]],shade)}
+ for(let v=15;v<75;v+=3){let shade=['#93938c','#96968e','#92938c','#999990'][Math.floor(v/3)%4];Q([[-25,v-pos],[24,v-pos],[24,Math.min(v+3,75)-pos],[-25,Math.min(v+3,75)-pos]],shade)}
  // Running-bond double-T concrete joint pattern, in two detail ranges.
  g.save();g.strokeStyle='#7d7e7559';g.lineWidth=.60;g.beginPath();
  const row=.42,col=.64;
@@ -3653,50 +3699,125 @@ function depotPaving(){
  g.stroke();g.restore();
  // Paler single-row strip separates the container area from the driving court.
  let strip=5.1;
+ Q([[-11.5,15-pos],[-10.9,15-pos],[-10.9,53-pos],[-11.5,53-pos]],'#b2b1a6');
+ Q([[5.05,43-pos],[5.41,43-pos],[5.41,57.8-pos],[5.05,57.8-pos]],'#a4a397');
+ for(let k=0;k<8;k++)seg([5.08,36.6-pos+k*.07,.025],[5.38,36.6-pos+k*.07,.025],'#454c49',.035);
  Q([[strip-.22,15-pos],[strip+.22,15-pos],[strip+.22,43-pos],[strip-.22,43-pos]],'#bdb9ac');
  g.save();g.strokeStyle='#817e75';g.lineWidth=.65;g.beginPath();
  line(strip-.22,15,strip-.22,43);line(strip+.22,15,strip+.22,43);for(let z=15;z<43;z+=.42)line(strip-.22,z,strip+.22,z,33);
  g.stroke();g.restore();
- for(let [u,v] of [[-5.8,27.8],[-1.3,39.6],[3.3,51.9]]){
+ for(let [u,v] of [[-8.75,40.5],[-7.30,41.45],[-9.45,44.2],[-1.3,39.6],[3.3,51.9]]){
   let circle=(rad,h)=>Array.from({length:24},(_,i)=>{let a=i*Math.PI/12;return [u+rad*Math.cos(a),v-pos+rad*Math.sin(a),h]});
   Q(circle(.55,.012),'#77736d');Q(circle(.45,.016),'#b2ada0');Q(circle(.39,.019),'#8f8e83');
   for(let i=0;i<16;i++){let a=i*Math.PI/8;seg([u+.46*Math.cos(a),v-pos+.46*Math.sin(a),.024],[u+.53*Math.cos(a),v-pos+.53*Math.sin(a),.024],'#575b58',.023)}
  }
 }
 function depotVehicleHall(){
- const x=-12.5,Z=15.45-pos,L=37.55,H=4.8;
- box(-16,Z,7,L,H,'#d0cec5','#767f82','#aaa9a1');
- const wall=(z1,z2,h1,h2,c,off=.025)=>Q([[x+off,z1,h1],[x+off,z2,h1],[x+off,z2,h2],[x+off,z1,h2]],c);
- // Shallow corrugated roof with dark overhang, gutter and steel brackets.
- Q([[-19.8,Z-.35,5.15],[-11.83,Z-.35,4.76],[-11.83,Z+L+.35,4.76],[-19.8,Z+L+.35,5.15]],'#858b8a');
- box(-12.0,Z-.35,.25,L+.7,.20,'#424b4d','#687071','#363d3f',4.60);
- seg([-11.85,Z-.35,4.78],[-11.85,Z+L+.35,4.78],'#565e60',.13);
- for(let i=0;i<50;i++)seg([-19.65,Z+i*.75,5.15],[-11.86,Z+i*.75,4.76],'#959d9e',.035);
- for(let i=0;i<13;i++){
-  let zz=Z+1+i*2.85,w=2.55,open=i%3!==1;
-  wall(zz,zz+w,.02,3.83,'#606967');wall(zz+.07,zz+w-.07,.06,3.76,'#141e21',.035);
-  if(open){
-   // Dark open bay, rear workshop window silhouettes and visible threshold.
-   wall(zz+.16,zz+w-.16,2.44,2.81,'#35484a',.046);
-   for(let j=0;j<4;j++)wall(zz+.23+j*.51,zz+.62+j*.51,2.50,2.77,'#8ba4a7',.055);
-   Q([[x+.055,zz+.08,.025],[x+.055,zz+w-.08,.025],[x+.7,zz+w-.08,.025],[x+.7,zz+.08,.025]],'#888780');
+ const x=-12.5,back=-20.1,Z=15.45,L=37.55,H=4.8,wall='#d4d0c4',inside='#777b76';
+ const a=t=>t-pos;
+ // Six wide workshop bays. No opaque wall behind an open door: the
+ // workshop floor, back wall, tools and real parked fleet occupy the interior.
+ const wallFace=(u,z1,z2,h1,h2,c)=>Q([[u,a(z1),h1],[u,a(z2),h1],[u,a(z2),h2],[u,a(z1),h2]],c);
+ const bays=[
+  {lo:16.05,hi:21.75,mode:'half',kind:'tools'},
+  {lo:22.10,hi:28.02,mode:'half',kind:'stairs'},
+  {lo:28.40,hi:34.21,mode:'closed'},
+  {lo:34.58,hi:40.49,mode:'open',kind:'fleetA'},
+  {lo:40.86,hi:46.80,mode:'open',kind:'fleetB'},
+  {lo:47.15,hi:52.55,mode:'closed'}
+ ];
+ const cam=depotRoute(pos);
+ if(scenePoint(x,a(34))[1]<-45)return;
+ // Solid masonry rear and end walls. The dark floor is one continuous apron.
+ Q([[back,a(Z),.025],[x,a(Z),.025],[x,a(Z+L),.025],[back,a(Z+L),.025]],'#777974');
+ wallFace(back,Z,Z+L,0,H,inside);
+ for(let t of [Z,Z+L])Q([[back,a(t),0],[x,a(t),0],[x,a(t),H],[back,a(t),H]],'#b2b1a7');
+ for(let bay of bays){
+  const {lo,hi,mode,kind}=bay,mid=(lo+hi)/2,depth=scenePoint(x,a(mid))[1],p=P(x,a(mid),2);
+  if(depth<-12||depth>120||p[0]<-p[2]*10||p[0]>440+p[2]*10)continue;
+  // Interior windows, dark beams and a storage mezzanine visible through the openings.
+  if(mode!=='closed'){
+   const A=back+.03;
+   wallFace(A,lo+.35,hi-.35,.05,4.14,'#555c58');
+   for(let k=0;k<4;k++){
+    let t=lo+.6+k*(hi-lo-1.2)/4;wallFace(A+.02,t,t+.77,2.38,2.94,'#9baca9');
+    seg([A+.03,a(t+.38),2.38],[A+.03,a(t+.38),2.94],'#4c5858',.045);
+   }
+   Q([[back,a(lo),3.12],[-15.9,a(lo),3.12],[-15.9,a(hi),3.12],[back,a(hi),3.12]],'#8e8d80');
+   seg([-15.9,a(lo),3.13],[-15.9,a(hi),3.13],'#a2a094',.12);
+   for(let t=lo+.18;t<hi;t+=.65)seg([-15.92,a(t),3.2],[-15.92,a(t),3.94],'#676c68',.045);
+   seg([-15.92,a(lo),3.94],[-15.92,a(hi),3.94],'#777c75',.072);
+   for(let t of [lo+.75,hi-.75]){
+    seg([back,a(t),4.34],[x,a(t),4.34],'#383e3c',.16);
+    seg([-16.8,a(t+.19),4.06],[-15.55,a(t+.19),4.06],'#d7d4be',.075);
+   }
+   if(kind==='tools'){
+    depotHallFleet('mower',-16.10,mid+1.18-pos);
+    box(-18.0,a(mid-.72),1.25,1.15,.84,'#8e2929','#a8443e','#642d2e');
+    for(let k=0;k<4;k++)box(-18.0,a(mid-.60),.90,.92,.16,'#333838','#515859','#272d2e',.86+k*.13);
+    for(let t of [mid+.6,mid+1.25]){box(-16.9,a(t),.85,.62,.65,'#444a46','#656a62','#363c39');seg([-17.28,a(t+.3),.4],[-17.28,a(t+.3),1.7],'#9da29a',.06)}
+   }
+   if(kind==='stairs'){
+    // Steel workshop stair leading to the rear storage mezzanine.
+    let zz=hi-1.3;
+    for(let k=0;k<10;k++){let u=-13.9-k*.44,h=.29*(k+1);box(u,a(zz),.43,1.02,.08,'#747f7e','#a6b0aa','#545e5d',h)}
+    for(let d of [0,1.02]){
+     seg([-13.68,a(zz+d),.26],[-18.13,a(zz+d),2.97],'#555e5e',.09);
+     seg([-13.68,a(zz+d),1.12],[-18.13,a(zz+d),3.83],'#a5ada6',.07);
+     for(let k=0;k<6;k++){let u=-13.75-k*.86,h=.29+k*.55;seg([u,a(zz+d),h],[u,a(zz+d),h+.9],'#858e85',.045)}
+    }
+    box(-15.3,a(lo+.75),.7,1.03,1.05,'#285d89','#5081a1','#253f57');
+    box(-16.6,a(lo+1.0),.7,.76,.56,'#9e7d56','#bea078','#775b3d');
+   }
+   if(kind==='fleetA'||kind==='fleetB'){
+    let list=kind==='fleetA'?[{kind:'tractor',t:lo+1.64,x:-16.03},{kind:'ladogBrush',t:hi-1.62,x:-16.12}]:[{kind:'blue',t:lo+1.57,x:-15.95},{kind:'ladog',t:hi-1.59,x:-16.12}];
+    list.sort((a,b)=>scenePoint(b.x,b.t-pos)[1]-scenePoint(a.x,a.t-pos)[1]);
+    for(let v of list)depotHallFleet(v.kind,v.x,v.t-pos);
+    // Workshop cabinet and wall tools to the rear.
+    box(-19.1,a(lo+.15),.75,.95,.93,'#5b635b','#838a7f','#434c43');
+   }
   }
-  // Light grey folding steel leaves with tall inset dark windows.
-  for(let j=0;j<4;j++){
-   let edge=j<2?zz:zz+w,side=j<2?1:-1,start,end;
-   if(open){let k=j<2?j:3-j;start=[x+.065+k*.39,edge+side*(.06+k*.15)];end=[x+.065+(k+1)*.39,edge+side*(.06+(k+1)*.15)]}
-   else{start=[x+.065,zz+.04+j*(w-.08)/4];end=[x+.065,zz+.04+(j+1)*(w-.08)/4-.018]}
-   let p=(t,h)=>[start[0]+(end[0]-start[0])*t+.008,start[1]+(end[1]-start[1])*t,h];
-   Q([p(0,.04),p(1,.04),p(1,3.76),p(0,3.76)],j%2?'#b8bbb8':'#deded7');
-   Q([p(.19,1.56),p(.81,1.56),p(.81,2.67),p(.19,2.67)],'#525c61');
-   Q([p(.25,1.65),p(.75,1.65),p(.75,2.57),p(.25,2.57)],'#82969c');
-   seg(p(0,.04),p(0,3.76),'#5f696b',.05);seg(p(1,.04),p(1,3.76),'#646e70',.05);
+  // Light grey folding steel doors: four real leaves with individual windows.
+  // Partially open bays have two leaves folded on just one side.
+  for(let k=0;k<4;k++){
+   let left=k<2,fold=mode==='open'||(mode==='half'&&!left),edge=left?lo:hi,sign=left?1:-1,w=(hi-lo)/4,n=left?k:3-k;
+   let A,B;
+   if(fold){A=[x+.035+n*.72,edge+sign*(.045+n*.10)];B=[x+.035+(n+1)*.72,edge+sign*(.045+(n+1)*.10)]}
+   else{A=[x+.035,lo+.025+k*w];B=[x+.035,lo+(k+1)*w-.025]}
+   const pt=(t,h)=>[A[0]+(B[0]-A[0])*t+.012,a(A[1]+(B[1]-A[1])*t),h];
+   Q([pt(0,.045),pt(1,.045),pt(1,3.83),pt(0,3.83)],k%2?'#b6b9b4':'#d0d0c6');
+   Q([pt(.17,1.45),pt(.83,1.45),pt(.83,2.53),pt(.17,2.53)],'#444e51');
+   Q([pt(.23,1.52),pt(.77,1.52),pt(.77,2.46),pt(.23,2.46)],'#82918f');
+   Q([pt(.25,2.14),pt(.75,2.14),pt(.75,2.43),pt(.25,2.43)],'#a5b0aa');
+   seg(pt(0,.045),pt(0,3.83),'#555e5d',.045);seg(pt(1,.045),pt(1,3.83),'#58615d',.05);
+   seg(pt(.84,.80),pt(.84,.97),'#4a5451',.055);
+   // Small wear marks low down on the doors.
+   for(let n=0;n<3;n++){let t=.14+rnd(n*39+k*7+lo)*.68,h=.14+rnd(n*17+hi)*.48;seg(pt(t,h),pt(Math.min(.97,t+.12),h+.03),'#8e9186',.025)}
   }
-  seg([x+.11,zz,3.85],[x+.11,zz+w,3.85],'#4b5659',.09);
-  seg([x+.15,zz+.70,4.16],[x+.15,zz+1.85,4.16],'#e1dfce',.09);
-  if(i%2===0)seg([x,zz-.16,4.47],[-11.86,zz-.16,4.72],'#464e50',.13);
+  seg([x+.065,a(lo),3.89],[x+.065,a(hi),3.89],'#646b66',.09);
+  seg([x+.12,a(mid-.85),4.18],[x+.12,a(mid+.85),4.18],'#e8e4d1',.075);
  }
- for(let v of [Z+.12,Z+L-.25])seg([x+.18,v,4.62],[x+.18,v,.12],'#8a9495',.13);
+ // Front piers/header frame the openings and close the ends of the building.
+ let end=Z;for(let {lo,hi} of bays){box(x-.15,a(end),.30,lo-end,4.61,wall,'#ddd9ca','#b3b0a5');end=hi}
+ box(x-.15,a(end),.30,Z+L-end,4.61,wall,'#ddd9ca','#b3b0a5');
+ box(x-.15,a(Z),.36,L,.76,wall,'#dedace','#b7b6ac',3.88);
+ // Shallow corrugated roof, gutter and steel brackets, drawn above the open spaces.
+ Q([[back-.22,a(Z-.42),5.13],[-11.53,a(Z-.42),4.72],[-11.53,a(Z+L+.42),4.72],[back-.22,a(Z+L+.42),5.13]],'#737c7c');
+ Q([[x,a(Z-.42),4.49],[-11.53,a(Z-.42),4.62],[-11.53,a(Z+L+.42),4.62],[x,a(Z+L+.42),4.49]],'#454c4b');
+ for(let t=Z-.3;t<Z+L+.35;t+=.49)seg([back-.18,a(t),5.145],[-11.55,a(t),4.735],'#969d99',.032);
+ seg([-11.53,a(Z-.42),4.70],[-11.53,a(Z+L+.42),4.70],'#a5a9a0',.14);
+ for(let {lo} of bays){seg([x,a(lo-.10),4.34],[-11.55,a(lo-.10),4.62],'#69726f',.13);seg([x,a(lo-.10),4.53],[-11.55,a(lo-.10),4.62],'#747d77',.065)}
+ for(let t of [Z+.12,Z+L-.25])seg([x+.16,a(t),4.62],[x+.16,a(t),.12],'#8a9495',.13);
+}
+function depotHallFleet(kind,u,z){
+ const old=crossVehicleTransform;
+ // All parked machines point out into the yard, not along the hall facade.
+ crossVehicleTransform={u,z,cs:0,sn:-1};
+ try{
+  if(kind==='tractor'||kind==='blue')depotTractor(u,z-.85,0,false,kind==='blue'?'blue':'green');
+  else if(kind==='mower')isekiMower(u,z-.4,false,0);
+  else depotLadog(u,z-2.0,kind==='ladogBrush');
+ }finally{crossVehicleTransform=old}
 }
 // Every second actual yard visit (including intermediate unloading trips),
 // Richard sprints up the side stair holding a toilet roll, then disappears inside.
@@ -3979,7 +4100,7 @@ function depotBikeShelter(){
    depotParkedBike(u,t,.22+(u%2)*.34,u%2<1?'#343e3c':'#65765c',u===7.5||u===14.5);
  }
  // Woodchip shed: pale end wall, open timber-framed bays, dark corrugated overhang.
- let sx=16.0,sz=35-pos,sw=4.5,sd=12.5,lo=sx-sw/2,hi=sx+sw/2;
+ let sx=16.0,sz=35.55-pos,sw=4.5,sd=11.95,lo=sx-sw/2,hi=sx+sw/2;
  box(hi-.13,sz,.26,sd,3.27,'#bdb9ac','#c8c3b4','#a5a397');
  // Draw full end and dividing walls on the far side of the piles first.
  const nearEnd=scenePoint(sx,sz)[1]<scenePoint(sx,sz+sd)[1]?sz:sz+sd-.22;
@@ -3990,6 +4111,18 @@ function depotBikeShelter(){
  for(let k of bays){
    let A=sz+k*sd/3+.20,B=sz+(k+1)*sd/3-.20,mesh=[];
    const p=(u,v)=>[lo+.20+u*(sw-.40),A+v*(B-A),.05+(.18+.98*Math.sin(Math.PI*u*.68))*Math.pow(Math.max(0,Math.sin(Math.PI*v)),.60)];
+   if(k===0){
+    // Flattened and open cardboard boxes, stacked at the press end of the shed.
+    let piles=[];for(let n=0;n<17;n++){let u=lo+.38+rnd(n*23+19)*2.65,t=A+.20+rnd(n*37+7)*(B-A-.45),w=.45+rnd(n*13+2)*.40,d=.36+rnd(n*31+1)*.38,h=.25+rnd(n*17+22)*.35;let base=n>9?.37:0;piles.push({u,t,w,d,h,base,dep:scenePoint(u,t)[1]})}
+    for(let q of piles.sort((a,b)=>b.dep-a.dep)){box(q.u,q.t,q.w,q.d,q.h,'#987454','#b5956e','#785b42',q.base);if(q.h>.44){Q([[q.u-q.w*.42,q.t+.04,q.base+q.h+.01],[q.u+q.w*.42,q.t+.04,q.base+q.h+.01],[q.u+q.w*.42,q.t+q.d-.04,q.base+q.h+.01],[q.u-q.w*.42,q.t+q.d-.04,q.base+q.h+.01]],'#5b4634');Q([[q.u-q.w/2,q.t,q.base+q.h],[q.u+q.w/2,q.t,q.base+q.h],[q.u+q.w*.63,q.t-.22,q.base+q.h+.12],[q.u-q.w*.63,q.t-.22,q.base+q.h+.12]],'#b79b77')}}
+   }else if(k===2){
+    // Workshop-storage end, with white cabinet, timber, and large grey tank.
+    box(lo+1.0,A+.35,1.0,.62,1.72,'#b9b9ae','#d0d0c3','#9e9f94');
+    for(let h of [.46,.91,1.35])seg([lo+.53,A+.34,h],[lo+1.47,A+.34,h],'#777d75',.045);
+    box(lo+2.55,A+.8,.80,1.18,.92,'#79817c','#9da39a','#626a65');
+    for(let n=0;n<5;n++)seg([lo+3.75,A+.24+n*.11,.05],[lo+3.43,A+.28+n*.11,2.54],'#967a59',.10);
+    box(lo+2.3,A+.22,.50,.40,.48,'#a8a14d','#c5b95e','#7c783b');
+   }else{
    for(let j=0;j<8;j++)for(let m=0;m<6;m++){
      let u=m/6,U=(m+1)/6,v=j/8,V=(j+1)/8;
      let poly=[p(u,v),p(U,v),p(U,V),p(u,V)];
@@ -3999,6 +4132,7 @@ function depotBikeShelter(){
    for(let f of mesh.sort((a,b)=>b.depth-a.depth))Q(f.poly,f.co);
    // Short wood flakes on the continuous slope, kept inside the bay.
    for(let j=0;j<23;j++){let u=.05+rnd(j*17+k*73)*.88,v=.05+rnd(j*31+k*53)*.88,a=p(u,v),b=p(Math.min(.99,u+.045),Math.min(.99,v+.05));a[2]+=.018;b[2]+=.018;seg(a,b,j%2?'#dec08d':'#967343',.032)}
+   }
    // The next baffle in the view covers the pile's edge.
    let zz=nearEnd===sz?sz+k*sd/3:sz+(k+1)*sd/3;
    if(zz>sz+.15&&zz<sz+sd-.15)box(sx+.06,zz-.065,sw-.28,.13,2.62,'#80674f','#a28a69','#6d5946');
@@ -4015,9 +4149,38 @@ function depotBikeShelter(){
  seg([hi-.5,sz+sd+.09,.15],[hi-.5,sz+sd+.09,5.20],'#a8b2b0',.19);
  box(hi-.50,sz+sd-.14,.43,.43,.08,'#414849','#626b68','#373e3b',5.20);
 }
+function depotAcrossEntrance(){
+ const cam=depotRoute(pos);if(pos<depotArrival||cam.z>50)return;
+ const z=-20-pos,front=z+8.8;
+ // Opposite the gate: the pale industrial building with red sunshades
+ // and glazed upper storey visible in the exit photographs.
+ Q([[-32,-17-pos],[30,-17-pos],[30,-5.7-pos],[-32,-5.7-pos]],'#878985');
+ Q([[-32,-6.8-pos],[30,-6.8-pos],[30,-5.7-pos],[-32,-5.7-pos]],'#b0b1a5');
+ box(-4.0,z,23,8.8,6.65,'#d7d1c3','#a3a29b','#c0bdb0');
+ box(-4.0,z-.2,23.5,9.2,.27,'#934b46','#8e8883','#79524c',6.65);
+ let face=(x1,x2,h1,h2,c,v=front+.025)=>Q([[x1,v,h1],[x2,v,h1],[x2,v,h2],[x1,v,h2]],c);
+ for(let k=0;k<10;k++){let x=-14.9+k*2.15;face(x,x+1.94,4.65,6.30,'#696f6e');face(x+.08,x+1.86,4.73,6.22,'#b2c1c4');seg([x+.96,front+.04,4.73],[x+.96,front+.04,6.22],'#717c7c',.045);seg([x+.08,front+.04,5.51],[x+1.86,front+.04,5.51],'#87928e',.035)}
+ for(let x of [-14.0,-10.0,-6.0,-2.0,2.0,6.0])face(x,x+2.95,2.52,3.72,'#a34c49');
+ face(-2.2,.80,.02,2.35,'#655d59');face(-1.95,.58,.14,2.17,'#80979b');
+ Q([[-2.40,front+.32,2.32],[.98,front+.32,2.32],[-.72,front+.32,3.12]],'#884842');
+ box(20,z+2,16,6.8,3.6,'#cac9bd','#929994','#b2b4a9');
+ box(-24,z+2,15,7,3.8,'#c7c7bb','#8d9692','#aeb3a8');
+ // Green mesh screening across the opposite parking apron.
+ for(let u=-27;u<27;u+=2.6){seg([u,-8.0-pos,0],[u,-8.0-pos,1.65],'#4f7852',.10);for(let n=0;n<9;n++)seg([u+n*.28,-8.0-pos,.06],[u+n*.28,-8.0-pos,1.57],'#4c8b51',.045)}
+ for(let h of [.12,1.58])seg([-27,-8.0-pos,h],[27,-8.0-pos,h],'#47864d',.075);
+ // The transport rig is parked well to the side of the driveway; the
+ // photographed workshop apron remains open for turning.
+ const oldRig=crossVehicleTransform;crossVehicleTransform={u:-23,z:-4.8-pos,cs:0,sn:1};
+ try{udoPlanwagen(1,-4.8-pos-5.67,-23)}finally{crossVehicleTransform=oldRig}
+ // The cars are parked beyond the street rather than blocking Eddie's route.
+ for(let [x,t,c,kind] of [[-13,-4.8,'#aeb4b6','suv'],[-7.6,-4.8,'#52595b','car'],[5.4,-4.8,'#939c9e','car'],[12.1,-4.8,'#68747b','van']]){
+  const old=crossVehicleTransform;crossVehicleTransform={u:x,z:t-pos,cs:0,sn:1};try{passingCivilian(x,t-pos-passingLengths[kind]/2,kind,c)}finally{crossVehicleTransform=old}
+ }
+}
 function depotEntrance(){
  const z=15-pos,cam=depotRoute(pos),near=Math.abs(cam.z-15)<65;
  if(!near)return;
+ function gateFences(){
  // Left of the actual sliding gate: green privacy fencing. On the right: taller mesh fencing.
  Q([[-25,z,.08],[-8.15,z,.08],[-8.15,z,1.88],[-25,z,1.88]],'#536f5d');
  for(let u=-25;u<=-8;u+=2.8)box(u,z-.08,.12,.14,2.14,'#73877a','#9ba89e','#51645b');
@@ -4027,12 +4190,15 @@ function depotEntrance(){
  for(let h of [.15,.52,.9,1.28,1.66,2.04,2.42,2.69])seg([0,z,h],[24,z,h],'#8a9891',.034);
  for(let u of [-8,0])box(u,z,.34,.46,2.40,'#8e9b9b','#ccd2cd','#697775');
  // The silver gate slides along its lower track; still fully clear when Eddie crosses.
- let slide=8.5*(pos<depotArrival?cl(pos/6,0,1):cl((cam.z+2)/7,0,1)),left=-7.8+slide,right=.05+slide;
+ let slide=8.5*(pos<depotArrival?cl(pos/6,0,1):1-depotSmooth(22,34,cam.z)),left=-7.8+slide,right=.05+slide;
  for(let h of [.18,1.96])seg([left,z-.16,h],[right,z-.16,h],'#bac3c2',.11);
  for(let u=left;u<=right+.01;u+=.32)seg([u,z-.16,.18],[u,z-.16,1.96],'#a5b1b1',.055);
  seg([left,z-.16,.15],[right,z-.16,.15],'#7a888b',.10);
  box(.45,z+.2,.55,.65,.55,'#737d80','#abb6b7','#58676a');
  seg([-8,z,0],[9,z,0],'#777f83',.12);
+
+ }
+ if(cam.z<15)gateFences();
  // Gate signs; road-facing 10 km/h and slow driving.
  if(cam.z<16){
    let a=P(-8.55,z-.49,3.13);o(a[0],a[1],a[2]*.36,a[2]*.36,'#d9dad0');o(a[0],a[1],a[2]*.32,a[2]*.32,'#e6e5dc');text('10',a[0],a[1]+a[2]*.12,Math.max(4,a[2]*.30),'#333b3b');
@@ -4061,7 +4227,9 @@ function depotEntrance(){
  for(let h=2.34;h<3.73;h+=.16)seg([u-.32,z-.51,h],[u+.32,z-.51,h],'#898e84',.023);
  if(cam.z<16){let a=P(u,z-.52,3.81);if(a[2]>7)text('SAMMELSTELLE',a[0],a[1],Math.max(4,a[2]*.105),'#3d4743')}
  let L=3.7;seg([L,z-.4,0],[L,z-.4,5.60],'#777f7d',.075);seg([L,z-.4,5.6],[L-.28,z-.40,6.02],'#777f7d',.075);seg([L-.28,z-.40,6.02],[L-1.0,z-.40,6.04],'#777f7d',.075);box(L-1.08,z-.54,.32,.28,.10,'#404a49','#626b67','#39403d',5.98);
- // Orange steel container behind the tall mesh.
+ if(cam.z>=15)gateFences();
+ // Back of the collection notice and the light utility cabinet, as seen on exit.
+ if(cam.z>=15){Q([[.28,z+.04,2.20],[1.12,z+.04,2.20],[1.12,z+.04,4.00],[.28,z+.04,4.00]],'#b4bab6');for(let h of [2.26,3.06,3.94])seg([.28,z+.065,h],[1.12,z+.065,h],'#727d7b',.05);box(1.40,z+.70,.55,.48,1.08,'#d3d6cf','#e0e2d9','#aaafaa')}
 }
 // Animated black tub is raised and rotated over the open container, then brought back empty.
 function depotTip(q){
@@ -4087,6 +4255,7 @@ if(!depot&&area===0){schillerGround();oldFerryGround();natoGround();oldFerryBack
 if(!depot&&area===3){districtGround();cemeteryGround();townSideRoads();townFixed=true;rathausKreuzung();townFixed=false;}
 if(depot){let z=36-pos;Q([[-25,-pos], [24,-pos],[24,75-pos],[-25,75-pos]],'#a8ada8');Q([[-42,-15-pos],[42,-15-pos],[42,7.25-pos],[-42,7.25-pos]],'#555c5e');Q([[-25,7.25-pos],[24,7.25-pos],[24,15-pos],[-25,15-pos]],'#9c9b91');Q([[-8,7.25-pos],[0,7.25-pos],[0,15-pos],[-8,15-pos]],'#92958d');for(let u=-25;u<24;u+=.65)seg([u,7.31-pos,.02],[u,8.52-pos,.02],'#83867d',.022);
 depotPaving();
+depotAcrossEntrance();
 // Street outside the closed rear gate, sidewalks and neighboring industrial building.
 Q([[24,34-pos],[34,34-pos],[34,76-pos],[24,76-pos]],'#666d70');
 Q([[24,34-pos],[25.4,34-pos],[25.4,76-pos],[24,76-pos]],'#c4c0b4');
@@ -4096,6 +4265,14 @@ box(41,42-pos,13,22,6.1,'#c8c8bc','#798387','#a4a9a4');
 for(let j=0;j<7;j++){let zz=43+j*3-pos;Q([[34.47,zz,3.2],[34.47,zz+1.9,3.2],[34.47,zz+1.9,4.8],[34.47,zz,4.8]],'#557580');seg([34.44,zz+.95,3.2],[34.44,zz+.95,4.8],'#e1e2d9',.055);seg([34.44,zz,4],[34.44,zz+1.9,4],'#e1e2d9',.055)}
 for(let j=0;j<3;j++){let zz=44+j*6-pos;Q([[34.46,zz,.1],[34.46,zz+3.1,.1],[34.46,zz+3.1,2.7],[34.46,zz,2.7]],'#788488');for(let k=1;k<5;k++)seg([34.43,zz,k*.5],[34.43,zz+3.1,k*.5],'#aab2b0',.04)}
 box(41,41.8-pos,13.4,22.4,.35,'#626e72','#828c8d','#515b61',6.1);
+
+// Closed rear sliding gate, straight ahead after the right turn, with the public road visible through the bars.
+let gx=23.8;
+for(let zz of [45,56])box(gx,zz-pos,.4,.4,2.8,'#808a8e','#c5cbce','#637075');
+for(let span of [[15,34],[34,45],[45,56],[56,76]]){let isGate=span[0]===45;for(let zz=span[0];zz<=span[1]+.01;zz+=.4)seg([gx,zz-pos,.18],[gx,zz-pos,isGate?2.45:2.25],'#89989c',.06);for(let ht of [.18,1.25,isGate?2.45:2.25])seg([gx,span[0]-pos,ht],[gx,span[1]-pos,ht],'#aab7bb',.11)}
+seg([gx,45-pos,.18],[gx,56-pos,2.45],'#849095',.085);seg([gx,45-pos,0],[gx,67-pos,0],'#747e81',.12);
+box(gx-.4,56.5-pos,.55,.65,.65,'#727f83','#a6b0b3','#55646a');
+
 
 // Single-storey office and raised staff entrance, modelled from the reference photographs.
 depotOffice();
@@ -4107,14 +4284,7 @@ depotBikeShelter();
 const storeDepth=scenePoint(.3,43.6-pos)[1],binDepth=scenePoint(6.96,depotBinZ-pos+.9)[1];
 if(storeDepth>binDepth){depotBinStore();depotContainers()}else{depotContainers();depotBinStore()}
 depotTractors();
-depotSteelContainer(20.3,17.4-pos,3.1,1.9,'green',5.2);
 lamp(13.5,z+14);
-// Closed rear sliding gate, straight ahead after the right turn, with the public road visible through the bars.
-let gx=23.8;
-for(let zz of [45,56])box(gx,zz-pos,.4,.4,2.8,'#808a8e','#c5cbce','#637075');
-for(let span of [[15,34],[34,45],[45,56],[56,76]]){let isGate=span[0]===45;for(let zz=span[0];zz<=span[1]+.01;zz+=.4)seg([gx,zz-pos,.18],[gx,zz-pos,isGate?2.45:2.25],'#89989c',.06);for(let ht of [.18,1.25,isGate?2.45:2.25])seg([gx,span[0]-pos,ht],[gx,span[1]-pos,ht],'#aab7bb',.11)}
-seg([gx,45-pos,.18],[gx,56-pos,2.45],'#849095',.085);seg([gx,45-pos,0],[gx,67-pos,0],'#747e81',.12);
-box(gx-.4,56.5-pos,.55,.65,.65,'#727f83','#a6b0b3','#55646a');
 
 depotEntrance();
 for(let j=4;j<59;j+=4){if(j<pos+2)continue;let a=depotRoute(j),sn=Math.sin(a.angle),cs=Math.cos(a.angle),v=(x,d)=>[a.x+x*cs+d*sn,a.z-pos-x*sn+d*cs,.015];Q([v(-.45,0),v(0,.65),v(.45,0),v(.45,.25),v(0,1.05),v(-.45,.25)],'#c3ec65aa')}}
