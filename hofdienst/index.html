@@ -107,11 +107,11 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 100</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 101</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz.</p>
-  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Besucher warten mindestens 15 Sekunden. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Richtungspfeile zeigen zum Vorrat an gelben Säcken und zu wartenden Besuchern außerhalb der Ansicht. Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
+  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Besucher warten mindestens 15 Sekunden. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Richtungspfeile zeigen zum Vorrat an gelben Säcken (immer gelb) und zu wartenden Besuchern außerhalb der Ansicht (von Grün über Gelb zu Rot). Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
    <button id="hofHelpClose" class="secondary" type="button">Schließen</button>
  </dialog>
  <div id="fatal"></div>
@@ -2062,13 +2062,26 @@ function stockGuideTarget(){
  const v=yellowRequests()[0];if(!v||player.carry==='yellow')return null;
  const dest=materials.yellow.dest;return distance(dest)>1.45?dest:null;
 }
+// Urgency follows each visitor's actual patience, independent of frame rate.
+function guideUrgency(v){
+ if(v.kind==='yellow')return v.npc?.mode==='follow'?clamp((game.clock-(v.npc.followSince??game.clock))/22,0,1):0;
+ if(v.state==='payment')return clamp((game.clock-(v.paymentSince??game.clock))/(v.selfServed?20:WAIT_LIMIT),0,1);
+ return clamp(1-waitRemaining(v)/Math.max(.001,v.waitLimit??WAIT_LIMIT),0,1);
+}
+function guideColor(urgency,stock=false){
+ if(stock)return '#ffe000';
+ const u=clamp(Number.isFinite(urgency)?urgency:0,0,1);
+ const green=[104,224,133],yellow=[255,223,85],red=[255,84,84];
+ const a=u<=.5?green:yellow,b=u<=.5?yellow:red,t=u<=.5?u*2:(u-.5)*2;
+ return '#'+a.map((c,i)=>Math.round(c+(b[i]-c)*t).toString(16).padStart(2,'0')).join('');
+}
 function visitorGuideTargets(){
  const list=[];
  for(const v of game.visitors){
   if(v.kind==='yellow'){
-   if(v.state==='waiting'&&['approach','follow'].includes(v.npc?.mode)){const p=visitorPoint(v);list.push({...p,id:v.id,seconds:null,label:'Besucher'});}
+   if(v.state==='waiting'&&['approach','follow'].includes(v.npc?.mode)){const p=visitorPoint(v);list.push({...p,id:v.id,seconds:null,urgency:guideUrgency(v),label:'Besucher'});}
   }else if(cargoVisible(v)&&['waiting','payment'].includes(v.state)){
-   const p=visitorPoint(v);list.push({...p,id:v.id,seconds:v.state==='waiting'?Math.ceil(waitRemaining(v)):null,label:v.state==='payment'?'3 € kassieren':'Wartet'});
+   const p=visitorPoint(v);list.push({...p,id:v.id,seconds:v.state==='waiting'?Math.ceil(waitRemaining(v)):null,urgency:guideUrgency(v),label:v.state==='payment'?'3 € kassieren':'Wartet'});
   }
  }
  return list;
@@ -2099,7 +2112,7 @@ function stockGuideMarker(stock){
   e.x=clamp(guide.target.x-guide.dx*34,14,vw-14);
   e.y=clamp(guide.target.y-guide.dy*34,top,bottom);
  }
- return {...e,label:'Gelbe Säcke',meters:guide.meters};
+ return {...e,label:'Gelbe Säcke',meters:guide.meters,stock:true};
 }
 function drawGuideBadge(g,occupied){
  const txt=g.label;og.font='800 10px system-ui';const w=Math.max(66,og.measureText(txt).width+14);
@@ -2111,19 +2124,20 @@ function drawGuideBadge(g,occupied){
   for(const [dx,dy] of options){const xx=clamp(x+dx,w/2+3,vw-w/2-3),yy=clamp(y+dy,top,bottom);if(fits(xx,yy)){x=xx;y=yy;break}}
  }
  occupied.push({x,y,w});
- og.fillStyle='#19382feb';og.strokeStyle='#f1d187';og.lineWidth=1.2;og.beginPath();og.roundRect(x-w/2,y-19,w,39,9);og.fill();og.stroke();
- arrowGlyph(x,y-6,g.dx,g.dy,g.seconds!==null&&g.seconds!==undefined&&g.seconds<=5?'#ff9b7a':'#ffe19a',13);
- og.fillStyle='#fff4d8';og.textAlign='center';og.textBaseline='middle';og.fillText(txt,x,y+12);
+ const color=guideColor(g.urgency,g.stock);
+ og.fillStyle='#19382feb';og.strokeStyle=color;og.lineWidth=1.2;og.beginPath();og.roundRect(x-w/2,y-19,w,39,9);og.fill();og.stroke();
+ arrowGlyph(x,y-6,g.dx,g.dy,color,13);
+ og.fillStyle=g.stock?color:'#fff4d8';og.textAlign='center';og.textBaseline='middle';og.fillText(txt,x,y+12);
 }
 function drawGuides(){
  const occupied=[],stock=stockGuideTarget();
  if(stock)drawGuideBadge(stockGuideMarker(stock),occupied);
  const groups=[];
- const pending=visitorGuideTargets().map(p=>({...p,guide:screenGuide(p)})).filter(p=>guideIsOffscreen(p.guide)).sort((a,b)=>(a.seconds??100)-(b.seconds??100)||a.guide.meters-b.guide.meters);
+ const pending=visitorGuideTargets().map(p=>({...p,guide:screenGuide(p)})).filter(p=>guideIsOffscreen(p.guide)).sort((a,b)=>b.urgency-a.urgency||(a.seconds??100)-(b.seconds??100)||a.guide.meters-b.guide.meters);
  for(const p of pending){
   const e=edgeGuide(p.guide);
   const near=groups.find(g=>Math.hypot(g.x-e.x,g.y-e.y)<67);
-  if(near){near.count++;continue}groups.push({...e,count:1,seconds:p.seconds,label:p.label});
+  if(near){near.count++;near.urgency=Math.max(near.urgency,p.urgency);continue}groups.push({...e,count:1,seconds:p.seconds,urgency:p.urgency,label:p.label});
  }
  for(const g of groups)drawGuideBadge({...g,label:g.count>1?g.count+' warten':g.seconds!==null?'Wartet · '+g.seconds+' s':g.label},occupied);
 }
@@ -2174,6 +2188,6 @@ function render(dt){resize();if(frameCount%3===0||!drunkActive())updateRauschVie
 let lastRAF=0;
 function frame(now){let dt=lastRAF?clamp((now-lastRAF)/1000,0,.065):.016;lastRAF=now;if(game.running&&!game.paused){dt=Math.min(dt,Math.max(0,ROUND_SECONDS-game.clock));game.clock+=dt;updatePlayer(dt);updateStalli(dt);updateVisitors(dt);updateRewards();if(game.clock>=ROUND_SECONDS)finishRound()}syncCarAudio(now);render(dt);requestAnimationFrame(frame)}
 resize();render(.016);requestAnimationFrame(frame);
-if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={stalliPerson,screenGuide,stockGuideTarget,stockGuideMarker,visitorGuideTargets,guideIsOffscreen,edgeGuide,drawGuides,stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
+if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={guideUrgency,guideColor,stalliPerson,screenGuide,stockGuideTarget,stockGuideMarker,visitorGuideTargets,guideIsOffscreen,edgeGuide,drawGuides,stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
 </script>
 </body></html>
