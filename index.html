@@ -29,7 +29,7 @@ nav#utility #pf{flex:1;text-align:center;white-space:nowrap}
 .opening-fallback{padding:14px}
 #stats{padding-top:7px;padding-bottom:8px}#stats span{flex:1;border-right:1px solid #52715c}#stats span:last-child{border:0}
 header{font-weight:750;background:#09251a}
-#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 78</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 79</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Badesee und Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false,routeIndex=0,completedRoutes=new Set(),depotVisits=0,depotStalliPresent=false;let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Bütte')?6:cargo.length;const fullTubs=()=>cargo.filter(v=>v==='Bütte').length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -201,14 +201,49 @@ function depotLook(t){
   // First focus the working tractors on the right, then the parked fleet on the left.
   let right=depotSmooth(3,8,t)-depotSmooth(13,20,t),left=depotSmooth(14,21,t)-depotSmooth(36,43,t);
   let park=depotSmooth(54,59,t),yaw=-.55*right+.34*left+.25*park;
-   if(depotVisits>0&&depotVisits%2===0){let a=depotRoute(t),dx=8-a.x,dz=59.55-a.z,cs=Math.cos(a.angle),sn=Math.sin(a.angle),viewX=dx*cs-dz*sn,viewZ=dx*sn+dz*cs+4;
+   if(depotVisits>0&&depotVisits%2===0){let a=depotPhysicalRoute(t),dx=8-a.x,dz=depotLayoutZ(59.55)-a.z,cs=Math.cos(a.angle),sn=Math.sin(a.angle),viewX=dx*cs-dz*sn,viewZ=dx*sn+dz*cs+4;
     let look=cl(-Math.atan2(viewX,Math.max(3,viewZ))+.10,-.58,.40),mix=depotSmooth(16,25,t)*(1-depotSmooth(46,53,t));yaw+=(look-yaw)*mix}
    return {yaw,zoom:1+.12*(depotSmooth(0,10,t)-depotSmooth(38,57,t))-.12*park};
  }
  let d=t-depotExitStraight,show=depotSmooth(5,12,d)-depotSmooth(22,31,d);
- let park=1-depotSmooth(depotArrival,depotArrival+4,t),shed=depotSmooth(2,10,d)*(1-depotSmooth(20,29,d)),hall=depotSmooth(-5,0,d)*(1-depotSmooth(2,9,d))+.60*depotSmooth(28,32,d)*(1-depotSmooth(34,40,d));return {yaw:.64*shed-.47*hall+.25*park,zoom:1-.17*(depotSmooth(-5,3,d)-depotSmooth(33,42,d))-.12*park};
+ let park=1-depotSmooth(depotArrival,depotArrival+4,t),shed=depotSmooth(2,10,d)*(1-depotSmooth(20,29,d)),hall=depotSmooth(-5,0,d)*(1-depotSmooth(2,9,d))+.60*depotSmooth(28,32,d)*(1-depotSmooth(34,40,d));return {yaw:.67*shed-.51*hall+.25*park,zoom:1-.16*(depotSmooth(-5,3,d)-depotSmooth(33,42,d))-.12*park};
 }
-function depotCameraPoint(x,z,h=0){let a=depotRoute(pos),sn=Math.sin(a.angle),cs=Math.cos(a.angle),dx=x-a.x,dz=z+pos-a.z;return [dx*cs-dz*sn,dx*sn+dz*cs+4,h]}
+// Expand the working court, not the equipment: the blueprint retains
+// its exact route, unload point, gate and relative arrangement.
+const depotExtraWidth=5,depotExtraLength=12;
+let depotLayoutFrame=null;
+function depotLayoutX(x){
+ if(x<=-12)return x-depotExtraWidth;
+ if(x<-8)return x-depotExtraWidth*(-8-x)/4;
+ if(x<=13)return x;
+ if(x<16)return x+depotExtraWidth*(x-13)/3;
+ return x+depotExtraWidth;
+}
+function depotLayoutZ(t){
+ if(t<=15)return t;
+ if(t>=41)return t+depotExtraLength;
+ return t+depotExtraLength*(t-15)/26;
+}
+function depotLayoutPoint(x,t){
+ const f=depotLayoutFrame;
+ return f?[f.X+(x-f.x)*f.sx,f.Z+(t-f.t)*f.sz]:[depotLayoutX(x),depotLayoutZ(t)];
+}
+function withDepotAnchor(x,t,fn,sx=1,sz=1){
+ const old=depotLayoutFrame,[X,Z]=depotLayoutPoint(x,t);
+ depotLayoutFrame={x,t,X,Z,sx,sz};
+ try{return fn()}finally{depotLayoutFrame=old}
+}
+let depotPhysicalCacheT=NaN,depotPhysicalCache=null;
+function depotPhysicalRoute(t){
+ if(t===depotPhysicalCacheT)return depotPhysicalCache;
+ const a=depotRoute(t),b=depotRoute(t-.01),c=depotRoute(t+.01);
+ depotPhysicalCacheT=t;
+ return depotPhysicalCache={x:depotLayoutX(a.x),z:depotLayoutZ(a.z),angle:Math.atan2(depotLayoutX(c.x)-depotLayoutX(b.x),depotLayoutZ(c.z)-depotLayoutZ(b.z))};
+}
+function depotCameraPoint(x,z,h=0){
+ const a=depotPhysicalRoute(pos),[u,t]=depotLayoutPoint(x,z+pos),sn=Math.sin(a.angle),cs=Math.cos(a.angle),dx=u-a.x,dz=t-a.z;
+ return [dx*cs-dz*sn,dx*sn+dz*cs+4,h];
+}
 function roadHeading(t){if(!depot&&area===1)return forestRoute(t).a;if(!depot&&area===2)return fieldRoute(t).a;if(depot)return depotRoute(t).angle;if(area===3&&t>=390)return townRoute(t).a;return Math.atan((path(t+1)-path(t-1))/2)}
 function cameraSetup(){
 chapelView=0;
@@ -3547,6 +3582,8 @@ const cx=8.7,cz=25.8,rx=3.55,rz=5.1,theta=time*.48,units=[
 for(let i=0;i<2;i++){let a=theta+i*Math.PI;units.push({u:cx+rx*Math.cos(a),z:cz+rz*Math.sin(a)-pos,ang:Math.atan2(rx*Math.sin(a),-rz*Math.cos(a)),moving:true,kind:'tractor'})}
 units.sort((a,b)=>scenePoint(b.u,b.z)[1]-scenePoint(a.u,a.z)[1]);
 for(let v of units){
+ const office=v.kind==='dacia'||v.kind==='markusB',paired=v.material==='green'||v.kind==='steelStair',press=v.kind==='compactor';
+ withDepotAnchor(office?5.5:press?16:v.u,office?61:paired?21:press?41.5:v.z+pos,()=>{
  const old=crossVehicleTransform;
  if(v.yaw!==undefined)crossVehicleTransform={u:v.u,z:v.z,cs:Math.cos(v.yaw),sn:Math.sin(v.yaw)};
  try{switch(v.kind){
@@ -3559,6 +3596,7 @@ for(let v of units){
  case 'skip':depotOpenSkip(v.u,v.z-1.9);break;
  case 'compactor':depotPaperCompactor(v.u,v.z-2.8);break;
  }}finally{crossVehicleTransform=old}
+ });
 }
 }
 
@@ -3673,7 +3711,7 @@ function depotMarkusB(u,z){
 // Yard paving based on the photographs: interlocking grey concrete pavers,
 // a light drainage band and circular covers. Only visible near-field joints are drawn.
 function depotPaving(){
- const cam=depotRoute(pos),cs=Math.cos(cam.angle),sn=Math.sin(cam.angle),cy=Math.cos(camYaw),sy=Math.sin(camYaw);
+ const cam=depotPhysicalRoute(pos),cs=Math.cos(cam.angle),sn=Math.sin(cam.angle),cy=Math.cos(camYaw),sy=Math.sin(camYaw);
  const pt=(u,v)=>{let dx=u-cam.x,dz=v-cam.z,xx=dx*cs-dz*sn,zz=dx*sn+dz*cs+4;return [xx*cy+zz*sy,-xx*sy+zz*cy,0]};
  const line=(u,v,U,V,limit=39)=>{let a=pt(u,v),b=pt(U,V);if(Math.min(a[1],b[1])>limit||Math.max(a[1],b[1])< -2)return;
   if(a[1]<-2){let t=(-2-a[1])/(b[1]-a[1]);a=[a[0]+(b[0]-a[0])*t,-2,0]}
@@ -3687,9 +3725,10 @@ function depotPaving(){
  // Running-bond double-T concrete joint pattern, in two detail ranges.
  g.save();g.strokeStyle='#7d7e7559';g.lineWidth=.60;g.beginPath();
  const row=.42,col=.64;
- let lo=Math.max(15,Math.floor((cam.z-31)/row)*row),hi=Math.min(75,cam.z+36);
- let left=Math.max(-25,Math.floor((cam.x-32)/col)*col),right=Math.min(24,cam.x+32);
- for(let v=lo;v<hi;v+=row){let j=Math.round(v/row);if(j%2===0||Math.abs(v-cam.z)<22)line(-25,v,24,v);
+ let lo=Math.max(15,Math.floor((cam.z-31)/row)*row),hi=Math.min(depotLayoutZ(75),cam.z+36);
+ const minX=depotLayoutX(-25),maxX=depotLayoutX(24);
+ let left=Math.max(minX,Math.floor((cam.x-32)/col)*col),right=Math.min(maxX,cam.x+32);
+ for(let v=lo;v<hi;v+=row){let j=Math.round(v/row);if(j%2===0||Math.abs(v-cam.z)<22)line(minX,v,maxX,v);
   let offset=j%2?col/2:0;
   for(let u=left+offset;u<right;u+=col){let base=pt(u,v);if(base[1]>23||base[1]<-2.8||Math.abs(base[0])>(base[1]+11)*.62+1)continue;
    // Small stepped joint typical of interlocking pavers.
@@ -3699,20 +3738,20 @@ function depotPaving(){
  g.stroke();g.restore();
  // Paler single-row strip separates the container area from the driving court.
  let strip=5.1;
- Q([[-11.5,15-pos],[-10.9,15-pos],[-10.9,53-pos],[-11.5,53-pos]],'#b2b1a6');
+ withDepotAnchor(-16,34.225,()=>Q([[-11.5,15.45-pos],[-10.9,15.45-pos],[-10.9,53-pos],[-11.5,53-pos]],'#b2b1a6'),1,1.30);
  Q([[5.05,43-pos],[5.41,43-pos],[5.41,57.8-pos],[5.05,57.8-pos]],'#a4a397');
  for(let k=0;k<8;k++)seg([5.08,36.6-pos+k*.07,.025],[5.38,36.6-pos+k*.07,.025],'#454c49',.035);
  Q([[strip-.22,15-pos],[strip+.22,15-pos],[strip+.22,43-pos],[strip-.22,43-pos]],'#bdb9ac');
  g.save();g.strokeStyle='#817e75';g.lineWidth=.65;g.beginPath();
- line(strip-.22,15,strip-.22,43);line(strip+.22,15,strip+.22,43);for(let z=15;z<43;z+=.42)line(strip-.22,z,strip+.22,z,33);
+ line(strip-.22,15,strip-.22,depotLayoutZ(43));line(strip+.22,15,strip+.22,depotLayoutZ(43));for(let z=15;z<depotLayoutZ(43);z+=.42)line(strip-.22,z,strip+.22,z,33);
  g.stroke();g.restore();
- for(let [u,v] of [[-8.75,40.5],[-7.30,41.45],[-9.45,44.2],[-1.3,39.6],[3.3,51.9]]){
+ for(let [u,v] of [[-8.75,40.5],[-7.30,41.45],[-9.45,44.2],[-1.3,39.6],[3.3,51.9]])withDepotAnchor(u,v,()=>{
   let circle=(rad,h)=>Array.from({length:24},(_,i)=>{let a=i*Math.PI/12;return [u+rad*Math.cos(a),v-pos+rad*Math.sin(a),h]});
   Q(circle(.55,.012),'#77736d');Q(circle(.45,.016),'#b2ada0');Q(circle(.39,.019),'#8f8e83');
   for(let i=0;i<16;i++){let a=i*Math.PI/8;seg([u+.46*Math.cos(a),v-pos+.46*Math.sin(a),.024],[u+.53*Math.cos(a),v-pos+.53*Math.sin(a),.024],'#575b58',.023)}
- }
+ });
 }
-function depotVehicleHall(){
+function depotVehicleHall(){withDepotAnchor(-16.0,34.225,()=>{
  const x=-12.5,back=-20.1,Z=15.45,L=37.55,H=4.8,wall='#d4d0c4',inside='#777b76';
  const a=t=>t-pos;
  // Six wide workshop bays. No opaque wall behind an open door: the
@@ -3808,8 +3847,9 @@ function depotVehicleHall(){
  seg([-11.53,a(Z-.42),4.70],[-11.53,a(Z+L+.42),4.70],'#a5a9a0',.14);
  for(let {lo} of bays){seg([x,a(lo-.10),4.34],[-11.55,a(lo-.10),4.62],'#69726f',.13);seg([x,a(lo-.10),4.53],[-11.55,a(lo-.10),4.62],'#747d77',.065)}
  for(let t of [Z+.12,Z+L-.25])seg([x+.16,a(t),4.62],[x+.16,a(t),.12],'#8a9495',.13);
+ },1,1.30);
 }
-function depotHallFleet(kind,u,z){
+function depotHallFleet(kind,u,z){withDepotAnchor(u,z+pos,()=>{
  const old=crossVehicleTransform;
  // All parked machines point out into the yard, not along the hall facade.
  crossVehicleTransform={u,z,cs:0,sn:-1};
@@ -3818,6 +3858,7 @@ function depotHallFleet(kind,u,z){
   else if(kind==='mower')isekiMower(u,z-.4,false,0);
   else depotLadog(u,z-2.0,kind==='ladogBrush');
  }finally{crossVehicleTransform=old}
+ });
 }
 // Every second actual yard visit (including intermediate unloading trips),
 // Richard sprints up the side stair holding a toilet roll, then disappears inside.
@@ -4088,17 +4129,20 @@ function depotBinStore(){
  for(let d of [-1,1])seg([.30+d*.12,C+.020,1.16],[.30+d*.12,C+.020,1.37],'#e7e5d9',.09);
 }
 function depotBikeShelter(){
+ withDepotAnchor(7.5,43.97,()=>{
  // Fence immediately behind the bins, followed by bicycle parking and the woodchip shed.
  let z=43.97-pos;
  Q([[1.35,z,-.01],[13.22,z,-.01],[13.22,z-4.1,-.01],[1.35,z-4.1,-.01]],'#94958a');
  for(let u of [1.4,4.3,7.3,10.3,13.1])box(u,z-.06,.085,.12,1.56,'#546657','#859185','#404e43');
  for(let u=1.4;u<=13.1;u+=.23)seg([u,z,.09],[u,z,1.48],'#84948a',.027);
  for(let h of [.11,.43,.75,1.08,1.45])seg([1.4,z,h],[13.1,z,h],'#788a80',.034);
+ });
  // A small parking rack with different worker bicycles behind the fence and beside the shed.
- for(let [u,t] of [[7.5,42.0],[8.8,41.6],[10.1,42.2],[11.4,41.8],[14.5,48.55],[16.25,48.45]]){
+ for(let [u,t] of [[7.5,42.0],[8.8,41.6],[10.1,42.2],[11.4,41.8],[14.5,48.55],[16.25,48.45]])withDepotAnchor(u>=14?16:u,u>=14?41.5:t,()=>{
    seg([u-.25,t-pos,0],[u-.25,t-pos,.46],'#8c9189',.055);seg([u-.25,t-pos,.46],[u+.24,t-pos,.46],'#8c9189',.055);seg([u+.24,t-pos,.46],[u+.24,t-pos,0],'#8c9189',.055);
    depotParkedBike(u,t,.22+(u%2)*.34,u%2<1?'#343e3c':'#65765c',u===7.5||u===14.5);
- }
+ });
+ withDepotAnchor(16,41.5,()=>{
  // Woodchip shed: pale end wall, open timber-framed bays, dark corrugated overhang.
  let sx=16.0,sz=35.55-pos,sw=4.5,sd=11.95,lo=sx-sw/2,hi=sx+sw/2;
  box(hi-.13,sz,.26,sd,3.27,'#bdb9ac','#c8c3b4','#a5a397');
@@ -4148,8 +4192,9 @@ function depotBikeShelter(){
  // Narrow stainless exhaust flue on the pale wall.
  seg([hi-.5,sz+sd+.09,.15],[hi-.5,sz+sd+.09,5.20],'#a8b2b0',.19);
  box(hi-.50,sz+sd-.14,.43,.43,.08,'#414849','#626b68','#373e3b',5.20);
+ });
 }
-function depotAcrossEntrance(){
+function depotAcrossEntrance(){withDepotAnchor(-4,-10,()=>{
  const cam=depotRoute(pos);if(pos<depotArrival||cam.z>50)return;
  const z=-20-pos,front=z+8.8;
  // Opposite the gate: the pale industrial building with red sunshades
@@ -4176,6 +4221,7 @@ function depotAcrossEntrance(){
  for(let [x,t,c,kind] of [[-13,-4.8,'#aeb4b6','suv'],[-7.6,-4.8,'#52595b','car'],[5.4,-4.8,'#939c9e','car'],[12.1,-4.8,'#68747b','van']]){
   const old=crossVehicleTransform;crossVehicleTransform={u:x,z:t-pos,cs:0,sn:1};try{passingCivilian(x,t-pos-passingLengths[kind]/2,kind,c)}finally{crossVehicleTransform=old}
  }
+ });
 }
 function depotEntrance(){
  const z=15-pos,cam=depotRoute(pos),near=Math.abs(cam.z-15)<65;
@@ -4275,14 +4321,14 @@ box(gx-.4,56.5-pos,.55,.65,.65,'#727f83','#a6b0b3','#55646a');
 
 
 // Single-storey office and raised staff entrance, modelled from the reference photographs.
-depotOffice();
-richardUrgent();
+withDepotAnchor(5.5,61,()=>{depotOffice();richardUrgent()});
 // Hall remains left on entry and right on exit.
 depotVehicleHall();
 // The bicycle area and woodchip shed are behind the five bins.
 depotBikeShelter();
 const storeDepth=scenePoint(.3,43.6-pos)[1],binDepth=scenePoint(6.96,depotBinZ-pos+.9)[1];
-if(storeDepth>binDepth){depotBinStore();depotContainers()}else{depotContainers();depotBinStore()}
+const drawStore=()=>withDepotAnchor(.30,43.6,depotBinStore),drawBins=()=>withDepotAnchor(6.96,45.4,depotContainers);
+if(storeDepth>binDepth){drawStore();drawBins()}else{drawBins();drawStore()}
 depotTractors();
 lamp(13.5,z+14);
 
