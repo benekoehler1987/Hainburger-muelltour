@@ -29,7 +29,7 @@ nav#utility #pf{flex:1;text-align:center;white-space:nowrap}
 .opening-fallback{padding:14px}
 #stats{padding-top:7px;padding-bottom:8px}#stats span{flex:1;border-right:1px solid #52715c}#stats span:last-child{border:0}
 header{font-weight:750;background:#09251a}
-#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 76</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+#openingMusicButton{position:absolute;z-index:5;top:2%;right:2%;max-width:38%;background:#10291eea;color:#fff;border:1px solid #dafa30;border-radius:20px;padding:8px 13px;font-size:12px;box-shadow:0 2px 6px #0006}#openingMusicButton[hidden]{display:none!important}main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}main #cv{touch-action:none}#openingRanks{position:absolute;z-index:6;top:2%;left:2%;padding:8px;font-size:12px;background:#10291e;color:#fff;border:1px solid #dafa30}#rankDialog{width:min(94%,440px);max-height:85dvh;overflow:auto;background:#18251e;color:white;border:1px solid #89a092;border-radius:12px;padding:16px}#rankDialog::backdrop{background:#000b}#rankDialog table{width:100%;border-collapse:collapse;font-size:12px}#rankDialog td,#rankDialog th{padding:7px 3px;border-bottom:1px solid #526358;text-align:left}#rankDialog input{width:100%;padding:12px;border-radius:7px;font-size:16px;user-select:text;-webkit-user-select:text}#rankDialog button{margin:8px 0;padding:10px;font-size:13px}#rankDialog h2{color:#dafa30}#stats #tourTime{font-size:clamp(13px,3.8vw,20px);font-variant-numeric:tabular-nums}#playerDialog{width:min(90%,400px);background:#18251e;color:white;border:1px solid #dafa30;border-radius:14px;padding:22px;text-align:center}#playerDialog::backdrop{background:#0009}#playerDialog h2{color:#dafa30;margin:0 0 12px}#playerDialog input{display:block;width:100%;padding:12px;border-radius:8px;font-size:16px;user-select:text;-webkit-user-select:text}#playerDialog button{width:100%;margin-top:8px}#playerDialog .playerNote{font-size:12px;color:#c4ddcb}#playerNameLabel{font-size:12px;text-align:center;color:#dafa30;padding:3px;cursor:pointer;background:#10291e}#buildVersion{flex:0 0 auto;white-space:nowrap;font-size:10px;line-height:1;color:#aabbb0;padding:0 2px;pointer-events:none}</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="file_00000000bd208210b2cc37e975f468b6.png?v=23" alt="Eddie mit seinem Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><button id="openingMusicButton" type="button">▶ Bitte hier klicken – Musik starten</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 77</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d'),names=['Mainuferweg','Liebfrauenheide','Badesee und Feldwege','Hainburg'];let hazard=null,seed=1,flash='',ft=0,doorOpen=0,variant=0;let mapOrder=[0,1,2,3],mapPrepared=false,routeIndex=0,completedRoutes=new Set(),depotVisits=0,depotStalliPresent=false;let parkedLane=null,parkedX=null;let missed=0,missedTasks=0,penaltyPoints=0,energyBins=0,cleanBreak=false;let n=0,score=0,energy=100,cargo=[],pf=0,area=0,pos=0,target=90,lane=1,x=1.5,side=1,state='menu',phase=0,time=0,last=0,plan=[],event=null,save=null,depot=false,out=false,step=0,blocked=false,traffic=[],clock=0,paused=false,muted=false,AC,osc,gain,drink='',reward=false;const cap=()=>cargo.some(v=>v!=='Bütte')?6:cargo.length;const fullTubs=()=>cargo.filter(v=>v==='Bütte').length;
 function audio(){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();osc=AC.createOscillator();gain=AC.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(AC.destination);osc.start()}AC.resume()}catch(e){}}
 function tone(f,d=.2,v=.04,end=f){if(muted||!AC)return;let a=AC.createOscillator(),k=AC.createGain(),t=AC.currentTime;a.frequency.setValueAtTime(f,t);a.frequency.linearRampToValueAtTime(end,t+d);k.gain.setValueAtTime(v,t);k.gain.exponentialRampToValueAtTime(.0001,t+d);a.connect(k);k.connect(AC.destination);a.start();a.stop(t+d)}
@@ -353,21 +353,23 @@ districtLots.push({t,x:xx,k,d,row});
 const fieldCrossings=[391,465];
 const passingColors=['#b8c5cc','#b64439','#285f9a','#e1e3df','#41484c','#608267','#d8b15d'];
 // All independently developed, road-capable vehicles (Eddie's truck remains the player).
-const passingLengths={seppel:4.45,sprinter:6.15,zucchini:4.75,dacia:3.74,ford:5.94,udo:11.35,ladogBrush:5.30,ladogBox:4.32,tractor:4.16,blueTractor:3.98,mower:4.30,car:4.1,suv:4.55,van:4.8};
+const passingLengths={seppel:4.45,sprinter:6.15,zucchini:4.75,andy:5.35,dacia:3.74,ford:5.94,udo:11.35,ladogBrush:5.30,ladogBox:4.32,tractor:4.16,blueTractor:3.98,mower:4.30,car:4.1,suv:4.55,van:4.8};
 const fullRoadFleet=Object.keys(passingLengths);
 const slowFleet=new Set(['ladogBrush','ladogBox','tractor','blueTractor','mower']);
-let fleetDeck=[],lastFleetKind=null,junctionPlan=[],roadSightings=[],crossVehicleTransform=null,crossBrake=false,udoWorkHere=false;
+let fleetDeck=[],lastFleetKind=null,junctionPlan=[],roadSightings=[],crossVehicleTransform=null,crossBrake=false,udoWorkHere=false,andyLakeMode='road';
 function resetFleetDeck(){fleetDeck=[];lastFleetKind=null}
 function chooseFleetVehicle(avoid=[]){
- if(!fleetDeck.length)fleetDeck=shuffleTraffic(fullRoadFleet.slice());
- let i=fleetDeck.findIndex(k=>k!==lastFleetKind&&!avoid.includes(k));
- if(i<0)i=fleetDeck.findIndex(k=>k!==lastFleetKind);
- if(i<0)i=0;
+ const eligible=k=>k!=='andy'||area!==2||andyLakeMode==='road';
+ if(!fleetDeck.some(eligible))fleetDeck=shuffleTraffic(fullRoadFleet.slice());
+ let i=fleetDeck.findIndex(k=>eligible(k)&&k!==lastFleetKind&&!avoid.includes(k));
+ if(i<0)i=fleetDeck.findIndex(k=>eligible(k)&&k!==lastFleetKind);
+ if(i<0)i=fleetDeck.findIndex(eligible);
  let kind=fleetDeck.splice(i,1)[0];lastFleetKind=kind;return kind;
 }
 function shuffleTraffic(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function planJunctionTraffic(){
  crossBrake=false;roadSightings=[];
+ andyLakeMode=area===2?['park','enter','exit','road'][Math.floor(Math.random()*4)]:'road';
  // Crossroads only in town and on the two field lanes; all other maps
  // still have ordinary encounters travelling in the direction of their path.
  let sites=area===3?townCrossings.filter(([t,s])=>s===0&&t<555).map(([t])=>t):area===2?fieldCrossings:[];
@@ -386,6 +388,11 @@ function planJunctionTraffic(){
    color:passingColors[Math.floor(Math.random()*passingColors.length)],branches:Math.random()<.5,
    started:false,finished:false,u:0,z:0,speed:modes[i]<0?(slow?7+Math.random()*2:10+Math.random()*3):(slow?21+Math.random()*3:24+Math.random()*4)}
  });
+ // In the road-only alternative Andy passes somewhere else on the field route.
+ if(area===2&&andyLakeMode==='road'&&![...junctionPlan,...roadSightings].some(a=>a.kind==='andy')){
+  const choices=roadSightings.filter(a=>Math.abs(a.t-lakeEntranceAt)>75);
+  const a=choices[Math.floor(Math.random()*choices.length)]||roadSightings[0];a.kind='andy';a.speed=a.dir<0?11+Math.random()*3:24+Math.random()*4;
+ }
  // A single Udo: a worksite only when the loaded rig is not seen in traffic on this map.
  udoWorkHere=![...junctionPlan,...roadSightings].some(a=>a.kind==='udo')&&(area===3||Math.random()<.64);
 }
@@ -498,6 +505,7 @@ function drawJunctionVehicle(a,cross){
   if(a.kind==='seppel')seppelVan(p.u,z);
   else if(a.kind==='sprinter')waterworksSprinter(p.u,z);
   else if(a.kind==='zucchini')zucchini(p.u,z,false,a.branches);
+  else if(a.kind==='andy')andyPickup(p.u,z,true);
   else if(a.kind==='dacia')depotDacia(p.u,z);
   else if(a.kind==='ford')railRescueVan(p.u,z,false,0,true,false);
   else if(a.kind==='udo')udoPlanwagen(1,z,p.u,true);
@@ -1888,11 +1896,38 @@ function fieldRoadSurface(){
  }
 }
 // Entrance to Badesee Hainburg. The public road goes past the gate, never through it.
+// One deterministic encounter per visit: parked, arriving, leaving, or elsewhere on the route.
+function andyLakePose(){
+ if(area!==2||depot||andyLakeMode==='road')return null;
+ const at=lakeEntranceAt,mode=andyLakeMode;
+ if(pos<at-118||pos>at+27)return null;
+ if(mode==='park')return {u:12.0,z:at-2.22-pos,yaw:-Math.PI/2,driver:false,open:0};
+ const enter=mode==='enter',start=at-(enter?51:50),finish=at-(enter?17:15);
+ const t=cl((pos-start)/(finish-start),0,1),v=1-t;
+ const p0=enter?[1.5,at-16]:[12.0,at-2.22],p1=enter?[1.5,at-2.22]:[5.5,at-2.22],p2=enter?[5.5,at-2.22]:[1.5,at-2.22],p3=enter?[12.0,at-2.22]:[1.5,at+12];
+ if(!enter&&pos>finish){let zz=at+12+(pos-finish)*1.75;return {u:1.5,z:zz-pos,yaw:Math.PI,driver:true,open:cl((finish+7-pos)/7,0,1)}}
+ const u=v*v*v*p0[0]+3*v*v*t*p1[0]+3*v*t*t*p2[0]+t*t*t*p3[0],zz=v*v*v*p0[1]+3*v*v*t*p1[1]+3*v*t*t*p2[1]+t*t*t*p3[1];
+ const dx=3*v*v*(p1[0]-p0[0])+6*v*t*(p2[0]-p1[0])+3*t*t*(p3[0]-p2[0]),dz=3*v*v*(p1[1]-p0[1])+6*v*t*(p2[1]-p1[1])+3*t*t*(p3[1]-p2[1]);
+ const gate=cl((pos-start+6)/7,0,1)*cl((finish+5-pos)/7,0,1);
+ return {u,z:zz-pos,yaw:Math.atan2(-dx,-dz),driver:enter?pos<finish:pos>=start,open:gate};
+}
+function drawAndyLake(p){
+ if(!p)return;
+ const q=scenePoint(p.u,p.z),a=P(p.u,p.z);
+ if(q[1]<-7||q[1]>130||a[0]<-a[2]*5||a[0]>440+a[2]*5)return;
+ const prev=crossVehicleTransform;
+ crossVehicleTransform={u:p.u,z:p.z,cs:Math.cos(p.yaw),sn:Math.sin(p.yaw)};
+ try{andyPickup(p.u,p.z-5.35/2,p.driver)}finally{crossVehicleTransform=prev}
+}
 function badeseeEntranceGround(){
  const z=lakeEntranceAt-pos;if(z<-35||z>145)return;
+ // A grassy entrance forecourt cuts into the lakeside outline, so vehicles
+ // remain on solid ground instead of standing on the water.
+ Q([[4.4,z-11.3],[11.3,z-11.1],[16.4,z-8.1],[18.1,z-3.8],[17.7,z+3.8],[14.3,z+7.7],[9.1,z+9.3],[4.4,z+9.2]],'#82975d');
  // Dark asphalt driveway visible behind the gate, with a split path through the grass.
  Q([[3.02,z-5.5],[5.05,z-5.15],[9.05,z-4.9],[9.05,z+2.55],[5.05,z+4.35],[3.02,z+4.55]],'#626b68');
  Q([[8.25,z-4.1],[9.05,z-4.1],[9.05,z+8.8],[8.25,z+8.8]],'#7d8580');
+ Q([[8.9,z-4.65],[15.1,z-4.65],[15.1,z+.13],[8.9,z+.13]],'#737c78');
  Q([[7.1,z+4.0],[9.05,z+4.0],[9.05,z+5.25],[7.1,z+5.25]],'#7d8580');
  // Parking entrance on the field side, with a small puddle as in the photo.
  Q([[-3.0,z+4.8],[-15.0,z+4.2],[-15.0,z+10.7],[-3.0,z+10.15]],'#85867b');
@@ -1920,7 +1955,7 @@ function drawLakeBumps(){
 function badeseeEntranceDetails(){
  const start=99,end=207,g0=lakeEntranceAt-4.5,g1=lakeEntranceAt+4.65,z=lakeEntranceAt-pos,fx=4.78;
  if(pos<start-130||pos>end+25)return;
- const metal='#a7b3b0',bright='#c5ceca',dark='#85938e';
+ const metal='#a7b3b0',bright='#c5ceca',dark='#85938e',andy=andyLakePose();
  // Ticket office and grounds are drawn behind the transparent fence.
  if(z>-15&&z<145){
   tree(6.7,z-8.3,856);tree(8.7,z+10.8,857);tree(9.8,z+14.9,859);
@@ -1950,7 +1985,7 @@ function badeseeEntranceDetails(){
   Q([[left-.061,a+.39,2.14],[left-.061,a+1.88,2.14],[left-.061,a+1.88,2.42],[left-.061,a+.39,2.42]],'#3a4547');
   let sign=P(left-.075,a+1.12,2.20);if(sign[2]>5&&sign[0]>-30&&sign[0]<470)text('Badesee Hainburg',sign[0],sign[1],Math.max(4,Math.min(11,sign[2]*.16)),'#f3eee1');
   // Small notice, light utility cabinet, and entry path visible through the gate.
-  box(6.0,z-2.65,.25,.72,1.02,'#e1e3d6','#f5f4e9','#bfc4b7');
+  box(6.0,z+4.30,.25,.72,1.02,'#e1e3d6','#f5f4e9','#bfc4b7');
   seg([6.17,z-.15,0],[6.17,z-.15,1.92],'#959e9a',.075);
   Q([[6.105,z-.57,1.21],[6.105,z+.27,1.21],[6.105,z+.27,1.87],[6.105,z-.57,1.87]],'#e5e6db');
   for(let j=0;j<5;j++)seg([6.10,z-.48,1.32+j*.103],[6.10,z+.19,1.32+j*.103],'#909b95',.015);
@@ -1964,15 +1999,26 @@ function badeseeEntranceDetails(){
   for(let [rad,c] of [[.28,'#b85a4e'],[.219,'#617eaa']])Q(Array.from({length:20},(_,i)=>[sx+rad*Math.cos(i*Math.PI/10),sz-.06,2.18+rad*Math.sin(i*Math.PI/10)]),c);
   seg([sx-.16,sz-.066,2.02],[sx+.16,sz-.066,2.34],'#b85a4e',.065);
  }
+ if(andy&&andy.u>=fx)drawAndyLake(andy);
  // Fence sections are sorted, culled and simplified at distance to keep the mobile game fast.
  let sections=[];
  for(let [lo,hi] of [[start,g0],[g1,end]])for(let t=lo;t<hi;t+=2.45)sections.push([t,Math.min(hi,t+2.45),false]);
+ const open=andy?andy.open:0;
  sections.push([g0,g0+3.46,true],[g0+3.46,g0+6.92,true],[g0+6.92,g1,true]);
  const visible=sections.map(([a,b,gate])=>({a:a-pos,b:b-pos,gate,depth:scenePoint(fx,(a+b)/2-pos)[1]}))
   .filter(q=>q.depth>-8&&q.depth<120).sort((a,b)=>b.depth-a.depth);
  for(let {a,b,gate,depth} of visible){
   const center=P(fx,(a+b)/2,1.0);if(center[0]<-center[2]*2.7||center[0]>440+center[2]*2.7)continue;
   const height=gate?1.98:2.04;
+  // The broad sliding entrance gate moves back along the fence, clearing
+  // the driveway without swinging through the ticket office or roadway.
+  if(gate&&open>0&&b+pos<=g0+6.93){
+   const point=(t,h)=>[fx+.085,t-6.92*open,h];
+   for(let zz of [a,b])seg(point(zz,.02),point(zz,height+.045),dark,.115);
+   for(let h of [.12,height-.08])seg(point(a,h),point(b,h),bright,.135);
+   for(let zz=a+.17;zz<b-.10;zz+=depth<40?.19:.33)seg(point(zz,.14),point(zz,height-.10),metal,.063);
+   continue;
+  }
   // Strong galvanized steel uprights at each panel edge.
   for(let zz of [a,b])seg([fx,zz,.02],[fx,zz,height+.045],dark,gate?.115:.085);
   if(gate){
@@ -1986,6 +2032,7 @@ function badeseeEntranceDetails(){
    seg([fx,a,height],[fx,b,height],metal,.055);
   }
  }
+ if(andy&&andy.u<fx)drawAndyLake(andy);
 }
 
 function lakeDetails(){
@@ -2776,6 +2823,103 @@ function waterworksVehicle(u,z,small,rear){
 }
 // Bene's white compact extended-cab electric flatbed, modelled from the two
 // reference views. Closed body and separate open-top, ribbed aluminium bed.
+// Andy's older orange Ford Transit double-cab with short open aluminium bed.
+function andyPickup(u,z,driver=true){
+ const L=5.35,W=1.00,cabEnd=3.12,bed=3.15,end=5.31,M=serviceMesh(u,z,L);
+ const orange='#ee7626',side='#dd651e',top='#fa8833',dark='#343b3e',trim='#666c6d',silver=['#b6b9b7','#bfc1bf','#a4a9a9','#aeb3b1','#d5d8d5'];
+ M.shadow(2.12);
+ M.solid(0,.14,1.76,5.08,.27,.25,[dark,dark,trim,trim,'#777c7d']);
+ for(const q of [-1,1])for(const d of [.85,4.35]){
+  M.wheel(q*.89,d,.37,.28);
+  M.solid(q*.91,d-.47,.26,.94,.70,.13,[trim,trim,'#686d6e','#626869','#8b8e8d']);
+ }
+ const spec=[[.025,.84,.48,.94,1.09],[.18,.97,.45,.98,1.19],[.62,W,.48,1.15,1.40],[1.35,W,.48,1.18,2.13],[1.55,W,.48,1.18,2.19],[2.28,W,.48,1.18,2.19],[2.98,W,.49,1.18,2.17],[cabEnd,.95,.50,1.18,2.08]];
+ const quad=(x0,x1,d,h0,h1,c)=>M.poly([[x0,d,h0],[x1,d,h0],[x1,d,h1],[x0,d,h1]],c);
+ function chevrons(v,s0,t0,s1,t1){
+  M.patch(v,s0,t0,s1,t1,'#e6e5dd');
+  const w=(s1-s0)/3.2;
+  for(let i=0;i<3;i++){let p=s0+i*w;M.patchShape(v,[[p,t0],[p+w*.53,t0],[p+w*1.03,t1],[p+w*.50,t1]],'#bd302e')}
+ }
+ function doorLogo(v,T){
+  M.patchShape(v,[[.20,T(.13)],[.82,T(.13)],[.82,T(.67)],[.20,T(.67)]],'#e8e7dd');
+  const a=M.project(M.uv(v,.51,T(.49))),b=M.project(M.uv(v,.51,T(.27)));if(a[2]>10){
+   text('bauhof',a[0],a[1],Math.max(3.2,a[2]*.115),'#303839');
+   text('HAINBURG',b[0],b[1],Math.max(2.5,a[2]*.059),'#4a4140');
+  }
+ }
+ M.shell(spec,(j,k)=>j===5?top:j===4||j===6?'#eb772b':j===2||j===3||j===7||j===8?side:orange,(j,k,v)=>{
+  if(j===5&&k===1){chevrons(v,.08,.08,.90,.38);chevrons(v,.08,.62,.90,.92)}
+  if(j===5&&k===2){
+   M.patch(v,.05,.035,.96,.965,'#283a43');M.patch(v,.10,.063,.93,.937,'#587584');
+   M.patchShape(v,[[.13,.09],[.18,.47],[.85,.29],[.85,.09]],'#8da5ac');
+   M.patchShape(v,[[.52,.62],[.83,.62],[.83,.85],[.52,.85]],'#435763');
+   if(driver){M.patchShape(v,[[.41,.63],[.66,.61],[.66,.86],[.41,.86]],'#d9db48');M.patchShape(v,[[.57,.66],[.78,.65],[.82,.81],[.65,.85],[.55,.77]],'#d1a283');M.patch(v,.73,.66,.80,.83,'#67564a')}
+   M.line(M.uv(v,.11,.08),M.uv(v,.20,.49),'#20292e',.029);M.line(M.uv(v,.11,.52),M.uv(v,.20,.91),'#20292e',.029);
+  }
+  if(j===3||j===7){
+   const T=t=>j===7?1-t:t;
+   const pane=(s0,s1,lo=.11,hi=.87)=>{M.patchShape(v,[[s0,T(lo)],[s1,T(lo)],[s1,T(hi)],[s0+.06,T(hi)]],'#303d42');M.patchShape(v,[[s0+.045,T(lo+.048)],[s1-.035,T(lo+.048)],[s1-.035,T(hi-.045)],[s0+.10,T(hi-.045)]],'#607b84')};
+   if(k===2)pane(.20,.99,.14,.82);
+   if(k===3)pane(.00,.99,.10,.91);
+   if(k===4)pane(.01,.87);
+   if(k===5)pane(.10,.92,.16,.85);
+   if(k===4||k===5)M.line(M.uv(v,.965,T(.06)),M.uv(v,.965,T(.94)),'#9b4a1f',.024);
+  }
+  if(j===2||j===8){
+   const T=t=>j===8?1-t:t;
+   if(k===4||k===5){M.line(M.uv(v,.96,T(.02)),M.uv(v,.96,T(.98)),'#9b4c23',.022);M.line(M.uv(v,.77,T(.83)),M.uv(v,.86,T(.83)),'#303a3d',.070)}
+   if(k===4)doorLogo(v,T);
+   if(k===5){if(j===2)chevrons(v,.13,.43,.84,.72);else chevrons(v,.13,.28,.84,.57)}
+   if(k===2){if(j===2)chevrons(v,.50,.53,.88,.78);else chevrons(v,.50,.22,.88,.47)}
+  }
+  if(j===10){
+   const f=.009;
+   quad(-.83,.83,f,.48,.64,'#747a7c');quad(-.80,.80,f,.64,.76,'#555d61');
+   quad(-.42,.42,f-.005,.77,.94,'#30393d');
+   for(let h of [.80,.84,.88,.91])M.line([-.38,f-.007,h],[.38,f-.007,h],'#5c6466',.018);
+   const p=M.project([0,f-.009,.855]);o(p[0],p[1],p[2]*.08,p[2]*.042,'#d7dcda');o(p[0],p[1],p[2]*.061,p[2]*.028,'#3a5870');
+   for(const q of [-1,1]){
+    quad(q*.63-.17,q*.63+.17,f-.012,.77,.99,'#dbe1da');
+    quad(q*.81-.065,q*.81+.065,f-.014,.77,1.00,'#d78b27');
+    M.line([q*.63-.14,f-.014,.91],[q*.63+.14,f-.014,.91],'#f2f1e4',.025);
+   }
+   quad(-.25,.25,f-.017,.55,.68,'#f1f0e9');
+   const p2=M.project([0,f-.025,.612]);if(p2[2]>18)text('OF 2188',p2[0],p2[1],p2[2]*.082,'#303839');
+  }
+  if(j===11){
+   quad(-.76,.76,cabEnd+.006,1.36,1.99,'#303d42');
+   quad(-.68,.68,cabEnd+.010,1.42,1.93,'#5e7882');
+   quad(-.62,.62,cabEnd+.013,1.48,1.62,'#445760');
+  }
+ });
+ for(const q of [-1,1]){
+  M.solid(q*1.09,1.07,.23,.22,1.22,.33,[dark,dark,'#40484a','#41494c','#5a6265']);
+  M.solid(q*1.00,1.12,.19,.09,1.31,.07,[dark,dark]);
+ }
+ // Aluminium bed: an empty flat floor, closed low sideboards and tailgate.
+ M.solid(0,bed,2.02,end-bed,.54,.24,[orange,orange,side,side,'#8e9491']);
+ for(const q of [-1,1]){
+  M.solid(q*.97,bed,.095,end-bed,.78,.49,silver);
+  const xx=q*1.021,A=bed+.08,B=end-.06;
+  M.face([[xx,A,.85],[xx,B,.85],[xx,B,1.20],[xx,A,1.20]],'#b2b7b4',[0,(A+B)/2,1.02],v=>{M.line([xx,A,1.04],[xx,B,1.04],'#969c99',.018);chevrons(v,.08,.07,.53,.56)});
+ }
+ M.solid(0,bed,1.85,.085,.78,.49,silver);
+ M.solid(0,end-.09,2.01,.09,.78,.49,silver);
+ M.face([[-.98,end+.004,.79],[.98,end+.004,.79],[.98,end+.004,1.24],[-.98,end+.004,1.24]],'#b9bcb9',[0,end-.2,1.02],v=>{chevrons(v,.04,.12,.43,.55);chevrons(v,.57,.12,.96,.55)});
+ M.solid(0,end-.025,1.86,.062,.46,.31,[orange,orange,side,side,orange]);
+ for(const q of [-1,1]){
+  M.solid(q*.72,end+.038,.32,.045,.51,.15,['#b32c2e','#b32c2e']);
+  M.solid(q*.73,end+.086,.085,.015,.52,.13,['#e2a04b','#ecaf55']);
+ }
+ M.solid(0,end+.042,.50,.026,.55,.12,['#ecece4','#ecece4']);
+ M.item([[0,end+.10,.60]],()=>{const p=M.project([0,end+.10,.61]);if(p[2]>18&&scenePoint(u,z)[1]<scenePoint(u,z+L)[1])text('OF 2188',p[0],p[1],p[2]*.078,'#303839')});
+ M.solid(0,end-.18,.16,.41,.30,.15,[dark,dark]);
+ // Black roof crossbar and exactly two separate amber rotating beacons.
+ M.solid(0,2.66,1.94,.09,2.20,.06,[dark,dark]);
+ for(const q of [-1,1])M.solid(q*.81,2.66,.075,.075,2.25,.18,[dark,dark]);
+ M.draw();
+ for(const q of [-1,1])M.beacon(q*.81,2.70,2.47);
+}
 function benePickup(u,z,yaw=.78,driver=false){
  const L=4.62,W=.87,bed=2.24,end=4.56,cabEnd=2.20;
  const old=crossVehicleTransform;
