@@ -46,7 +46,7 @@ main,main button,main nav,main #wrap,main #overlay{touch-action:manipulation;-we
  nav#utility #pf{flex:1 0 50%;order:3}#buildVersion{order:4}
  #overlay.opening .opening-art{max-height:100%}
 }
-</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="startbild-ohne-musikhinweis.jpg?v=80" alt="Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 87</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
+</style></head><body><main><header>HAINBURGER <em>MÜLLTOUR</em></header><button id="playerNameLabel" type="button" hidden>Spielername ändern</button><div id="stats"><span>PUNKTE<b id="score">0</b></span><span>MÜLL<b id="count">0/24</b></span><span>PRITSCHE<b id="cargo">0%</b></span><span>ENERGIE<b id="energy">100%</b></span><span>ZEIT<b id="tourTime">00:00</b></span></div><div id="wrap"><canvas id="cv" width="440" height="510"></canvas><div id="overlay" class="opening"><div class="opening-art"><img src="startbild-ohne-musikhinweis.jpg?v=80" alt="Elektrotransporter am Bauhof Hainburg – 4 Karten, 24 Mülleimer" onload="this.parentElement.classList.add('art-ready')" onerror="this.hidden=true"><button id="openingRanks" type="button">🏆 Bestenliste</button><div class="opening-fallback"><h1>Hainburger Mülltour</h1><p>4 Karten · 24 Mülleimer</p></div><button id="start" aria-label="Dienst beginnen">DIENST BEGINNEN</button></div></div></div><div id="msg">Dienstbeginn</div><nav><button id="left">◀</button><div id="actionSlot"><button id="act">FAHREN</button><div id="taskChoice" hidden><button id="skipTask">WEITERFAHREN</button><button id="collectTask">AUFSAMMELN</button></div></div><button id="right">▶</button></nav><nav id="utility"><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="pause">Pause</button><span id="pf">Pfand: 0 €</span><button style="min-height:28px;padding:5px;font-size:12px;background:none;border:0" id="mute">Ton an</button><span id="buildVersion">Version 88</span></nav><audio id="openingMusic" preload="auto" autoplay loop src="./Eddi%20der%20Haselnuss%20K%C3%B6nig_1.mp3?v=21"></audio><dialog id="playerDialog" aria-labelledby="playerTitle"><form id="playerForm"><h2 id="playerTitle">Willkommen zur Mülltour!</h2><p>Bitte gib deinen Spielernamen ein.</p><input id="playerInput" maxlength="24" required placeholder="Name oder Spitzname" autocomplete="nickname"><p class="playerNote">Dein Spielername erscheint mit deinem Ergebnis in der öffentlichen Bestenliste.</p><button type="submit">BESTÄTIGEN</button></form></dialog><dialog id="rankDialog"><section id="rankContent"></section><button id="rankClose" type="button">Schließen</button></dialog></main><script>
 const E=id=>document.getElementById(id),g=E('cv').getContext('2d',{alpha:false}),names=['Mainuferweg','Liebfrauenheide','Badesee und Feldwege','Hainburg'];let viewWidth=440,viewLeft=0,viewRight=440,renderDetail=1,viewDirty=true,renderCost=0,slowFrames=0,fastFrames=0;
 function fitCanvasView(){
  const canvas=E('cv'),wrap=E('wrap'),w=wrap.clientWidth,h=wrap.clientHeight;
@@ -279,7 +279,7 @@ function depotLook(t){
  if(t<=depotArrival){
   // First focus the large disposal containers on the right, then the parked fleet on the left.
   let right=depotSmooth(1,6,t)-depotSmooth(15,22,t),left=depotSmooth(16,23,t)-depotSmooth(36,43,t);
-  let park=depotSmooth(54,59,t),yaw=-.82*right+.34*left+.25*park;
+  let park=depotSmooth(54,59,t),yaw=-.82*right+.34*left-.44*park;
    if(depotVisits>0&&depotVisits%2===0){let a=depotPhysicalRoute(t),dx=8-a.x,dz=depotLayoutZ(59.55)-a.z,cs=Math.cos(a.angle),sn=Math.sin(a.angle),viewX=dx*cs-dz*sn,viewZ=dx*sn+dz*cs+4;
     let look=cl(-Math.atan2(viewX,Math.max(3,viewZ))+.10,-.58,.40),mix=depotSmooth(16,25,t)*(1-depotSmooth(46,53,t));yaw+=(look-yaw)*mix}
    return {yaw,zoom:1+.12*(depotSmooth(0,10,t)-depotSmooth(38,57,t))-.12*park};
@@ -289,7 +289,7 @@ function depotLook(t){
  let park=1-depotSmooth(depotArrival,depotArrival+4,t),shed=depotSmooth(2,10,d)*(1-depotSmooth(20,29,d)),hall=depotSmooth(-5,0,d)*(1-depotSmooth(2,9,d))+.60*depotSmooth(28,32,d)*(1-depotSmooth(34,40,d));
  // Briefly open the view to the right, revealing the road and parked cars outside the gate.
  const gateView=depotSmooth(depotExitEnd-12,depotExitEnd-1,t);
- return {yaw:(.67*shed-.51*hall+.25*park)*(1-gateView)-.62*gateView,zoom:1-.16*(depotSmooth(-5,3,d)-depotSmooth(33,42,d))-.12*park-.13*gateView};
+ return {yaw:(.67*shed-.51*hall-.44*park)*(1-gateView)-.62*gateView,zoom:1-.16*(depotSmooth(-5,3,d)-depotSmooth(33,42,d))-.12*park-.13*gateView};
 }
 // Expand the working court, not the equipment: the blueprint retains
 // its exact route, unload point, gate and relative arrangement.
@@ -689,7 +689,7 @@ for(let [x,t] of [[-40,244],[-31,261],[-18,242],[-17,270],[-40.0,226.6]])cemeter
 for(let t of [230,233,236,239,242,257,260,263,266,269,272])cemeteryProp('grave',-7.65,t,Math.round(t*91));
 cemeteryProp('hall',-36.6,250.8,0);
 cemeteryProp('chapel',-26.6,266.4,0);
-cemeteryProp('sign',-5.65,228.5,0);
+
 cemeteryProp('gate',-5.65,250.0,0);
 cemeteryProp('bench',-17.4,244,0);cemeteryProp('bench',-17.4,261,0);
 for(let t=225;t<275;t+=3.6){if(t>245.2&&t<254.5)continue;cemeteryProp('wall',-5.55,t,Math.min(3.6,275-t))}
@@ -762,9 +762,6 @@ function drawCemeteryItem(a){
  if(kind==='gate'){
   for(let d of [-1,1]){box(x,z+d*3.4,.43,.43,1.35,'#b6b9af','#dbd8cb','#8e968f');box(x,z+d*3.4-.05,.56,.52,.13,'#8e9891','#bfc4b9','#7b827a',1.35)}
   return;
- }
- if(kind==='sign'){
-  seg([x,z,0],[x,z,1.95],'#777f78',.095);label(x,z,2.05,'Friedhof Klein-Krotzenburg');return;
  }
  if(kind==='bench'){bench(x,z);return}
  if(kind==='holger'){
@@ -3675,13 +3672,13 @@ const depotDisposalRow=[
  {u:15.4,z:28.6,kind:'steel',material:'rubble',w:3.5,depth:8.85,h:1.26,yaw:Math.PI/2},
  {u:15.4,z:33.9,kind:'compactor',w:3.55,depth:8.6,h:3.40,yaw:-Math.PI/2}
 ];
-function depotTractors(){
+function depotTractors(part='all'){
  // Moving tractors are temporarily removed; the parked fleet stays in the workshop.
  const units=[
  {u:16.0,z:56.8,kind:'dacia'},{u:14.45,z:56.8,kind:'markusB'},
  ...depotDisposalRow,
  {u:12.8,z:25.1,kind:'steelStair',yaw:0}
- ];
+ ].filter(v=>part==='all'||(part==='office')===(v.kind==='dacia'||v.kind==='markusB'));
  units.sort((a,b)=>scenePoint(b.u,b.z-pos)[1]-scenePoint(a.u,a.z-pos)[1]);
  for(const v of units){
   const office=v.kind==='dacia'||v.kind==='markusB',z=v.z-pos;
@@ -4168,8 +4165,8 @@ function depotOffice(){
 }
 const depotBinXs=[2.6,4.78,6.96,9.14,11.9],depotBinZ=44.45,depotBinDepth=1.85;
 function depotContainers(){
- // Five real-life four-wheel bins: three anthracite bins, one green, and the dark unloading bin.
- const colors=[['#333c3d','#555c5c','#2a3133','#525959'],['#41484a','#63696a','#30383a','#5a6060'],['#333c3e','#515b5c','#292f31','#555d5e'],['#536f51','#73876a','#435a42','#7c8266'],['#414344','#777066','#333638','#827665']];
+ // Five real-life four-wheel bins: one green by the marker post and four anthracite towards the garage.
+ const colors=[['#536f51','#73876a','#435a42','#7c8266'],['#414344','#777066','#333638','#827665'],['#333c3e','#515b5c','#292f31','#555d5e'],['#41484a','#63696a','#30383a','#5a6060'],['#333c3d','#555c5c','#2a3133','#525959']];
  const sorted=depotBinXs.map((x,i)=>({x,i,depth:scenePoint(x,depotBinZ-pos+.9)[1]})).sort((a,b)=>b.depth-a.depth);
  for(let {x,i,depth} of sorted){
    if(depth<-11)continue;
@@ -4191,7 +4188,7 @@ function depotContainers(){
      let u=x-.73+rnd(j*17+i)*1.46,h=.31+rnd(j*23+i)*.67;
      seg([u,z+d+.018,h],[u+.13,z+d+.018,h-.055],'#91968a6b',.025);
    }
-   let labelColor=i===0||i===2?'#ad4a45':'#bfc2b3';
+   let labelColor=i===4||i===2?'#ad4a45':'#bfc2b3';
    Q([[x-.39,z+d+.023,.73],[x+.23,z+d+.023,.73],[x+.23,z+d+.023,.95],[x-.39,z+d+.023,.95]],labelColor);
    seg([x-.31,z+d+.027,.89],[x+.14,z+d+.027,.89],'#d4d7cb',.022);
    let angle=i===4&&state==='unloadcarry'&&cargo[0]==='Bütte'?1.02*(depotSmooth(.12,.65,phase)-depotSmooth(1.43,2.0,phase)):0;
@@ -4224,18 +4221,26 @@ function depotParkedBike(u,t,ang,col,bags=false){
  if(bags){for(let d of [-1,1]){let pts=[[-.82,d*.12,.42],[-.28,d*.12,.42],[-.28,d*.16,.79],[-.82,d*.16,.79]];Q(pts.map(a=>pt(...a)),'#5d655e')}}
 }
 function depotBinStore(){
- // Small storage building beside the far end of the bin row, clear of Udo's trailer.
- box(.30,42.85-pos,2.14,1.56,2.15,'#d5d4cb','#878c89','#b6b9b2');
- box(.30,42.77-pos,2.34,1.73,.18,'#747d7a','#969e99','#5d6966',2.15);
- for(let j=0;j<4;j++)Q([[-.72+j*.51,43.00-pos,2.34],[-.25+j*.51,43.00-pos,2.34],[-.25+j*.51,44.08-pos,2.67],[-.72+j*.51,44.08-pos,2.67]],'#495d68');
- // Office-facing garage doors, with white frame and gray leaves.
- const C=44.435-pos;
- Q([[-.59,C,.05],[1.19,C,.05],[1.19,C,1.98],[-.59,C,1.98]],'#e3e3da');
- Q([[-.51,C+.012,.06],[1.11,C+.012,.06],[1.11,C+.012,1.88],[-.51,C+.012,1.88]],'#a6acab');
- for(let u=-.44;u<1.10;u+=.16)seg([u,C+.02,.08],[u,C+.02,1.86],'#939a99',.025);
- seg([.30,C+.028,.08],[.30,C+.028,1.88],'#68736f',.045);
- seg([.23,C+.030,.90],[.10,C+.030,.90],'#4c5451',.055);
- seg([.37,C+.030,.90],[.50,C+.030,.90],'#4c5451',.055);
+ // Full-size double garage, alongside the far end of the bin row, doors towards office.
+ const lo=13.04,hi=18.94,F=46.85-pos,B=40.65-pos,H=2.62,mid=(lo+hi)/2;
+ box(mid,B,hi-lo,F-B,H,'#d9d9cf','#b0b4af','#c5c9c0');
+ box(mid,B-.12,hi-lo+.25,F-B+.24,.22,'#858d89','#a0a6a0','#737c78',H);
+ const face=(a,b,l,h,c,v=F+.018)=>Q([[a,v,l],[b,v,l],[b,v,h],[a,v,h]],c);
+ for(let u of [lo+1.50,hi-1.50]){
+  face(u-1.35,u+1.35,.035,2.46,'#eae9df');
+  face(u-1.24,u+1.24,.07,2.35,'#b7bdbc',F+.027);
+  for(let k=0;k<23;k++){let x=u-1.19+k*.106;seg([x,F+.038,.10],[x,F+.038,2.32],'#929a99',.025)}
+  seg([u-.13,F+.045,1.02],[u+.13,F+.045,1.02],'#535c59',.06);
+ }
+ for(let j=0;j<4;j++){
+  const u=lo+.35+j*1.27,v=B+2.10;
+  Q([[u,v,H+.25],[u+1.18,v,H+.25],[u+1.18,v+1.60,H+.86],[u,v+1.60,H+.86]],'#526674');
+  for(let k=0;k<=4;k++)seg([u+k*1.18/4,v,H+.26],[u+k*1.18/4,v+1.6,H+.87],'#82979b',.025);
+  for(let k=0;k<=3;k++)seg([u,v+k*1.6/3,H+.26+k*.61/3],[u+1.18,v+k*1.6/3,H+.26+k*.61/3],'#82979b',.023);
+  seg([u,v+1.53,H+.83],[u,v+1.53,H+.23],'#747d7d',.045);
+ }
+ // Coat of arms on the garage's side wall, beside the last bin, towards the bikes.
+ if(depotPhysicalRoute(pos).x<depotLayoutPoint(lo,45.55)[0])depotBikeCoat(lo,45.55-pos);
 }
 function depotBikeCoat(u,z){
  const T=(d,h,lift=0)=>[u-lift,z+d,h],q=(v,c,lift=.012)=>Q(v.map(([d,h])=>T(d,h,lift)),c),
@@ -4249,23 +4254,10 @@ function depotBikeCoat(u,z){
  l([.11,1.49],[.36,1.49],'#e7e5d9',.065);l([.235,1.36],[.235,1.62],'#e7e5d9',.065);
 }
 
-function depotBikeShelter(){
- withDepotAnchor(7.5,43.97,()=>{
- // Fence immediately behind the bins, followed by bicycle parking and the woodchip shed.
- let z=43.97-pos;
- Q([[1.35,z,-.01],[13.22,z,-.01],[13.22,z-4.1,-.01],[1.35,z-4.1,-.01]],'#94958a');
- for(let u of [1.4,4.3,7.3,10.3,13.1])box(u,z-.06,.085,.12,1.56,'#546657','#859185','#404e43');
- for(let u=1.4;u<=13.1;u+=.23)seg([u,z,.09],[u,z,1.48],'#84948a',.027);
- for(let h of [.11,.43,.75,1.08,1.45])seg([1.4,z,h],[13.1,z,h],'#788a80',.034);
- });
- // A small parking rack with different worker bicycles behind the fence and beside the shed.
- for(let [u,t] of [[7.5,42.0],[8.8,41.6],[10.1,42.2],[11.4,41.8]])withDepotAnchor(u>=14?16:u,u>=14?41.5:t,()=>{
-   seg([u-.25,t-pos,0],[u-.25,t-pos,.46],'#8c9189',.055);seg([u-.25,t-pos,.46],[u+.24,t-pos,.46],'#8c9189',.055);seg([u+.24,t-pos,.46],[u+.24,t-pos,0],'#8c9189',.055);
-   depotParkedBike(u,t,.22+(u%2)*.34,u%2<1?'#343e3c':'#65765c',u===7.5||u===14.5);
- });
- withDepotAnchor(16,41.5,()=>{
- // Woodchip shed: pale end wall, open timber-framed bays, dark corrugated overhang.
- let sx=16.0,sz=35.55-pos,sw=4.5,sd=11.95,lo=sx-sw/2,hi=sx+sw/2;
+function depotWoodchipShed(){
+ withDepotAnchor(8.15,40.5,()=>{
+  // Woodchip shed: pale end wall, open timber-framed bays, dark corrugated overhang.
+ let sx=8.15,sz=32.4-pos,sw=9.8,sd=8.1,lo=sx-sw/2,hi=sx+sw/2;
  box(hi-.13,sz,.26,sd,3.27,'#bdb9ac','#c8c3b4','#a5a397');
  // Draw full end and dividing walls on the far side of the piles first.
  const nearEnd=scenePoint(sx,sz)[1]<scenePoint(sx,sz+sd)[1]?sz:sz+sd-.22;
@@ -4313,10 +4305,35 @@ function depotBikeShelter(){
  // Narrow stainless exhaust flue on the pale wall.
  seg([hi-.5,sz+sd+.09,.15],[hi-.5,sz+sd+.09,5.20],'#a8b2b0',.19);
  box(hi-.50,sz+sd-.14,.43,.43,.08,'#414849','#626b68','#373e3b',5.20);
- // Pale continuation of the shed wall behind the bicycles.
- box(hi-.13,sz+sd-.04,.26,2.35,2.68,'#d7d6cf','#deded6','#c4c6bf');
- if(depotPhysicalRoute(pos).x<depotLayoutPoint(hi-.26,sz+sd+pos)[0])depotBikeCoat(hi-.27,sz+sd+1.12);
- for(let [u,t] of [[14.5,48.55],[16.25,48.45]]){seg([u-.25,t-pos,0],[u-.25,t-pos,.46],'#8c9189',.055);seg([u-.25,t-pos,.46],[u+.24,t-pos,.46],'#8c9189',.055);seg([u+.24,t-pos,.46],[u+.24,t-pos,0],'#8c9189',.055);depotParkedBike(u,t,.22+(u%2)*.34,u%2<1?'#343e3c':'#65765c',u===14.5);}
+ // Pale end wall behind the bicycle parking. Horizontal concrete joints.
+  const E=sz+sd+.02;
+  Q([[lo,E,3.23],[hi,E,3.23],[hi,E,3.59],[lo,E,3.23]],'#d0cdc1');
+  for(let h of [.65,1.29,1.94,2.58])seg([lo+.035,E+.012,h],[hi-.035,E+.012,h],'#b9b8ad',.035);
+  seg([sx,E+.014,.16],[sx,E+.014,3.22],'#b7b8ae',.033);
+ });
+}
+function depotBikeParking(){
+ // Bicycle rack and parked bicycles in the open recess behind the bin fence.
+ withDepotAnchor(8.15,40.5,()=>{
+  let Z=41.05-pos;
+  for(let j=0;j<11;j++){let u=3.75+j*.82;
+   for(let d of [-.13,.13]){seg([u+d,Z,0],[u+d,Z+.34,.38],'#737e79',.042);seg([u+d,Z+.34,.38],[u+d,Z+.54,0],'#737e79',.042)}
+   seg([u-.13,Z+.34,.38],[u+.13,Z+.34,.38],'#737e79',.042);
+  }
+  for(let [u,t,ang,col,bags] of [[9.45,41.05,1.46,'#484e4d',true],[10.45,41.65,1.24,'#748077',false],[11.55,41.0,1.38,'#383f40',false]])depotParkedBike(u,t,ang,col,bags);
+ });
+}
+function depotBinFence(){
+ // Dark-green grid directly behind the five bins, blue base rail and white/black marker.
+ withDepotAnchor(7.5,43.97,()=>{
+  let z=43.97-pos;
+  for(let u of [1.35,4.27,7.20,10.12,13.04])box(u,z-.06,.085,.12,1.56,'#425f51','#859185','#354b40');
+  for(let u=1.35;u<=13.04;u+=.18)seg([u,z,.09],[u,z,1.48],'#62776b',.028);
+  for(let h of [.11,.43,.75,1.08,1.45])seg([1.35,z,h],[13.04,z,h],'#52695e',.035);
+  box(7.20,z-.10,11.8,.14,.08,'#375c8a','#5275a2','#30496e');
+  box(1.23,z-.04,.18,.18,1.52,'#e8e8db','#f5f4e8','#c0c5ba');
+  box(1.23,z-.058,.19,.19,.50,'#313b3d','#596366','#20292b',.65);
+  box(1.23,z-.055,.19,.19,.36,'#ececdf','#f7f6eb','#c1c6b8',1.14);
  });
 }
 // Storage/transport containers on the property opposite the depot.
@@ -4556,12 +4573,15 @@ box(gx-.4,56.5-pos,.55,.65,.65,'#727f83','#a6b0b3','#55646a');
 withDepotAnchor(5.5,61,()=>{depotOffice();richardUrgent()});
 // Hall remains left on entry and right on exit.
 depotVehicleHall();
-// The bicycle area and woodchip shed are behind the five bins.
-depotBikeShelter();
-const storeDepth=scenePoint(.3,43.6-pos)[1],binDepth=scenePoint(6.96,depotBinZ-pos+.9)[1];
-const drawStore=()=>withDepotAnchor(.30,43.6,depotBinStore),drawBins=()=>withDepotAnchor(6.96,45.4,depotContainers);
-if(storeDepth>binDepth){drawStore();drawBins()}else{drawBins();drawStore()}
-depotTractors();
+// Draw the corner from back to front according to which side of the fence
+// Eddie is on; bins and parked bikes never paint over the solid shed wall on entry.
+const drawStore=()=>withDepotAnchor(13.04,43.97,depotBinStore),drawBins=()=>withDepotAnchor(6.96,45.4,depotContainers);
+if(depotPhysicalRoute(pos).z>=depotLayoutZ(43.97)){
+ depotTractors('disposal');depotWoodchipShed();drawStore();depotBikeParking();depotBinFence();drawBins();
+}else{
+ drawBins();depotBinFence();depotBikeParking();drawStore();depotWoodchipShed();depotTractors('disposal');
+}
+depotTractors('office');
 lamp(13.5,z+14);
 
 depotEntrance();
