@@ -106,11 +106,11 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 95</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 96</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz.</p>
-  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum mit „Aufnehmen“ die Ladung holen und am passenden Container abladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Ab 3 Bauschuttbütten: 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Nach erledigten Aufträgen sinkt die Energie; Getränke füllen sie wieder auf.</span></div>
+  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Nach erledigten Aufträgen sinkt die Energie; Getränke füllen sie wieder auf.</span></div>
    <button id="hofHelpClose" class="secondary" type="button">Schließen</button>
  </dialog>
  <div id="fatal"></div>
@@ -1404,6 +1404,45 @@ function updatePlayer(dt){
 // Visitors drive in, perform a real reverse-park beside the two green bins,
 // open the hatch and wait for the corresponding disposal or yellow-sack task.
 const taskSequence=['green','rubble','metal','paper','yellow','electro','green','metal','yellow','rubble','paper','electro'];
+const disposalKinds=['green','rubble','metal','paper','electro'];
+const MIXED_LOAD_CHANCE=.24;
+function makeVisitorCargo(primary,random=Math.random){
+ if(primary==='yellow')return [];
+ let types=[primary];
+ if(random()<MIXED_LOAD_CHANCE){
+  const pool=disposalKinds.filter(k=>k!==primary);
+  types.push(pool.splice(Math.min(pool.length-1,Math.floor(random()*pool.length)),1)[0]);
+  if(random()<.18)types.push(pool[Math.min(pool.length-1,Math.floor(random()*pool.length))]);
+ }
+ const cargo=[];
+ for(const kind of types){
+  const qty=kind==='rubble'?1+Math.min(4-types.length,Math.floor(random()*4)):1;
+  for(let i=0;i<qty;i++)cargo.push(kind);
+ }
+ return cargo;
+}
+function setVisitorCargo(v,cargo){
+ v.cargo=cargo.slice();v.quantity=cargo.length;v.rubbleQuantity=cargo.filter(k=>k==='rubble').length;v.remaining=cargo.length;v.load=cargo.length>0;
+ if(cargo.length)v.kind=cargo[0];
+ return v;
+}
+function takeCargo(v){
+ const kind=v.cargo.shift();v.remaining=v.cargo.length;v.load=v.remaining>0;
+ if(kind)v.kind=kind;return kind;
+}
+function nextCargo(v){return v.cargo[0]||v.kind}
+function cargoLabel(cargo){
+ const counts={};for(const kind of cargo)counts[kind]=(counts[kind]||0)+1;
+ return Object.entries(counts).map(([k,n])=>k==='rubble'?n+' Bauschuttbütte'+(n===1?'':'n'):materials[k].name).join(' + ');
+}
+function feeDue(v){return v.rubbleQuantity>2&&!v.feePaid}
+function finishCargo(v,self=false){
+ if(feeDue(v)){
+  v.state='payment';v.npc=null;v.load=false;
+  say('Kofferraum leer! Zurück zum Besucher und 3 € kassieren.',3.1);
+ }else if(self){v.npc=null;v.state='served';v.departAt=game.clock+.65;v.load=false}
+ else finish(v);
+}
 const bayZ=[23.4,26.5,29.6,32.7,35.8],carColors=['#64798a','#d7d9d3','#a7423e','#676c63','#d6d1bc','#3c535d'];
 const pathLine=(a,b,speed=4.7,reverse=false)=>({a,b,duration:Math.hypot(b[0]-a[0],b[1]-a[1])/speed,reverse});
 const pathCurve=(a,b,c,d,duration)=>({a,b,c,d,duration,reverse:false});
@@ -1416,12 +1455,12 @@ function updateTraffic(random=Math.random){
  game.traffic=mode;game.waveUntil=game.clock+40+random()*32;
  if(Number.isFinite(game.nextSpawn))game.nextSpawn=Math.min(game.nextSpawn,game.clock+trafficGap(random));
 }
-function spawnVisitor(){let used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),slot=bayZ.map((_,i)=>i).find(i=>!used.has(i));if(slot===undefined)return;let z=bayZ[slot],id=++game.serial,kind=taskSequence[(id-1)%taskSequence.length];let quantity=kind==='rubble'?(id===2?3:1+Math.floor(Math.random()*4)):1;let v={id,slot,kind,quantity,remaining:quantity,feePaid:false,x:-4,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col:carColors[(id-1)%carColors.length],path:[
+function spawnVisitor(random=Math.random){let used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),slot=bayZ.map((_,i)=>i).find(i=>!used.has(i));if(slot===undefined)return;let z=bayZ[slot],id=++game.serial,kind=taskSequence[(id-1)%taskSequence.length];let cargo=makeVisitorCargo(kind,random);let v={id,slot,kind,feePaid:false,x:-4,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col:carColors[(id-1)%carColors.length],path:[
  pathLine([-4,4.7],[-4,Math.max(17,z-11)],5.6),
  pathCurve([-4,Math.max(17,z-11)],[-4,Math.max(17.6,z-6.5)],[1.5,Math.max(17.6,z-8)],[1.5,z-4],2.65),
  pathCurve([1.5,z-4],[1.5,z-1.4],[-.8,z],[-3.2,z],2.45),
  pathLine([-3.2,z],[9.6,z],3.7,true)
- ]};game.visitors.push(v);game.nextSpawn=game.clock+trafficGap();say(kind==='yellow'?'Ein Besucher möchte gelbe Säcke.':'Ein neues Auto fährt auf den Hof.',2.1)}
+ ]};setVisitorCargo(v,cargo);game.visitors.push(v);game.nextSpawn=game.clock+trafficGap();say(kind==='yellow'?'Ein Besucher möchte gelbe Säcke.':'Ein neues Auto fährt auf den Hof.',2.1)}
 function beginDeparture(v){let z=bayZ[v.slot];v.state='leaving';v.seg=0;v.t=0;v.path=[pathLine([9.6,z],[-1.3,z],4.6),pathCurve([-1.3,z],[-3.5,z],[-4,z-2.0],[-4,z-4.1],2),pathLine([-4,z-4.1],[-4,3.8],5.8)]}
 // Ground-aware pedestrian navigation. Direct routes are cheap; only when blocked
 // does the visitor use the same collision geometry Eddie uses, including stairs.
@@ -1535,24 +1574,29 @@ function npcWalkTo(n,goal,dt,speed=3.25,stop=.24){
 }
 function resetNPCPath(n){n.path=[];n.planned=null;n.direct=false;n.directAt=0;n.replan=0;n.forcePathUntil=0}
 function changePoints(amount,msg,seconds=2.6){game.points+=amount;game.flashAmount=amount;game.flashUntil=game.clock+1.5;say(msg,seconds);ping(amount<0?270:710)}
+function selfTakeCargo(v,n,random=Math.random){
+ n.carry=takeCargo(v);n.mode='unload';resetNPCPath(n);
+ const others=disposalKinds.filter(k=>k!==n.carry);
+ v.wrongKind=!v.wrongPenalized&&random()<.08?others[Math.min(others.length-1,Math.floor(random()*others.length))]:null;
+}
 function beginSelfUnload(v,random=Math.random){
  if(v.state!=='waiting'||v.kind==='yellow'||v.remaining<=0)return false;
  v.state='self';v.selfServed=true;game.missed++;changePoints(-SELF_PENALTY,'Zu lange gewartet! Besucher lädt selbst aus · −'+SELF_PENALTY+' Punkte',3);
- const home={x:v.x+2.72,z:v.z+1.38,y:0},others=['metal','green','rubble','electro','paper'].filter(k=>k!==v.kind);
- v.wrongKind=random()<.08?others[Math.min(others.length-1,Math.floor(random()*others.length))]:null;
- v.npc={...home,home,yaw:Math.PI/2,walk:0,anim:0,mode:'unload',carry:v.kind,path:[],replan:0,planned:null};v.remaining--;v.load=v.remaining>0;
+ const home={x:v.x+2.72,z:v.z+1.38,y:0};
+ v.npc={...home,home,yaw:Math.PI/2,walk:0,anim:0,mode:'unload',carry:null,path:[],replan:0,planned:null};
+ selfTakeCargo(v,v.npc,random);
  return true
 }
 function updateSelfVisitor(v,dt){
  let n=v.npc;if(!n)return;
  if(n.mode==='throw')return;
  if(n.mode==='unload'){
-  const destKind=v.wrongKind||v.kind,goal=materials[destKind].dest;
+  const destKind=v.wrongKind||n.carry,goal=materials[destKind].dest;
   if(npcWalkTo(n,goal,dt,3.55,.28)){n.mode='throw';n.walk=0;startThrow(n,v,destKind,true)}
  }else if(n.mode==='back'){
   if(npcWalkTo(n,n.home,dt,3.7,.22)){
-   if(v.remaining>0){v.remaining--;v.load=v.remaining>0;n.carry=v.kind;n.mode='unload';resetNPCPath(n)}
-   else {v.npc=null;v.state='served';v.departAt=game.clock+.65;v.load=false}
+   if(v.remaining>0)selfTakeCargo(v,n);
+   else finishCargo(v,true)
   }
  }
 }
@@ -1635,10 +1679,10 @@ function updateVisitors(dt){
    if(player.y<1.0&&carHit(q,player.x,player.z,.56)){if(game.clock>game.messageUntil)say('Das Auto wartet. Bitte den Fahrweg freigeben.',1.5);continue}
    if(yardCars().some(other=>other.npc&&other.npc.y<1&&carHit(q,other.npc.x,other.npc.z,.42)))continue;
    v.audioSpeed=Math.hypot(q.x-v.x,q.z-v.z)/Math.max(.001,dt);Object.assign(v,q);v.t=newT;
-   if(v.t>=p.duration-.00001){v.seg++;v.t=0;if(v.seg>=v.path.length){if(v.state==='enter'){v.state='waiting';v.readyAt=game.clock;v.waitSince=game.clock;v.yaw=-Math.PI/2;v.x=9.6;v.z=bayZ[v.slot];if(v.kind==='yellow'){startYellowVisitor(v);say('Besucher für gelbe Säcke steigt aus und sucht Eddie.',2.6)}else say(v.kind==='rubble'?v.quantity+' Bauschuttbütten'+(v.quantity>2?' – 3 € kassieren':' – kostenlos'):materials[v.kind].name+' wartet im Kofferraum.',2.8)}else{v.state='gone';if(game.traffic==='busy')game.nextSpawn=Math.min(game.nextSpawn,game.clock+1.8)}}}
+   if(v.t>=p.duration-.00001){v.seg++;v.t=0;if(v.seg>=v.path.length){if(v.state==='enter'){v.state='waiting';v.readyAt=game.clock;v.waitSince=game.clock;v.yaw=-Math.PI/2;v.x=9.6;v.z=bayZ[v.slot];if(v.kind==='yellow'){startYellowVisitor(v);say('Besucher für gelbe Säcke steigt aus und sucht Eddie.',2.6)}else say(cargoLabel(v.cargo)+' im Kofferraum'+(feeDue(v)?' · danach 3 € kassieren':'')+'.',2.8)}else{v.state='gone';if(game.traffic==='busy')game.nextSpawn=Math.min(game.nextSpawn,game.clock+1.8)}}}
   }else if(v.kind==='yellow'&&v.npc)updateYellowVisitor(v,dt);
   else if(v.state==='self'){v.hatch=Math.min(1,v.hatch+dt*1.35);updateSelfVisitor(v,dt)}
-  else if(v.state==='waiting'||v.state==='collected'){if(v.kind!=='yellow'){v.hatch=Math.min(1,v.hatch+dt*1.35);if(v.state==='waiting'&&game.clock-v.waitSince>=WAIT_LIMIT)beginSelfUnload(v)}}
+  else if(v.state==='waiting'||v.state==='collected'||v.state==='payment'){if(v.kind!=='yellow'){v.hatch=Math.min(1,v.hatch+dt*1.35);if(v.state==='waiting'&&game.clock-v.waitSince>=WAIT_LIMIT)beginSelfUnload(v)}}
 
  }
  game.visitors=game.visitors.filter(v=>v.state!=='gone');
@@ -1646,7 +1690,7 @@ function updateVisitors(dt){
 }
 function visitorPoint(v){return v.kind==='yellow'&&v.npc?{x:v.npc.x,z:v.npc.z,y:v.npc.y}:{x:v.x+2.67,z:v.z,y:0}}
 const distance=(p)=>Math.hypot(player.x-p.x,player.z-p.z,player.y-(p.y||0));
-function parked(){return game.visitors.filter(v=>v.state==='waiting'||v.state==='collected')}
+function parked(){return game.visitors.filter(v=>v.state==='waiting'||v.state==='collected'||v.state==='payment')}
 function yellowRequests(){return parked().filter(v=>v.kind==='yellow'&&v.npc?.mode==='follow')}
 function context(){
  if(!game.running||game.paused||game.clean||game.schnappsDrink||game.throws.some(t=>t.actor===player))return null;
@@ -1658,10 +1702,10 @@ function context(){
   return null;
  }
  if(distance(materials.yellow.dest)<1.50&&player.y<.35&&yellowRequests().length)return {kind:'stock',v:yellowRequests()[0],label:'ROLLE NEHMEN'};
- let best=parked().filter(v=>v.state==='waiting'&&v.kind!=='yellow').sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
+ let best=parked().filter(v=>(v.state==='waiting'||v.state==='payment')&&v.kind!=='yellow').sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
  if(best&&distance(visitorPoint(best))<1.8&&best.hatch>.65){
-  if(best.kind==='rubble'&&best.quantity>2&&!best.feePaid)return {kind:'fee',v:best,label:'3 € KASSIEREN'};
-  return {kind:'take',v:best,label:'AUFNEHMEN'};
+  if(best.state==='payment'&&feeDue(best))return {kind:'fee',v:best,label:'3 € KASSIEREN'};
+  if(best.state==='waiting'&&best.remaining>0)return {kind:'take',v:best,label:'AUFNEHMEN'};
  }
  let spill=game.spills.find(r=>distance(r)<1.50&&walkLine(player,r));if(spill)return {kind:'clean',spill,label:'KEHREN'};
  return null;
@@ -1729,7 +1773,7 @@ function spillGreens(bin,random=Math.random){
 function startThrow(actor,v,destKind,self=false){
  if(!v||game.throws.some(t=>t.actor===actor))return false;
  const bin=binForDest(destKind);if(!bin)return false;
- const kind=v.kind,finishY=destKind==='paper'?1.12:bin.h-.08;
+ const kind=actor.carry,finishY=destKind==='paper'?1.12:bin.h-.08;
  let tx=destKind==='green'?stairX:bin.x-bin.w/2+.92,tz=bin.z;
  if(destKind==='paper')tx=bin.x-bin.w/2+.12;
  const yaw=Math.atan2(tx-actor.x,tz-actor.z),from={x:actor.x+.52*Math.sin(yaw),y:actor.y+1.04,z:actor.z+.52*Math.cos(yaw)};
@@ -1751,8 +1795,8 @@ function completeThrow(t,random=Math.random){
   const n=t.actor;n.carry=null;n.mode='back';resetNPCPath(n);
  }else{
   player.carry=null;player.carId=null;
-  if(v.remaining>0){v.state='waiting';v.waitSince=game.clock;say('Noch '+v.remaining+' Bauschuttbütte'+(v.remaining===1?'':'n')+' im Auto.',2.4)}
-  else finish(v);
+  if(v.remaining>0){v.kind=nextCargo(v);v.state='waiting';v.waitSince=game.clock;say('Noch im Auto: '+cargoLabel(v.cargo)+'. Zurück zum Kofferraum.',2.6)}
+  else finishCargo(v);
   if(t.kind==='green'&&random()<.12)spillGreens(t.bin);
  }
 }
@@ -1762,16 +1806,21 @@ function updateWorkAnimations(){
  for(const t of completed)completeThrow(t);
  if(game.clean&&game.clock>=game.clean.end){let id=game.clean.spill.id;game.spills=game.spills.filter(r=>r.id!==id);game.clean=null;game.swept++;changePoints(CLEAN_POINTS,'Sauber gekehrt! +'+CLEAN_POINTS+' Punkte',2.2)}
 }
-function finish(v){
+function finish(v,extraPoints=0){
  if(!v||v.rewardHandled)return;
  loseEnergy();const gifts=leaveRewards(v);
  if(v){v.load=false;if(v.kind==='yellow'&&v.npc){v.state='returning';v.npc.mode='return';v.npc.path=[];v.npc.planned=null;v.npc.replan=0;v.npc.directAt=0;v.npc.direct=false}else{v.state='served';v.departAt=game.clock+1.55}}
- game.done++;game.points+=100;game.flashAmount=100;game.flashUntil=game.clock+1.5;player.carry=null;player.carId=null;if(v.kind==='yellow'){ping(710);ping(900,.1)}say(gifts.length?'Auftrag erledigt! +100 · '+gifts.map(r=>r.kind==='tip'?'Trinkgeld':r.kind==='beer'?'Bier':'Wasser').join(' und ')+' beim Besucher – 10 Sekunden!':'Auftrag erledigt! +100 Punkte',gifts.length?3.4:2.4)
+ game.done++;game.points+=100;game.flashAmount=100+extraPoints;game.flashUntil=game.clock+1.5;player.carry=null;player.carId=null;if(v.kind==='yellow'){ping(710);ping(900,.1)}const message=(extraPoints?'3 € kassiert! ':'')+'Auftrag erledigt! +'+(100+extraPoints);say(gifts.length?message+' · '+gifts.map(r=>r.kind==='tip'?'Trinkgeld':r.kind==='beer'?'Bier':'Wasser').join(' und ')+' beim Besucher – 10 Sekunden!':message+' Punkte',gifts.length?3.4:2.4)
 }
 function act(){if(!game.running||game.paused||game.clean||game.throws.some(t=>t.actor===player))return;audioStart();let a=context();if(!a){if(player.carry==='green')say('Mit dem Sack auf die Metalltreppe und bis auf das Podest gehen.');else if(player.carry==='yellow')say('Warte, bis der Besucher bei Eddie ist.');else if(player.carry)say('Zum passenden Container gehen.');else say('Zum geöffneten Kofferraum oder zum Vorrat am Hallentor gehen.');return}
- if(a.kind==='fee'){a.v.feePaid=true;game.fees+=3;a.v.waitSince=game.clock;changePoints(FEE_POINTS,'Besucher bezahlt Eddie direkt 3 € · +'+FEE_POINTS+' Punkte',2.5)}
+ if(a.kind==='fee'){
+  const v=a.v;if(v.state!=='payment'||!feeDue(v)||v.remaining!==0)return;
+  v.feePaid=true;game.fees+=3;playYardEffect('tip',player);
+  if(v.selfServed){changePoints(FEE_POINTS,'Besucher bezahlt Eddie direkt 3 € · +'+FEE_POINTS+' Punkte',2.5);finishCargo(v,true)}
+  else {game.points+=FEE_POINTS;ping(710);finish(v,FEE_POINTS)}
+ }
  else if(a.kind==='clean'){game.clean={spill:a.spill,start:game.clock,end:game.clock+1.7};player.yaw=Math.atan2(a.spill.x-player.x,a.spill.z-player.z);say('Eddie kehrt den Grünschnitt auf.',1.7)}
- else if(a.kind==='take'){player.carry=a.v.kind;player.carId=a.v.id;a.v.state='collected';a.v.remaining=Math.max(0,a.v.remaining-1);a.v.load=a.v.remaining>0;ping(530);say(materials[player.carry].name+' aufgenommen. '+materials[player.carry].desc,2.7)}
+ else if(a.kind==='take'){player.carry=takeCargo(a.v);player.carId=a.v.id;a.v.state='collected';ping(530);say(materials[player.carry].name+' aufgenommen. '+materials[player.carry].desc,2.7)}
  else if(a.kind==='drop'){let v=game.visitors.find(v=>v.id===player.carId);startThrow(player,v,player.carry,false)}
  else if(a.kind==='stock'){player.carry='yellow';player.carId=a.v.id;ping(530);say('Rolle aufgenommen. Dem Besucher direkt übergeben.',2.8)}
  else if(a.kind==='give')finish(a.v);
@@ -1781,8 +1830,8 @@ function getTarget(){
   const m=materials[player.carry];if(player.carry==='green'&&player.y<1.35){return {x:stairX-2.85,z:stairZ,y:0,label:'Zur Metalltreppe',color:'#dcfa32'}}
   return {...m.dest,label:player.carry==='green'?'Auf dem Podest ausleeren':m.name,color:'#dcfa32'}
  }
- const all=parked().filter(v=>v.state==='waiting'&&(v.kind!=='yellow'||v.npc?.mode==='follow'));let v=all.sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
- if(v){if(v.kind==='yellow')return {...materials.yellow.dest,label:'Gelbe Säcke am Hallentor',color:'#e4ee53'};return {...visitorPoint(v),label:materials[v.kind].name+' abholen',color:'#dcfa32'}}
+ const all=parked().filter(v=>v.state==='payment'||(v.state==='waiting'&&(v.kind!=='yellow'||v.npc?.mode==='follow')));let v=all.sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
+ if(v){if(v.kind==='yellow')return {...materials.yellow.dest,label:'Gelbe Säcke am Hallentor',color:'#e4ee53'};return {...visitorPoint(v),label:v.state==='payment'?'3 € kassieren':materials[nextCargo(v)].name+' abholen',color:'#dcfa32'}}
  if(game.visitors.some(v=>v.kind==='yellow'&&v.npc?.mode==='approach'))return null;
  return null;
 }
@@ -1807,12 +1856,16 @@ function dynamic(dt){let d=new Mesh();
   if(v.npc){
    let n=v.npc,t=game.throws.find(t=>t.actor===n),pose=t?throwObject(t).pose:0;
    person(d,n.x,n.y,n.z,n.yaw,n.walk,n.anim,t?null:n.carry||null,false,pose);
-  }else if(v.kind!=='yellow'&&(v.state==='waiting'||v.state==='collected'||v.state==='served')){
+  }else if(v.kind!=='yellow'&&(v.state==='waiting'||v.state==='collected'||v.state==='payment'||v.state==='served')){
    let P=visitorPoint(v),nx=P.x-.5,nz=P.z+1.34;person(d,nx,0,nz,Math.PI,0,0,null,false);
   }
   if(v.kind!=='yellow'&&v.load&&v.hatch>.25){
-   let count=v.kind==='rubble'?Math.min(4,v.remaining):1;
-   for(let i=0;i<count;i++){let px=v.x+1.38+(i>=2?.58:0),pz=v.z+(count===1?0:(i%2===0?-.44:.44));loadModel(d,v.kind,px,.78,pz,v.kind==='rubble'?.70:1.0)}
+   const cargo=v.cargo,count=cargo.length;
+   for(let i=0;i<count;i++){
+    const kind=cargo[i],px=v.x+1.26+(i>=2?.67:0),pz=v.z+(count===1?0:(i%2===0?-.43:.43));
+    const scale=kind==='green'?count===1?1.0:.83:kind==='rubble'?.70:.86;
+    loadModel(d,kind,px,.78,pz,scale);
+   }
   }
  }
  if(game.stalli){stalliTT(d,game.stalli);const n=game.stalli.npc;if(n)person(d,n.x,n.y,n.z,n.yaw,n.walk,n.anim,null,false,0,0,n.mode==='gift'?.22:0,true)}
@@ -1857,15 +1910,20 @@ function drawOverlay(){og.clearRect(0,0,vw,vh);if(!game.running)return;
   pill(og,p.x,p.y,(r.kind==='tip'?r.amount+' €':r.kind==='beer'?'Bier':'Wasser')+' · '+sec+' s','#2c352bea',sec<=3?'#ffc18a':'#ffe49b',12);
  }
  for(let r of game.spills){if(distance(r)>15)continue;let p=project(r.x,.30,r.z);if(p&&p.x>40&&p.x<vw-40&&p.y>vh*.16&&p.y<vh*.85)pill(og,p.x,p.y,'GRÜNSCHNITT · KEHREN','#293d27ec','#dceaad',11)}
- for(let v of game.visitors){if(v.state!=='waiting'||v.kind==='yellow')continue;let left=Math.max(0,Math.ceil(WAIT_LIMIT-(game.clock-v.waitSince)));if(distance(visitorPoint(v))>19)continue;let p=project(v.x+2.67,1.8,v.z);if(p&&p.x>42&&p.x<vw-42&&p.y>vh*.17&&p.y<vh*.76)pill(og,p.x,p.y,'WARTET · '+left+' s','#683c25ec','#ffdfb4',11)}
+ for(let v of game.visitors){if((v.state!=='waiting'&&v.state!=='payment')||v.kind==='yellow')continue;let left=Math.max(0,Math.ceil(WAIT_LIMIT-(game.clock-v.waitSince)));if(distance(visitorPoint(v))>19)continue;let p=project(v.x+2.67,1.8,v.z);if(p&&p.x>42&&p.x<vw-42&&p.y>vh*.17&&p.y<vh*.76)pill(og,p.x,p.y,v.state==='payment'?'3 € BEZAHLEN':'WARTET · '+left+' s','#683c25ec','#ffdfb4',11)}
  if(game.flashUntil>game.clock){og.font='950 24px system-ui';og.fillStyle=game.flashAmount<0?'#ff8b79':'#ddfa36';og.textAlign='center';og.strokeStyle='#203721';og.lineWidth=4;let y=vh*.44-(game.flashUntil-game.clock)*7,t=(game.flashAmount>0?'+':'')+game.flashAmount;og.strokeText(t,vw*.5,y);og.fillText(t,vw*.5,y)}
 }
 function renderHUD(){if(game.clock>game.messageUntil)$('hint').classList.remove('show');let seconds=Math.max(0,Math.ceil(ROUND_SECONDS-game.clock)),t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('time').textContent=t;$('done').textContent=game.done;$('points').textContent=game.points;$('tips').textContent=(game.tips+game.fees)+' €';$('energy').textContent=game.energy+'%';$('energy').classList.toggle('low',game.energy<50);
- let park=parked().filter(v=>v.state==='waiting'),title='Auf Besucher warten',info='Eddie kann sich frei auf dem Hof bewegen.';
+ let park=parked().filter(v=>v.state==='waiting'||v.state==='payment'),title='Auf Besucher warten',info='Eddie kann sich frei auf dem Hof bewegen.';
  if(game.clean){title='Grünschnitt kehren';info='Eddie reinigt den Hof.'}
  else if(game.throws.some(t=>t.actor===player)){title='Abladen';info='Eddie wirft die Ladung in den Container.'}
  else if(player.carry){title=player.carry==='yellow'?'Gelbe Säcke übergeben':materials[player.carry].name+' abladen';info=player.carry==='yellow'?'Dem Besucher direkt die Rolle geben.':materials[player.carry].desc}
- else if(park.length){const v=park.slice().sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];title=v.kind==='yellow'?'Besucher möchte gelbe Säcke':materials[v.kind].name+' abholen';info=v.kind==='yellow'?(v.npc?.mode==='follow'?'Zum Vorrat unten am Hallentor gehen. Der Besucher folgt.':'Der Besucher kommt zu Eddie.'):v.kind==='rubble'?v.remaining+' Bütte'+(v.remaining===1?'':'n')+(v.quantity>2&&!v.feePaid?' · 3 € kassieren':'')+' · '+Math.max(0,Math.ceil(WAIT_LIMIT-(game.clock-v.waitSince)))+' s Wartezeit':'Kofferraum · '+Math.max(0,Math.ceil(WAIT_LIMIT-(game.clock-v.waitSince)))+' s Wartezeit.'}
+ else if(park.length){
+  const v=park.slice().sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
+  if(v.state==='payment'){title='3 € kassieren';info='Kofferraum leer. Zum Besucher am Auto zurück.'}
+  else if(v.kind==='yellow'){title='Besucher möchte gelbe Säcke';info=v.npc?.mode==='follow'?'Zum Vorrat unten am Hallentor gehen. Der Besucher folgt.':'Der Besucher kommt zu Eddie.'}
+  else {title=materials[nextCargo(v)].name+' abholen';info=cargoLabel(v.cargo)+(feeDue(v)?' · 3 € nach Entladen':'')+' · '+Math.max(0,Math.ceil(WAIT_LIMIT-(game.clock-v.waitSince)))+' s Wartezeit'}
+ }
  else if(game.spills.length){title='Grünschnitt auf dem Hof';info='Zum verstreuten Grünschnitt laufen und kehren.'}
  else if(game.visitors.some(v=>v.state==='self')){title='Besucher lädt selbst aus';info='Zu lange gewartet.'}
  else if(game.visitors.some(v=>v.state==='enter')){title='Besucher fährt ein';info='Er parkt rückwärts bei den Grünschnittcontainern.'}
@@ -1880,6 +1938,6 @@ function render(dt){resize();if(frameCount%3===0||!drunkActive())updateRauschVie
 let lastRAF=0;
 function frame(now){let dt=lastRAF?clamp((now-lastRAF)/1000,0,.065):.016;lastRAF=now;if(game.running&&!game.paused){dt=Math.min(dt,Math.max(0,ROUND_SECONDS-game.clock));game.clock+=dt;updatePlayer(dt);updateStalli(dt);updateVisitors(dt);updateRewards();if(game.clock>=ROUND_SECONDS)finishRound()}syncCarAudio(now);render(dt);requestAnimationFrame(frame)}
 resize();render(.016);requestAnimationFrame(frame);
-if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
+if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
 </script>
 </body></html>
