@@ -107,11 +107,11 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 98</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 99</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz.</p>
-  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
+  <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Besucher warten mindestens 15 Sekunden. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Der Kompass zeigt zum Vorrat an gelben Säcken; Randpfeile weisen auf wartende Besucher außerhalb der Ansicht hin. Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
    <button id="hofHelpClose" class="secondary" type="button">Schließen</button>
  </dialog>
  <div id="fatal"></div>
@@ -337,36 +337,60 @@ function stalliTT(m,v){
   });
  });
 }
+// The Hofdienst model carries the same recognizable design as Mülltour's
+// original stalliFigure: wide figure, hi-vis jacket, dark work trousers,
+// black rectangular glasses, light grey baseball cap and a smiling face.
 function stalliPerson(m,n){
  m.local(n.x,n.y,n.z,n.yaw,()=>{
- const skin='#d6ac91',hoodie='#bcb0df',hoodShadow='#9384b9',pants='#29292f';
+ const skin='#d5a184',lightSkin='#e1b095',lime='#d7ef25',shadow='#adc722',dark='#303a3d',pants='#252b2b',reflect='#c0c6c3',hat='#a9a69a';
  for(let d of [-1,1]){
   const sw=Math.sin(n.anim*8+d*Math.PI/2)*n.walk;
-  const hip=[d*.145,.70,0],knee=[d*.145,.43,.13*sw],ankle=[d*.145,.13,-.19*sw];
-  m.beam(hip,knee,.14,pants,8);m.beam(knee,ankle,.12,pants,8);
-  m.box(d*.145,.035,ankle[2]+.065,.24,.14,.32,'#272b2c');
+  const hip=[d*.17,.78,0],knee=[d*.17,.43,.13*sw],ankle=[d*.17,.13,-.19*sw];
+  m.beam(hip,knee,.15,pants,8);m.beam(knee,ankle,.14,pants,8);
+  m.box(d*.17,.34,.12+.12*sw,.17,.27,.055,'#646773');
+  m.beam([d*.17-.08,.37,.16+.12*sw],[d*.17-.08,.60,.16+.12*sw],.012,'#93969b',5);
+  m.box(d*.17,.022,ankle[2]+.066,.29,.145,.36,'#151c1c');
  }
- m.ball(0,.80,0,.32,.19,.235,pants,5,10);
- m.ball(0,1.07,.025,.365,.36,.263,hoodie,8,14);
- // Hood folded against the back of the shoulders.
- m.ball(0,1.35,-.145,.245,.178,.13,hoodShadow,6,12);
- m.ball(0,1.34,-.172,.18,.112,.112,hoodie,5,10);
- m.box(0,.91,.249,.30,.15,.035,hoodShadow);m.box(0,.94,.27,.25,.105,.022,hoodie);
+ m.ball(0,.82,0,.37,.18,.27,pants,6,12);
+ m.ball(0,1.08,.015,.42,.40,.30,shadow,8,14);
+ m.ball(0,1.22,.016,.41,.30,.286,lime,8,14);
+ // Reflective horizontal stripe, front zipper, dark shoulder inserts.
+ for(let i=0;i<20;i++){const a=i*TAU/20,b=(i+1)*TAU/20,A=[.413*Math.cos(a),1.055,.292*Math.sin(a)],B=[.413*Math.cos(b),1.055,.292*Math.sin(b)];m.quad(A,B,[B[0],.960,B[2]],[A[0],.960,A[2]],reflect)}
+ m.beam([0,.87,.302],[0,1.45,.272],.021,'#424b40',5);
  for(let d of [-1,1]){
   const sw=Math.sin(n.anim*8-d*Math.PI/2)*n.walk;
-  const shoulder=[d*.31,1.25,0],elbow=[d*.37,1.02,-.10*sw],hand=[d*.34,.80,.17*sw];
-  if(d===1&&n.mode==='gift'){hand[1]=1.06;hand[2]=.34;elbow[1]=1.05;elbow[2]=.16}
-  m.beam(shoulder,elbow,.116,hoodie,8);m.beam(elbow,hand,.10,hoodie,8);m.ball(...hand,.073,.073,.073,skin,5,8);
+  const shoulder=[d*.37,1.40,0],elbow=[d*.43,1.13,-.10*sw],hand=[d*.44,.86,.17*sw];
+  if(d===1&&n.mode==='gift'){hand[1]=1.10;hand[2]=.34;elbow[1]=1.12;elbow[2]=.16}
+  m.beam(shoulder,elbow,.133,lime,8);m.beam(elbow,hand,.116,lime,8);
+  m.ball(d*.35,1.38,0,.154,.135,.17,dark,5,10);
+  m.beam([d*.39,1.385,.12],[d*.39,1.385,-.09],.026,reflect,6);
+  const a=elbow.map((x,i)=>lerp(x,hand[i],.40)),b=elbow.map((x,i)=>lerp(x,hand[i],.58));m.beam(a,b,.12,reflect,8);
+  m.ball(...hand,.081,.090,.079,skin,6,10);
   if(d===1&&n.mode==='gift')schnappsBottle(m,hand[0],hand[1]-.03,hand[2]+.025);
-  m.beam([d*.07,1.32,.22],[d*.095,1.10,.28],.012,'#e7e0f1',5);
  }
- m.cyl(0,1.36,.012,.104,.12,'y',skin,10);
- m.ball(0,1.54,.014,.173,.196,.163,skin,9,14); // bald, no hair or cap
- for(let d of [-1,1]){m.ball(d*.171,1.53,.014,.042,.063,.035,skin,5,8);m.ball(d*.062,1.57,.156,.019,.016,.009,'#4e4b45',4,7)}
- m.ball(0,1.534,.176,.039,.037,.043,skin,5,8);m.beam([-.053,1.465,.154],[.053,1.465,.154],.009,'#8e6053',5);
+ m.cyl(0,1.48,.018,.137,.11,'y','#454e42',10);
+ m.cyl(0,1.53,.018,.105,.10,'y',skin,10);
+ m.ball(0,1.76,.020,.213,.256,.192,skin,9,16);
+ m.ball(0,1.67,.045,.176,.12,.166,'#d8a488',6,12);
+ for(let d of [-1,1]){
+  m.ball(d*.207,1.76,.016,.047,.072,.036,'#c68f72',5,9);
+  // Thick black rectangular spectacles with lens colour and temples.
+  m.box(d*.093,1.78,.194,.182,.109,.029,'#24292d');
+  m.box(d*.093,1.793,.211,.125,.070,.010,'#d5b9a2');
+  m.ball(d*.093,1.824,.218,.019,.016,.007,'#514138',4,8);
+  m.beam([d*.177,1.84,.195],[d*.208,1.82,.010],.016,'#24292d',5);
+ }
+ m.box(0,1.83,.215,.058,.022,.021,'#24292d');
+ m.ball(0,1.75,.214,.047,.047,.043,'#c99273',6,9);
+ m.ball(0,1.65,.196,.087,.033,.014,'#704632',5,10);
+ m.box(0,1.657,.207,.136,.024,.009,'#f1e4c9');
+ // Light grey cap with a broad, slightly curved projecting visor.
+ m.ball(0,1.985,.001,.222,.12,.193,hat,7,14);
+ m.cyl(0,1.935,.004,.215,.048,'y','#88877e',14);
+ m.ball(0,1.94,.152,.227,.028,.169,'#88877e',5,14);
+ m.beam([-.12,2.067,.01],[.12,2.067,.01],.009,'#c9c6b8',5);
  });
 }
-
 function schnappsBottle(m,x,y,z){
  m.cyl(x,y+.10,z,.061,.20,'y','#997447',9);
  m.cyl(x,y+.225,z,.031,.07,'y','#c5a268',8);
@@ -1318,7 +1342,7 @@ function energyFactor(){return game.energy>=50?1:.72+.28*game.energy/50}
 function loseEnergy(amount=ENERGY_COST){game.energy=Math.max(0,game.energy-amount)}
 function restoreEnergy(amount=DRINK_RESTORE){game.energy=Math.min(100,game.energy+amount)}
 const ROUND_SECONDS=300;
-const WAIT_LIMIT=10,SELF_PENALTY=30,WRONG_PENALTY=50,FEE_POINTS=30,CLEAN_POINTS=20;
+const WAIT_LIMIT=15,SELF_PENALTY=30,WRONG_PENALTY=50,FEE_POINTS=30,CLEAN_POINTS=20;
 function visitorPatience(v,returnTrip=false){
  const ahead=game.visitors.filter(o=>o!==v&&['waiting','collected','payment'].includes(o.state)&&(o.kind!=='yellow'||o.npc?.mode==='follow')).length;
  return WAIT_LIMIT+Math.min(18,ahead*6+(returnTrip?4:0));
@@ -2026,8 +2050,71 @@ function yellowSpeech(n){const p=project(n.x,n.y+2.18,n.z);if(!p||p.x<0||p.x>vw|
  og.fillStyle='#fffcf0';og.strokeStyle='#36453c';og.lineWidth=1.5;og.beginPath();og.roundRect(x,y,w,h,8);og.fill();og.stroke();
  const tx=clamp(p.x,x+10,x+w-10);og.beginPath();og.moveTo(tx-6,y+h-1);og.lineTo(p.x,p.y-2);og.lineTo(tx+6,y+h-1);og.closePath();og.fill();og.stroke();og.fillStyle='#263a2b';og.textAlign='center';og.textBaseline='middle';lines.forEach((l,i)=>og.fillText(l,x+w/2,y+12+i*14));
 }
+// Compact screen-space navigation. The stock compass stays on screen;
+// visitor pointers are shown only for actual pending off-screen requests.
+function screenGuide(point){
+ const self=project(player.x,player.y+.8,player.z),target=project(point.x,(point.y||0)+.8,point.z);
+ let dx,dz;
+ if(self&&target){dx=target.x-self.x;dz=target.y-self.y}
+ else{const x=point.x-player.x,z=point.z-player.z;dx=x*Math.cos(VIEW_YAW)-z*Math.sin(VIEW_YAW);dz=-(x*Math.sin(VIEW_YAW)+z*Math.cos(VIEW_YAW))*.82}
+ const len=Math.hypot(dx,dz);return {dx:len>1e-5?dx/len:0,dy:len>1e-5?dz/len:-1,target,self,meters:Math.round(distance(point))};
+}
+function stockGuideTarget(){
+ const v=yellowRequests()[0];if(!v||player.carry==='yellow')return null;
+ const dest=materials.yellow.dest;return distance(dest)>1.45?dest:null;
+}
+function visitorGuideTargets(){
+ const list=[];
+ for(const v of game.visitors){
+  if(v.kind==='yellow'){
+   if(v.state==='waiting'&&['approach','follow'].includes(v.npc?.mode)){const p=visitorPoint(v);list.push({...p,id:v.id,seconds:null,label:'Besucher'});}
+  }else if(cargoVisible(v)&&['waiting','payment'].includes(v.state)){
+   const p=visitorPoint(v);list.push({...p,id:v.id,seconds:v.state==='waiting'?Math.ceil(waitRemaining(v)):null,label:v.state==='payment'?'3 € kassieren':'Wartet'});
+  }
+ }
+ return list;
+}
+function guideIsOffscreen(g,w=vw,h=vh){
+ const p=g.target;return !p||p.x<14||p.x>w-14||p.y<h*.13||p.y>h*.84;
+}
+function edgeGuide(g,w=vw,h=vh){
+ // Keep arrows clear of the HUD, thumb area and action control.
+ const left=Math.min(53,w*.15),right=w-left,top=Math.min(h*.42,Math.max(145,h*.23)),bottom=Math.max(top+24,h-Math.min(132,h*.32));
+ const cx=clamp(g.self?.x??w/2,left+1,right-1),cy=clamp(g.self?.y??h/2,top+1,bottom-1);
+ const tx=Math.abs(g.dx)<1e-7?Infinity:((g.dx>0?right:left)-cx)/g.dx;
+ const ty=Math.abs(g.dy)<1e-7?Infinity:((g.dy>0?bottom:top)-cy)/g.dy;
+ const t=Math.max(0,Math.min(tx,ty));return {x:clamp(cx+g.dx*t,left,right),y:clamp(cy+g.dy*t,top,bottom),dx:g.dx,dy:g.dy};
+}
+function arrowGlyph(x,y,dx,dy,color,size=15){
+ og.save();og.translate(x,y);og.rotate(Math.atan2(dy,dx));og.fillStyle=color;og.strokeStyle='#1b2b23';og.lineWidth=1.5;
+ og.beginPath();og.moveTo(size,0);og.lineTo(-size*.34,-size*.58);og.lineTo(-size*.17,-size*.20);og.lineTo(-size*.82,-size*.20);og.lineTo(-size*.82,size*.20);og.lineTo(-size*.17,size*.20);og.lineTo(-size*.34,size*.58);og.closePath();og.fill();og.stroke();og.restore();
+}
+function drawGuides(){
+ const stock=stockGuideTarget();
+ if(stock){
+  const g=screenGuide(stock),x=54,y=vh-58;
+  og.fillStyle='#182a20ed';og.strokeStyle='#f3df63';og.lineWidth=1.3;og.beginPath();og.roundRect(x-35,y-30,70,66,11);og.fill();og.stroke();
+  arrowGlyph(x,y-8,g.dx,g.dy,'#f7e35d',15);
+  og.font='850 10px system-ui';og.fillStyle='#ffe986';og.textAlign='center';og.textBaseline='middle';og.fillText('Gelbe Säcke',x,y+12);og.font='750 10px system-ui';og.fillText(g.meters+' m',x,y+30);
+ }
+ const groups=[];
+ const pending=visitorGuideTargets().map(p=>({...p,guide:screenGuide(p)})).filter(p=>guideIsOffscreen(p.guide)).sort((a,b)=>(a.seconds??100)-(b.seconds??100)||a.guide.meters-b.guide.meters);
+ for(const p of pending){
+  const e=edgeGuide(p.guide);
+  const near=groups.find(g=>Math.hypot(g.x-e.x,g.y-e.y)<67);
+  if(near){near.count++;continue}groups.push({...e,count:1,seconds:p.seconds,label:p.label});
+ }
+ for(const g of groups){
+  let x=g.x,y=g.y,txt=g.count>1?g.count+' warten':g.seconds!==null?'Wartet · '+g.seconds+' s':g.label;
+  og.font='800 10px system-ui';const w=Math.max(66,og.measureText(txt).width+14);
+  x=clamp(x,w/2+3,vw-w/2-3);
+  og.fillStyle='#19382feb';og.strokeStyle='#f1d187';og.lineWidth=1.2;og.beginPath();og.roundRect(x-w/2,y-19,w,39,9);og.fill();og.stroke();
+  arrowGlyph(x,y-6,g.dx,g.dy,g.seconds!==null&&g.seconds<=5?'#ff9b7a':'#ffe19a',13);
+  og.fillStyle='#fff4d8';og.textAlign='center';og.textBaseline='middle';og.fillText(txt,x,y+12);
+ }
+}
 function drawOverlay(){og.clearRect(0,0,vw,vh);if(!game.running)return;
- // Nearby disposal labels, no yellow destination ring or arrow.
+ // Nearby disposal labels; visitors have off-screen pointers only.
  if(player.x>1&&player.z<49)for(let b of bins){let dist=Math.hypot(player.x-b.x,player.z-b.z);if(dist>18||dist<2)continue;let p=project(b.x-b.w*.5-.05,b.h+.18,b.z);if(!p||p.x<42||p.x>vw-42||p.y<vh*.19||p.y>vh*.70)continue;pill(og,p.x,p.y,b.label.toUpperCase(),'#2d443be8','#f1f0e2',10)}
  // Countdown appears only above a real bonus, never as a navigation arrow.
  for(let r of game.rewards){let sec=Math.ceil(r.expires-game.clock);if(sec<=0||distance(r)>18)continue;let p=project(r.x,r.y+(r.kind==='tip'?.68:1.02),r.z);if(!p||p.x<40||p.x>vw-40||p.y<vh*.16||p.y>vh*.86)continue;
@@ -2045,6 +2132,7 @@ function drawOverlay(){og.clearRect(0,0,vw,vh);if(!game.running)return;
   lines.forEach((l,i)=>pill(og,xx,p.y+(i-lines.length+1)*18,l,'#26301fea',i===0||l.startsWith('+')?'#ffdb64':'#ffffff',12));
  }
  for(let v of game.visitors)if(v.kind==='yellow'&&v.npc?.mode==='follow'&&distance(v.npc)<20)yellowSpeech(v.npc);
+ drawGuides();
  if(game.flashUntil>game.clock){og.font='950 24px system-ui';og.fillStyle=game.flashAmount<0?'#ff8b79':'#ddfa36';og.textAlign='center';og.strokeStyle='#203721';og.lineWidth=4;let y=vh*.44-(game.flashUntil-game.clock)*7,t=(game.flashAmount>0?'+':'')+game.flashAmount;og.strokeText(t,vw*.5,y);og.fillText(t,vw*.5,y)}
 }
 function renderHUD(){$('stalliNotice').hidden=!stalliNoticeActive();if(game.clock>game.messageUntil)$('hint').classList.remove('show');let seconds=Math.max(0,Math.ceil(ROUND_SECONDS-game.clock)),t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');$('time').textContent=t;$('done').textContent=game.done;$('points').textContent=game.points;$('tips').textContent=(game.tips+game.fees)+' €';$('energy').textContent=game.energy+'%';$('energy').classList.toggle('low',game.energy<50);
@@ -2072,6 +2160,6 @@ function render(dt){resize();if(frameCount%3===0||!drunkActive())updateRauschVie
 let lastRAF=0;
 function frame(now){let dt=lastRAF?clamp((now-lastRAF)/1000,0,.065):.016;lastRAF=now;if(game.running&&!game.paused){dt=Math.min(dt,Math.max(0,ROUND_SECONDS-game.clock));game.clock+=dt;updatePlayer(dt);updateStalli(dt);updateVisitors(dt);updateRewards();if(game.clock>=ROUND_SECONDS)finishRound()}syncCarAudio(now);render(dt);requestAnimationFrame(frame)}
 resize();render(.016);requestAnimationFrame(frame);
-if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
+if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={stalliPerson,screenGuide,stockGuideTarget,visitorGuideTargets,guideIsOffscreen,edgeGuide,drawGuides,stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame,act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
 </script>
 </body></html>
