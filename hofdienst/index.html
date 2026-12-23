@@ -121,10 +121,10 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 112</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 113</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
-  <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen: ab 5, 10, 20 oder 30 Münzen stehen drei zufällige Verbesserungen zur Wahl. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
+  <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
   <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Besucher warten mindestens 15 Sekunden. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Richtungspfeile zeigen zum Vorrat an gelben Säcken (immer gelb) und zu wartenden Besuchern außerhalb der Ansicht (von Grün über Gelb zu Rot). Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
    <button id="hofHelpClose" class="secondary" type="button">Schließen</button>
  </dialog>
@@ -1361,32 +1361,32 @@ function person(m,x,y,z,yaw,walk=0,phase=0,carry=null,eddie=true,pose=0,sweep=0,
  })
 }
 const player={x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null};
-const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeNextOfferAt:0,upgradeOpen:false,upgradeTier:5,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
+const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
 
 const UPGRADE_CATALOG=[
  ['turbo',5,'👟','Turbo-Eddie','15 % schneller laufen'],
  ['stamina',5,'🔋','Dauerläufer','25 % weniger Energieverbrauch'],
  ['patience',5,'⏳','Geduldsengel','10 Sekunden mehr Geduld'],
  ['hands',5,'🧤','Flinke Hände','30 % schneller aufnehmen und abladen'],
- ['sweep',5,'🧹','Kehrmeister','Doppelt so schnell kehren'],
+ ['sweep',3,'🧹','Kehrmeister','Doppelt so schnell kehren'],
  ['magnet',5,'🧲','Münzmagnet','Trinkgeld aus bis zu 3 m einsammeln'],
  ['muscle',10,'💪','Muskelprotz','Zwei Gegenstände pro Weg tragen'],
- ['instant',10,'📦','Sofort-Abladen','Abladen ohne Wartezeit'],
- ['pickup',10,'⚡','Blitzabholung','Aufnehmen ohne Wartezeit'],
+ ['instant',20,'📦','Sofort-Abladen','Abladen ohne Wartezeit'],
+ ['pickup',20,'⚡','Blitzabholung','Aufnehmen ohne Wartezeit'],
  ['luck',10,'🍀','Glückspilz','Doppelte Trinkgeldchance'],
  ['regen',10,'🍺','Freibier','Energie erholt sich langsam'],
  ['generous',10,'💰','Großzügige Kunden','Doppeltes Trinkgeld'],
  ['stress',10,'🧘','Stressresistenz','Kunden warten 50 % länger'],
  ['hero',10,'⭐','Heldenbonus','20 % mehr positive Punkte ab jetzt'],
- ['super',20,'💪','Super-Eddie','40 % schneller, drei Gegenstände tragen'],
+ ['super',30,'💪','Super-Eddie','40 % schneller, drei Gegenstände tragen'],
  ['freeze',20,'⏱️','Zeitstopp','20 Sekunden keine Wartezeitverluste'],
  ['helper',20,'👷','Verstärkung','Kollege hilft 30 Sekunden beim Abladen'],
- ['endless',20,'🔋','Unermüdlich','Kein Energieverlust mehr'],
+ ['endless',30,'🔋','Unermüdlich','Kein Energieverlust mehr'],
  ['gold',20,'🏆','Goldrausch','Jeder Kunde gibt Trinkgeld + 2 Münzen'],
- ['express',20,'♻️','Express-Entsorgung','Gleiche Wertstoffe auf einmal abladen'],
- ['runner',5,'🏃','Flitz-Eddie','10 % zusätzliches Lauftempo'],
- ['pocket',5,'🪙','Große Taschen','Münzen aus bis zu 1,8 m einsammeln'],
- ['tidy',5,'🍃','Saubere Arbeit','Halbiert eigene Grünschnitt-Unfälle'],
+ ['express',30,'♻️','Express-Entsorgung','Gleiche Wertstoffe auf einmal abladen'],
+ ['runner',3,'🏃','Flitz-Eddie','10 % zusätzliches Lauftempo'],
+ ['pocket',3,'🪙','Große Taschen','Münzen aus bis zu 1,8 m einsammeln'],
+ ['tidy',3,'🍃','Saubere Arbeit','Halbiert eigene Grünschnitt-Unfälle'],
  ['carrySprint',10,'🚀','Lastensprinter','30 % schneller mit Ladung laufen'],
  ['reach',10,'🦾','Lange Arme','Wertstoffe aus größerer Entfernung aufnehmen und abladen'],
  ['bonuscoins',10,'💎','Münzjäger','Je Auftrag 2 zusätzliche Upgrade-Münzen'],
@@ -1397,30 +1397,34 @@ const UPGRADE_CATALOG=[
  ['crew',30,'👷','Stammkollege','Verstärkung bis zum Feierabend'],
  ['coinRadar',30,'🧲','Super-Münzmagnet','Münzen aus bis zu 6 m einsammeln'],
  ['bulk',30,'🛒','Mega-Träger','Fünf Gegenstände tragen, 20 % schneller mit Ladung']
-].map(([id,cost,icon,name,desc])=>({id,cost,icon,name,desc}));
+].map(([id,cost,icon,name,desc])=>({id,cost,icon,name,desc,unlockAt:['instant','stack'].includes(id)?180:({3:0,5:30,10:60,20:120,30:240})[cost]}));
 function hasUpgrade(id){return game.upgrades.includes(id)}
 function awardPoints(n){const bonus=hasUpgrade('hero')&&n>0?Math.floor(n/5):0;game.heroBonus+=bonus;game.points+=n+bonus;return n+bonus}
-const UPGRADE_TIERS=[5,10,20,30];
-function availableUpgrades(cost){return UPGRADE_CATALOG.filter(u=>u.cost===cost&&!hasUpgrade(u.id)&&!(u.id==='helper'&&hasUpgrade('crew'))&&!(u.id==='muscle'&&(hasUpgrade('super')||hasUpgrade('stack')||hasUpgrade('bulk')))&&!(u.id==='stack'&&hasUpgrade('bulk'))&&!(u.id==='pocket'&&(hasUpgrade('magnet')||hasUpgrade('coinRadar')))&&!(u.id==='magnet'&&hasUpgrade('coinRadar')))}
+const UPGRADE_TIERS=[3,5,10,20,30];
+const tierUnlock={3:0,5:30,10:60,20:120,30:240};
+const tierNames={3:'Basis',5:'Normal',10:'Selten',20:'Legendär',30:'Meister'};
+function timeLabel(seconds){const t=Math.max(0,Math.ceil(seconds));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function nextUpgradeUnlock(){return UPGRADE_CATALOG.filter(u=>u.unlockAt>game.clock&&!hasUpgrade(u.id)).reduce((min,u)=>Math.min(min,u.unlockAt),Infinity)}
+function availableUpgrades(cost){return UPGRADE_CATALOG.filter(u=>u.cost===cost&&game.clock>=u.unlockAt&&!hasUpgrade(u.id)&&!(u.id==='helper'&&hasUpgrade('crew'))&&!(u.id==='muscle'&&(hasUpgrade('super')||hasUpgrade('stack')||hasUpgrade('bulk')))&&!(u.id==='stack'&&hasUpgrade('bulk'))&&!(u.id==='pocket'&&(hasUpgrade('magnet')||hasUpgrade('coinRadar')))&&!(u.id==='magnet'&&hasUpgrade('coinRadar')))}
 function affordableTiers(){return UPGRADE_TIERS.filter(cost=>game.coins>=cost&&availableUpgrades(cost).length)}
 function carryingCapacity(){return hasUpgrade('bulk')?5:hasUpgrade('stack')?4:hasUpgrade('super')?3:hasUpgrade('muscle')?2:1}
 function movementMultiplier(carrying=false){return Math.min(2.8,(hasUpgrade('turbo')?1.15:1)*(hasUpgrade('super')?1.4:1)*(hasUpgrade('runner')?1.10:1)*(hasUpgrade('flash')?1.5:1)*(carrying&&hasUpgrade('carrySprint')?1.3:1)*(carrying&&hasUpgrade('bulk')?1.2:1))}
 function coinPickupRadius(){return hasUpgrade('coinRadar')?6:hasUpgrade('magnet')?3.1:hasUpgrade('pocket')?1.8:.78}
 function nextOfferAfterSaving(){const next=UPGRADE_TIERS.find(n=>n>game.coins&&availableUpgrades(n).length);return Math.min(next??Infinity,game.coins+10)}
-function saveUpgradeCoins(){if(!game.upgradeOpen)return;game.upgradeNextOfferAt=nextOfferAfterSaving();game.upgradeOffers={};closeUpgradeShop();say('Münzen gespart! Neue Auswahl ab '+game.upgradeNextOfferAt+' Münzen.',2.4)}
+function saveUpgradeCoins(){if(!game.upgradeOpen)return;game.upgradeNextOfferAt=nextOfferAfterSaving();game.upgradeOffers={};closeUpgradeShop();say('Münzen gespart! Neue Auswahl ab '+game.upgradeNextOfferAt+' Münzen oder bei neuer Freischaltung.',2.4)}
 function offerForTier(cost,random=Math.random){
  let pool=availableUpgrades(cost),previous=(game.upgradeOffers[cost]||[]).filter(id=>pool.some(u=>u.id===id));
  pool=pool.filter(u=>!previous.includes(u.id));
  // Offer at least one work-capacity upgrade where possible, not just bonuses.
- if(!previous.length){const useful=pool.filter(u=>(capacityWeights[u.id]||0)>0);if(useful.length){const u=useful[Math.min(useful.length-1,Math.floor(random()*useful.length))];previous.push(u.id);pool=pool.filter(p=>p.id!==u.id)}}
+ if(!previous.length&&pool.length){const latest=Math.max(...pool.map(u=>u.unlockAt)),fresh=pool.filter(u=>u.unlockAt===latest),useful=fresh.filter(u=>(capacityWeights[u.id]||0)>0),choices=useful.length?useful:fresh;const u=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];previous.push(u.id);pool=pool.filter(p=>p.id!==u.id)}
  while(previous.length<3&&pool.length){previous.push(pool.splice(Math.min(pool.length-1,Math.floor(random()*pool.length)),1)[0].id)}
  game.upgradeOffers[cost]=previous;return previous.map(id=>UPGRADE_CATALOG.find(u=>u.id===id));
 }
 function drawUpgradeShop(){
  const cost=game.upgradeTier;
- $('upBalance').textContent='🪙 '+game.coins+' Münzen verfügbar · nur für diese Runde';
+ const next=nextUpgradeUnlock();$('upBalance').textContent='🪙 '+game.coins+' Münzen verfügbar'+(Number.isFinite(next)?' · Neue Fähigkeiten in '+timeLabel(next-game.clock):' · Alle Stufen freigeschaltet');
  $('upTiers').replaceChildren();for(const n of UPGRADE_TIERS){
-  const b=document.createElement('button');b.type='button';b.textContent=(n===5?'Normal':n===10?'Selten':n===20?'Legendär':'Meister')+' · '+n;
+  const b=document.createElement('button');b.type='button';b.textContent=tierNames[n]+' · '+n+(game.clock<tierUnlock[n]?' 🔒 '+timeLabel(tierUnlock[n]-game.clock):'');b.title=game.clock<tierUnlock[n]?'Freischaltung in '+timeLabel(tierUnlock[n]-game.clock):tierNames[n]+' · '+n+' Münzen';
   b.disabled=!affordableTiers().includes(n);b.setAttribute('aria-pressed',String(n===cost));b.onclick=()=>{game.upgradeTier=n;drawUpgradeShop()};$('upTiers').append(b)
  }
  $('upChoices').replaceChildren();for(const u of offerForTier(cost)){
@@ -1431,7 +1435,7 @@ function drawUpgradeShop(){
 }
 function openUpgradeShop(){
  const tiers=affordableTiers();if(!tiers.length||!game.running||game.paused||game.tutorial||game.upgradeOpen||game.clock>=ROUND_SECONDS)return false;
- game.upgradeOpen=true;game.paused=true;game.upgradeTier=tiers[tiers.length-1];game.upgradeSeen=Math.max(game.upgradeSeen,game.upgradeTier);resetInput();pauseRoundMusic();quietYard(true);drawUpgradeShop();$('upgradeModal').hidden=false;return true
+ game.upgradeOpen=true;game.paused=true;game.upgradeTier=tiers[tiers.length-1];game.upgradeSeen=Math.max(game.upgradeSeen,game.upgradeTier);game.upgradeUnlockSeen=game.clock;resetInput();pauseRoundMusic();quietYard(true);drawUpgradeShop();$('upgradeModal').hidden=false;return true
 }
 function closeUpgradeShop(){
  if(!game.upgradeOpen)return;
@@ -1439,11 +1443,13 @@ function closeUpgradeShop(){
 }
 function maybeOfferUpgrade(){
  if(game.paused||game.tutorial||!game.running||game.clock>=ROUND_SECONDS)return;
- const tiers=affordableTiers();if(tiers.length&&game.coins>=(game.upgradeNextOfferAt||5))openUpgradeShop()
+ const tiers=affordableTiers();
+ const newlyUnlocked=tiers.some(cost=>availableUpgrades(cost).some(u=>u.unlockAt>(game.upgradeUnlockSeen??-1)));
+ if(tiers.length&&(newlyUnlocked||game.coins>=(game.upgradeNextOfferAt||3)))openUpgradeShop()
 }
 function purchaseUpgrade(id){
  const u=UPGRADE_CATALOG.find(x=>x.id===id);
- if(!game.upgradeOpen||!u||hasUpgrade(id)||game.coins<u.cost||!(game.upgradeOffers[u.cost]||[]).includes(id))return false;
+ if(!game.upgradeOpen||!u||!availableUpgrades(u.cost).some(a=>a.id===id)||game.coins<u.cost||!(game.upgradeOffers[u.cost]||[]).includes(id))return false;
  const previousLevel=workLevel();game.coins-=u.cost;game.upgrades.push(id);game.upgradeOffers[u.cost]=[];game.upgradeSeen=0;game.upgradeNextOfferAt=Math.min(game.coins+5,UPGRADE_TIERS.find(n=>n>game.coins&&availableUpgrades(n).length)??Infinity);
  if(id==='patience'||id==='stress'){for(let v of game.visitors){if(Number.isFinite(v.waitLimit)){if(id==='patience')v.waitLimit+=hasUpgrade('stress')?15:10;else v.waitLimit*=1.5}}}
  if(id==='freeze')game.freezeUntil=game.clock+20;
@@ -1514,7 +1520,7 @@ function patienceBoost(n){return (n+(hasUpgrade('patience')?10:0))*(hasUpgrade('
 function waitRemaining(v){return Math.max(0,(v.waitLimit??WAIT_LIMIT)-(game.clock-v.waitSince))}
 
 const joystick={id:null,x:0,y:0,originX:0,originY:0,radius:48};const keys=new Set();
-function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeNextOfferAt:0,upgradeOpen:false,upgradeTier:5,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});$('upgradeModal').hidden=true;Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
+function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});$('upgradeModal').hidden=true;Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
 function releaseSteering(){
  const id=joystick.id;joystick.id=null;joystick.x=joystick.y=0;
  if(id!==null&&$('game').hasPointerCapture?.(id))$('game').releasePointerCapture(id);
@@ -1790,7 +1796,9 @@ const IN_LANE=-2,OUT_LANE=-6,ENTRY_HOLD=16.3;
 const capacityWeights={turbo:1,runner:1,hands:1,carrySprint:1,reach:1,muscle:2,instant:2,pickup:1,super:3,express:3,stack:3,cashier:1,flash:3,crew:3,bulk:4};
 function workLevel(){
  const strength=game.upgrades.reduce((sum,id)=>sum+(capacityWeights[id]||0),0)+(game.helper?1:0);
- return strength>=6?3:strength>=3?2:strength>=1?1:0;
+ const strengthLevel=strength>=6?3:strength>=3?2:strength>=1?1:0;
+ // A fully powered, six-customer finale is only possible in the final minute.
+ return Math.min(strengthLevel,game.clock<60?1:game.clock<240?2:3);
 }
 function trafficCapacity(level=workLevel(),mode=game.traffic){
  if(level===0)return game.done===0&&game.clock<16?1:2;
@@ -2512,7 +2520,7 @@ function renderHUD(){$('stalliNotice').hidden=!stalliNoticeActive();if(game.cloc
 
  else if(drunkActive()){title='Eddie schwankt · '+Math.ceil(game.drunkUntil-game.clock)+' s';info='Die Steuerung ist kurz unruhig. '+info}
  if(game.tutorial){title='Bereit zum Hofdienst';info='Berühren und ziehen, um loszulaufen.'}
- $('taskTitle').textContent=title;$('taskInfo').textContent=info;$('carry').innerHTML=player.carry?'Trägt: <b>'+materials[player.carry].name+'</b>'+(player.carryQueue.length?' · +'+player.carryQueue.length:''):'Hände frei';const active=[];if(game.freezeUntil>game.clock)active.push('Zeitstopp '+Math.ceil(game.freezeUntil-game.clock)+' s');if(game.helper)active.push('Verstärkung '+Math.ceil(game.helper.until-game.clock)+' s');$('upgradeActive').hidden=!active.length;$('upgradeActive').textContent=active.join(' · ');$('upgradeCoins').textContent=game.coins;$('upgradeBtn').title=(game.freezeUntil>game.clock?'Zeitstopp: '+Math.ceil(game.freezeUntil-game.clock)+' s · ':'')+(game.helper?'Verstärkung: '+Math.ceil(game.helper.until-game.clock)+' s · ':'')+'Upgrades öffnen';$('upgradeBtn').disabled=!game.running||game.tutorial||game.paused||!affordableTiers().length;
+ $('taskTitle').textContent=title;$('taskInfo').textContent=info;$('carry').innerHTML=player.carry?'Trägt: <b>'+materials[player.carry].name+'</b>'+(player.carryQueue.length?' · +'+player.carryQueue.length:''):'Hände frei';const active=[];if(game.freezeUntil>game.clock)active.push('Zeitstopp '+Math.ceil(game.freezeUntil-game.clock)+' s');if(game.helper)active.push('Verstärkung '+Math.ceil(game.helper.until-game.clock)+' s');const nextLevel=nextUpgradeUnlock();if(Number.isFinite(nextLevel))active.push('Neue Upgrades in '+timeLabel(nextLevel-game.clock));else active.push('Meister-Upgrades freigeschaltet');$('upgradeActive').hidden=!active.length;$('upgradeActive').textContent=active.join(' · ');$('upgradeCoins').textContent=game.coins;$('upgradeBtn').title=(game.freezeUntil>game.clock?'Zeitstopp: '+Math.ceil(game.freezeUntil-game.clock)+' s · ':'')+(game.helper?'Verstärkung: '+Math.ceil(game.helper.until-game.clock)+' s · ':'')+'Upgrades öffnen';$('upgradeBtn').disabled=!game.running||game.tutorial||game.paused||!affordableTiers().length;
  let a=context();$('action').textContent=a?a.label:'AKTION';$('action').classList.toggle('idle',!a)
 }
 function render(dt){resize();if(frameCount%3===0||!drunkActive())updateRauschView();camera(dt);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);gl.uniformMatrix4fv(uVP,false,VP);gl.uniform3fv(uEye,cameraEye);drawBuf(staticBuffer,staticCount);if(!hallCutaway())drawBuf(roofBuffer,roofCount);let d=dynamic(dt);let count=upload(d,dynamicBuffer,gl.DYNAMIC_DRAW);drawBuf(dynamicBuffer,count);drawOverlay();if(frameCount++%5===0)renderHUD()}
