@@ -110,7 +110,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 103</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 104</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz.</p>
@@ -1574,8 +1574,11 @@ function updatePlayer(dt){
 const taskSequence=['green','rubble','metal','paper','yellow','electro','green','metal','yellow','rubble','paper','electro'];
 const disposalKinds=['green','rubble','metal','paper','electro'];
 const MIXED_LOAD_CHANCE=.24;
-function makeVisitorCargo(primary,random=Math.random){
+function makeVisitorCargo(primary,random=Math.random,singleLoad=false){
  if(primary==='yellow')return [];
+ // In busy waves each visitor gets exactly one unload action, including
+ // rubble (one bucket). Do not change cargo already shown to the player.
+ if(singleLoad)return [primary];
  let types=[primary];
  if(random()<MIXED_LOAD_CHANCE){
   const pool=disposalKinds.filter(k=>k!==primary);
@@ -1626,7 +1629,7 @@ function updateTraffic(random=Math.random){
  if(Number.isFinite(game.nextSpawn))game.nextSpawn=Math.max(game.clock+.5,game.lastSpawn+trafficGap(random));
 }
 function spawnVisitor(random=Math.random){
- const used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),id=game.serial+1,kind=taskSequence[(id-1)%taskSequence.length],cargo=makeVisitorCargo(kind,random);
+ const used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),id=game.serial+1,kind=taskSequence[(id-1)%taskSequence.length],cargo=makeVisitorCargo(kind,random,game.traffic==='busy'||used.size>=3);
  const onlyPaper=cargo.length>0&&cargo.every(k=>k==='paper');
  let slot=bayZ.map((_,i)=>i).find(i=>!used.has(i)),x=9.6,z=bayZ[slot];
  if(onlyPaper&&!used.has(paperBay.slot)){({slot,x,z}=paperBay)}
@@ -1860,7 +1863,12 @@ function updateStalli(dt){
 function updateVisitors(dt){
  updateTraffic();
  const served=game.visitors.find(v=>v.state==='served'&&game.clock>=v.departAt);
- const count=game.visitors.filter(v=>v.state!=='gone').length,canEnter=game.clock>=game.nextSpawn&&count<waveSettings[game.traffic].max;
+ const activeVisitors=game.visitors.filter(v=>v.state!=='gone'),count=activeVisitors.length;
+ // Four or five cars are only admitted when existing customers have at
+ // most one unload task left. Never remove previously assigned cargo.
+ const heavyLoad=activeVisitors.some(v=>v.remaining>1);
+ const yardLimit=heavyLoad?Math.min(3,waveSettings[game.traffic].max):waveSettings[game.traffic].max;
+ const canEnter=game.clock>=game.nextSpawn&&count<yardLimit;
  // Two arrivals can enter in convoy. Opposing traffic still uses the shared gate
  // exclusively; after a short burst, let a served visitor depart.
  const incoming=game.visitors.filter(v=>v.state==='enter'),outgoing=game.visitors.some(v=>v.state==='leaving');
