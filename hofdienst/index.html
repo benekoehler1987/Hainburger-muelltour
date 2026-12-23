@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 124</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 125</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1572,13 +1572,28 @@ const MUSIC_LEVEL=.18,MUSIC_FADE=15,YARD_LEVEL=1.0;
 let musicBag=[],lastTrack=-1,roundMusic=null,musicGain=null,musicActive=false,musicLastTick=-Infinity,musicLastAttempt=-Infinity;
 let radioMode=false,radioTrack=null,radioMusic=null,radioGain=null,radioSource=null,radioProgressAt=null,radioPosition=-1;
 const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+// Each player has an independent shuffled rotation, saved on this browser.
+const musicHistory=new Map(),musicSignature=roundTracks.join('|');
+function musicHistoryKey(){return 'hainburg-hofdienst-music-v1:'+encodeURIComponent((hofName||'').trim().toLowerCase())}
+function loadMusicHistory(key){
+ let state=musicHistory.get(key);
+ try{const saved=localStorage.getItem(key);if(saved)state=JSON.parse(saved)}catch(_){}
+ const valid=i=>Number.isInteger(i)&&i>=0&&i<roundTracks.length;
+ if(!state||state.signature!==musicSignature||!Array.isArray(state.bag)||!state.bag.every(valid)||new Set(state.bag).size!==state.bag.length||!valid(state.last)||state.bag.includes(state.last))return {bag:[],last:-1};
+ return {bag:[...state.bag],last:state.last}
+}
+function saveMusicHistory(key,bag,last){
+ const state={signature:musicSignature,bag:[...bag],last};
+ musicHistory.set(key,state);try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}
+}
 function pickRoundTrack(random=Math.random){
+ const key=musicHistoryKey(),history=loadMusicHistory(key);musicBag=history.bag;lastTrack=history.last;
  if(!musicBag.length){
   musicBag=roundTracks.map((_,i)=>i);
   for(let i=musicBag.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[musicBag[i],musicBag[j]]=[musicBag[j],musicBag[i]]}
   if(musicBag[0]===lastTrack&&musicBag.length>1)[musicBag[0],musicBag[1]]=[musicBag[1],musicBag[0]]
  }
- lastTrack=musicBag.shift();return roundTracks[lastTrack]
+ lastTrack=musicBag.shift();saveMusicHistory(key,musicBag,lastTrack);return roundTracks[lastTrack]
 }
 function pickLocalTrack(){const choices=localRoundTracks.filter(p=>!roundMusic?.src.endsWith(p));return choices[Math.floor(Math.random()*choices.length)]}
 function roundMusicVolume(clock=game.clock){
