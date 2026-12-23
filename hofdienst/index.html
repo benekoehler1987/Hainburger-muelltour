@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 118</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 119</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1542,6 +1542,7 @@ function energyFactor(){return game.energy>=50?1:.72+.28*game.energy/50}
 function loseEnergy(amount=ENERGY_COST){if(!hasUpgrade('endless'))game.energy=Math.max(0,game.energy-amount*(hasUpgrade('stamina')?.75:1))}
 function restoreEnergy(amount=DRINK_RESTORE){game.energy=Math.min(100,game.energy+amount)}
 const ROUND_SECONDS=300;
+const YELLOW_FOLLOW_LIMIT=10;
 const WAIT_LIMIT=15,SELF_PENALTY=30,WRONG_PENALTY=50,FEE_POINTS=30,CLEAN_POINTS=20;
 function visitorPatience(v,returnTrip=false){
  const ahead=game.visitors.filter(o=>o!==v&&['waiting','collected','payment'].includes(o.state)&&(o.kind!=='yellow'||o.npc?.mode==='follow')).length;
@@ -1963,17 +1964,24 @@ function startYellowVisitor(v){
  v.npc={...home,home,yaw:Math.PI/2,walk:0,anim:0,mode:'approach',path:[],replan:0,planned:null};
 }
 function npcDistance(n,p){return Math.hypot(n.x-p.x,n.z-p.z,n.y-p.y)}
+function yellowFollowRemaining(v){return Math.max(0,YELLOW_FOLLOW_LIMIT-(game.clock-(v?.npc?.followSince??game.clock)))}
+function expireYellowRequest(v){
+ const n=v.npc;if(!n||n.mode!=='follow'||yellowFollowRemaining(v)>0)return false;
+ v.state='returning';n.mode='return';resetNPCPath(n);
+ if(player.carry==='yellow'&&player.carId===v.id){player.carry=null;player.carryQueue=[];player.carId=null}
+ game.missed++;changePoints(-SELF_PENALTY,'Gelbe Säcke: zu lange gewartet! −'+SELF_PENALTY+' Punkte',2.4);return true
+}
 function updateYellowVisitor(v,dt){
  let n=v.npc;if(!n)return;
+ expireYellowRequest(v);
  if(n.yieldUntil>game.clock)return;
- if(n.mode==='follow'&&game.clock-(n.followSince??game.clock)>patienceBoost(22+[0,3,7,12][workLevel()])&&player.carId!==v.id){v.state='returning';n.mode='return';n.path=[];n.planned=null;n.replan=0;n.directAt=0;game.missed++;changePoints(-SELF_PENALTY,'Besucher für gelbe Säcke geht – zu lange gewartet.',2.4)}
  const returning=n.mode==='return',goal=returning?n.home:player,dist=npcDistance(n,goal),stop=returning?.18:1.55;
  if(returning){if(n.returnBest==null||dist<n.returnBest-.25){n.returnBest=dist;n.returnProgress=game.clock}if(game.clock-n.returnProgress>4.5){v.npc=null;v.state='served';v.departAt=game.clock+.65;return}}
  const nearby=dist<=stop&&walkLine(n,goal);
  if(nearby){
   n.walk=0;n.path=[];n.planned=null;
   if(returning){v.npc=null;v.state='served';v.departAt=game.clock+.65;return}
-  if(n.mode==='approach'){n.mode='follow';n.followSince=game.clock;ping(610);say('Besucher: Eine Rolle gelbe Säcke, bitte! Er folgt Eddie zum Hallentor.',3.1)}
+  if(n.mode==='approach'){n.mode='follow';n.followSince=game.clock;ping(610);say('Besucher: Eine Rolle gelbe Säcke, bitte! Du hast 10 Sekunden!',3.1)}
   let yaw=Math.atan2(goal.x-n.x,goal.z-n.z);n.yaw+=clamp(angleDiff(yaw,n.yaw),-dt*12,dt*12);return
  }
  if(game.clock>=(n.directAt||0)){
@@ -2203,7 +2211,7 @@ function updateVisitors(dt){
 function visitorPoint(v){return v.kind==='yellow'&&v.npc?{x:v.npc.x,z:v.npc.z,y:v.npc.y}:{x:v.x+2.67,z:v.z,y:0}}
 const distance=(p)=>Math.hypot(player.x-p.x,player.z-p.z,player.y-(p.y||0));
 function parked(){return game.visitors.filter(v=>v.state==='waiting'||v.state==='collected'||v.state==='payment')}
-function yellowRequests(){return parked().filter(v=>v.kind==='yellow'&&v.npc?.mode==='follow')}
+function yellowRequests(){return parked().filter(v=>v.kind==='yellow'&&v.npc?.mode==='follow'&&yellowFollowRemaining(v)>0)}
 function context(){
  if(!game.running||game.paused||game.clean||game.schnappsDrink||game.clock<game.pickupUntil||game.throws.some(t=>t.actor===player))return null;
  if(player.carry){
@@ -2449,7 +2457,7 @@ function stockGuideTarget(){
 }
 // Urgency follows each visitor's actual patience, independent of frame rate.
 function guideUrgency(v){
- if(v.kind==='yellow')return v.npc?.mode==='follow'?clamp((game.clock-(v.npc.followSince??game.clock))/patienceBoost(22),0,1):0;
+ if(v.kind==='yellow')return v.npc?.mode==='follow'?clamp(1-yellowFollowRemaining(v)/YELLOW_FOLLOW_LIMIT,0,1):0;
  if(v.state==='payment')return clamp((game.clock-(v.paymentSince??game.clock))/(v.selfServed?20:WAIT_LIMIT),0,1);
  return clamp(1-waitRemaining(v)/Math.max(.001,v.waitLimit??WAIT_LIMIT),0,1);
 }
@@ -2552,11 +2560,11 @@ function renderHUD(){$('stalliNotice').hidden=!stalliNoticeActive();if(game.cloc
  let park=parked().filter(v=>(v.state==='waiting'||v.state==='payment')&&(v.kind==='yellow'?v.npc?.mode==='follow':cargoVisible(v))),title='Auf Besucher warten',info='Eddie kann sich frei auf dem Hof bewegen.';
  if(game.clean){title='Grünschnitt kehren';info='Eddie reinigt den Hof.'}
  else if(game.throws.some(t=>t.actor===player)){title='Abladen';info='Eddie wirft die Ladung in den Container.'}
- else if(player.carry){title=player.carry==='yellow'?'Gelbe Säcke übergeben':materials[player.carry].name+' abladen';info=player.carry==='yellow'?'Dem Besucher direkt die Rolle geben.':materials[player.carry].desc}
+ else if(player.carry){title=player.carry==='yellow'?'Gelbe Säcke übergeben':materials[player.carry].name+' abladen';info=player.carry==='yellow'?'Rolle übergeben · noch '+Math.ceil(yellowFollowRemaining(yellowRequests().find(v=>v.id===player.carId)))+' s':materials[player.carry].desc}
  else if(park.length){
   const v=park.slice().sort((a,b)=>distance(visitorPoint(a))-distance(visitorPoint(b)))[0];
   if(v.state==='payment'){title='3 € kassieren';info='Kofferraum leer. Zum Besucher am Auto zurück.'}
-  else if(v.kind==='yellow'){title='Besucher möchte gelbe Säcke';info=v.npc?.mode==='follow'?'Zum Vorrat unten am Hallentor gehen. Der Besucher folgt.':'Der Besucher kommt zu Eddie.'}
+  else if(v.kind==='yellow'){title='Besucher möchte gelbe Säcke';info=v.npc?.mode==='follow'?'Zum Vorrat am Hallentor · noch '+Math.ceil(yellowFollowRemaining(v))+' s':'Der Besucher kommt zu Eddie.'}
   else {title=materials[nextCargo(v)].name+' abholen';info=cargoLabel(v.cargo)+(feeDue(v)?' · 3 € nach Entladen':'')+' · '+Math.ceil(waitRemaining(v))+' s Wartezeit'}
  }
  else if(game.spills.length){title='Grünschnitt auf dem Hof';info='Zum verstreuten Grünschnitt laufen und kehren.'}
