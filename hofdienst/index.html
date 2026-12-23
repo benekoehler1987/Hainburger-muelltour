@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 120</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 121</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1563,11 +1563,13 @@ let audioOn=true,ac=null;
 // Shuffle bag: every supplied title plays once before any repeats, even
 // across rounds. Only the current file is fetched, not the entire playlist.
 const HR4_LIVE='https://dispatcher.rndfnk.com/hr/hr4/live/mp3/low';
-const localRoundTracks=['woodkid','satisfaction','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
-const roundTracks=[...localRoundTracks,HR4_LIVE];
+const FFH_LIVE='https://mp3.ffh.de/radioffh/hqlivestream.mp3';
+const liveRoundTracks=[HR4_LIVE,FFH_LIVE];
+const localRoundTracks=['woodkid','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
+const roundTracks=[...localRoundTracks,...liveRoundTracks];
 const MUSIC_LEVEL=.18,MUSIC_FADE=15,YARD_LEVEL=1.0;
 let musicBag=[],lastTrack=-1,roundMusic=null,musicGain=null,musicActive=false,musicLastTick=-Infinity,musicLastAttempt=-Infinity;
-let radioMode=false,radioMusic=null,radioGain=null,radioSource=null,radioProgressAt=null,radioPosition=-1;
+let radioMode=false,radioTrack=null,radioMusic=null,radioGain=null,radioSource=null,radioProgressAt=null,radioPosition=-1;
 const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pickRoundTrack(random=Math.random){
  if(!musicBag.length){
@@ -1606,7 +1608,7 @@ function closeRadio(){
 }
 function fallbackRadio(){
  if(!radioMode||!musicActive)return;
- radioMode=false;closeRadio();
+ radioMode=false;radioTrack=null;closeRadio();
  if(!ensureRoundMusic()){musicActive=false;return}
  roundMusic.src=pickLocalTrack();musicLastAttempt=-Infinity;resumeRoundMusic()
 }
@@ -1628,7 +1630,7 @@ function resumeRoundMusic(){
  if(!musicActive||!audioOn||!game.running||game.paused||game.tutorial||document.hidden)return;
  if(!silenceParentMenu())return;
  const media=radioMode?ensureRadio():roundMusic;if(!media)return;
- if(radioMode&&!media.hasAttribute('src')){media.src=HR4_LIVE;radioProgressAt=null;radioPosition=-1}
+ if(radioMode&&!media.hasAttribute('src')){media.src=radioTrack;radioProgressAt=null;radioPosition=-1}
  setRoundMusicVolume();try{const promise=media.play();promise?.catch(()=>{})}catch(_){}
 }
 function pauseRoundMusic(){
@@ -1636,12 +1638,12 @@ function pauseRoundMusic(){
  if(radioMusic){radioMusic.pause();radioMusic.removeAttribute('src');radioMusic.load();radioProgressAt=null;radioPosition=-1}
 }
 function stopRoundMusic(){
- musicActive=false;radioMode=false;closeRadio();pauseRoundMusic();
+ musicActive=false;radioMode=false;radioTrack=null;closeRadio();pauseRoundMusic();
  if(roundMusic){try{roundMusic.currentTime=0}catch(_){}if(musicGain)musicGain.gain.value=0;else roundMusic.volume=0}
 }
 function startRoundMusic(){
  stopRoundMusic();if(!ensureRoundMusic())return;musicActive=true;musicLastTick=-Infinity;musicLastAttempt=-Infinity;
- const track=pickRoundTrack();radioMode=track===HR4_LIVE;if(!radioMode)roundMusic.src=track;resumeRoundMusic();
+ const track=pickRoundTrack();radioMode=liveRoundTracks.includes(track);radioTrack=radioMode?track:null;if(!radioMode)roundMusic.src=track;resumeRoundMusic();
 }
 function syncRoundMusic(now){
  if(!musicActive)return;
