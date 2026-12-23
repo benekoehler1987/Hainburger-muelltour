@@ -110,7 +110,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 102</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 103</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz.</p>
@@ -1324,7 +1324,7 @@ function person(m,x,y,z,yaw,walk=0,phase=0,carry=null,eddie=true,pose=0,sweep=0,
  })
 }
 const player={x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carId:null};
-const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
+const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
 const VIEW_YAW=Math.PI/2;
 const ENERGY_COST=8,DRINK_RESTORE=20,BEER_RESTORE=15,RAUSCH_SECONDS=15;
 function drunkActive(){return game.running&&game.clock<game.drunkUntil}
@@ -1353,7 +1353,7 @@ function visitorPatience(v,returnTrip=false){
 function waitRemaining(v){return Math.max(0,(v.waitLimit??WAIT_LIMIT)-(game.clock-v.waitSince))}
 
 const joystick={id:null,x:0,y:0,originX:0,originY:0,radius:48};const keys=new Set();
-function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
+function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
 function releaseSteering(){
  const id=joystick.id;joystick.id=null;joystick.x=joystick.y=0;
  if(id!==null&&$('game').hasPointerCapture?.(id))$('game').releasePointerCapture(id);
@@ -1615,7 +1615,7 @@ const bayZ=[23.4,26.5,29.6,32.7,35.8],paperBay={slot:5,x:2.2,z:42.6},carColors=[
 const pathLine=(a,b,speed=4.7,reverse=false)=>({a,b,duration:Math.hypot(b[0]-a[0],b[1]-a[1])/speed,reverse});
 const pathCurve=(a,b,c,d,duration)=>({a,b,c,d,duration,reverse:false});
 function posePath(p,t){let a,b,dx,dz;if(p.c){let f=clamp(t,0,1),q=1-f;let [A,B,C,D]=[p.a,p.b,p.c,p.d];a=q*q*q*A[0]+3*q*q*f*B[0]+3*q*f*f*C[0]+f*f*f*D[0];b=q*q*q*A[1]+3*q*q*f*B[1]+3*q*f*f*C[1]+f*f*f*D[1];dx=3*q*q*(B[0]-A[0])+6*q*f*(C[0]-B[0])+3*f*f*(D[0]-C[0]);dz=3*q*q*(B[1]-A[1])+6*q*f*(C[1]-B[1])+3*f*f*(D[1]-C[1])}else{a=lerp(p.a[0],p.b[0],t);b=lerp(p.a[1],p.b[1],t);dx=p.b[0]-p.a[0];dz=p.b[1]-p.a[1]}return {x:a,z:b,yaw:Math.atan2(dx,dz)+(p.reverse?Math.PI:0)}}
-const waveSettings={quiet:{max:2,gap:[19,29]},normal:{max:3,gap:[10,17]},busy:{max:5,gap:[4.5,8.5]}};
+const waveSettings={quiet:{max:2,gap:[15,27]},normal:{max:3,gap:[5,12]},busy:{max:5,gap:[2,5.5]}};
 function trafficGap(random=Math.random){const [lo,hi]=waveSettings[game.traffic].gap;return lo+(hi-lo)*random()}
 function updateTraffic(random=Math.random){
  if(game.clock<game.waveUntil)return;
@@ -1861,19 +1861,26 @@ function updateVisitors(dt){
  updateTraffic();
  const served=game.visitors.find(v=>v.state==='served'&&game.clock>=v.departAt);
  const count=game.visitors.filter(v=>v.state!=='gone').length,canEnter=game.clock>=game.nextSpawn&&count<waveSettings[game.traffic].max;
- // Cars may follow a preceding arrival once it has cleared the shared lane.
- // Never dispatch opposing traffic through the same gate.
+ // Two arrivals can enter in convoy. Opposing traffic still uses the shared gate
+ // exclusively; after a short burst, let a served visitor depart.
  const incoming=game.visitors.filter(v=>v.state==='enter'),outgoing=game.visitors.some(v=>v.state==='leaving');
  const stalliMoving=game.stalli&&['enter','leaving','ready'].includes(game.stalli.state);
- const clearForEntry=!stalliDue()&&!outgoing&&!stalliMoving&&incoming.every(v=>v.seg===3&&v.x>=0);
- if(canEnter&&clearForEntry&&(!served||game.traffic==='busy'||game.lastDispatch==='out')){
-  if(spawnVisitor())game.lastDispatch='in';
- }else if(served&&!stalliDue()&&!incoming.length&&!outgoing&&!stalliMoving){beginDeparture(served);game.lastDispatch='out'}
+ const gateClear=incoming.every(v=>v.seg>0||v.z>=11.5);
+ const clearForEntry=!stalliDue()&&!outgoing&&!stalliMoving&&gateClear&&incoming.length<(game.traffic==='quiet'?1:2);
+ const departureDue=served&&(game.traffic==='quiet'||game.arrivalStreak>=2||game.clock-served.departAt>=12);
+ if(served&&departureDue&&!stalliDue()&&!incoming.length&&!outgoing&&!stalliMoving){
+  beginDeparture(served);game.lastDispatch='out';game.arrivalStreak=0;
+ }else if(canEnter&&clearForEntry&&(!served||(!departureDue&&game.clock-served.departAt<12))){
+  if(spawnVisitor()){game.lastDispatch='in';game.arrivalStreak++}
+ }else if(served&&!stalliDue()&&!incoming.length&&!outgoing&&!stalliMoving){beginDeparture(served);game.lastDispatch='out';game.arrivalStreak=0}
  for(let v of game.visitors){
   if(v.state==='enter'||v.state==='leaving'){
    v.audioSpeed=0;
    if(v.state==='leaving'&&v.hatch>.02){v.hatch=Math.max(0,v.hatch-dt*1.8);continue}
    let p=v.path[v.seg],newT=Math.min(p.duration,v.t+dt),q=posePath(p,newT/p.duration);
+   // A following car may advance up the gate lane, but stays behind the
+   // preceding car's turning area until that car is reversing into its bay.
+   if(v.state==='enter'&&game.visitors.some(o=>o.id<v.id&&o.state==='enter'&&!(o.seg===3&&o.x>=0)&&q.z>Math.min(o.seg===0?o.z:o.path[0].b[1],v.path[0].b[1])-6))continue;
    if(player.y<1.0&&carHit(q,player.x,player.z,.56)){if(game.clock>game.messageUntil)say('Das Auto wartet. Bitte den Fahrweg freigeben.',1.5);continue}
    if(yardCars().some(other=>other.npc&&other.npc.y<1&&carHit(q,other.npc.x,other.npc.z,.42)))continue;
    v.audioSpeed=Math.hypot(q.x-v.x,q.z-v.z)/Math.max(.001,dt);Object.assign(v,q);v.t=newT;
