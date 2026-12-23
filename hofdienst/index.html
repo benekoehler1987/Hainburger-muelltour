@@ -121,7 +121,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 110</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 111</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen: ab 5, 10 oder 20 Münzen stehen drei zufällige Verbesserungen zur Wahl. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1427,7 +1427,7 @@ function purchaseUpgrade(id){
  if(id==='patience'||id==='stress'){for(let v of game.visitors){if(Number.isFinite(v.waitLimit)){if(id==='patience')v.waitLimit+=hasUpgrade('stress')?15:10;else v.waitLimit*=1.5}}}
  if(id==='freeze')game.freezeUntil=game.clock+20;
  if(id==='helper')game.helper={x:startX,z:startZ,y:floorY(startX,startZ),yaw:Math.PI/2,walk:0,anim:0,carry:null,v:null,until:game.clock+30,path:[],replan:0};
- if(workLevel()>previousLevel){game.nextSpawn=Math.min(game.nextSpawn,game.clock+trafficGap());game.waveUntil=Math.min(game.waveUntil,game.clock+6)}
+ if(workLevel()>previousLevel){game.nextSpawn=Math.min(game.nextSpawn,game.clock+.15);game.waveUntil=game.clock;updateTraffic()}
  say(u.name+' aktiviert!'+(workLevel()>previousLevel?' Mehr Betrieb auf dem Hof!':''),2.6);return true
 }
 $('upgradeBtn').onclick=openUpgradeShop;$('upSkip').onclick=closeUpgradeShop;
@@ -1487,7 +1487,7 @@ const ROUND_SECONDS=300;
 const WAIT_LIMIT=15,SELF_PENALTY=30,WRONG_PENALTY=50,FEE_POINTS=30,CLEAN_POINTS=20;
 function visitorPatience(v,returnTrip=false){
  const ahead=game.visitors.filter(o=>o!==v&&['waiting','collected','payment'].includes(o.state)&&(o.kind!=='yellow'||o.npc?.mode==='follow')).length;
- return patienceBoost(WAIT_LIMIT+Math.min(18,ahead*6+(returnTrip?4:0)));
+ return patienceBoost(WAIT_LIMIT+Math.min(18,ahead*6+(returnTrip?4:0))+[0,4,10,16][workLevel()]+Math.max(0,(v.remaining||1)-1)*4);
 }
 function patienceBoost(n){return (n+(hasUpgrade('patience')?10:0))*(hasUpgrade('stress')?1.5:1)}
 function waitRemaining(v){return Math.max(0,(v.waitLimit??WAIT_LIMIT)-(game.clock-v.waitSince))}
@@ -1762,7 +1762,8 @@ const bayZ=[23.4,26.5,29.6,32.7,35.8],paperBay={slot:5,x:2.2,z:42.6},carColors=[
 const pathLine=(a,b,speed=4.7,reverse=false)=>({a,b,duration:Math.hypot(b[0]-a[0],b[1]-a[1])/speed,reverse});
 const pathCurve=(a,b,c,d,duration)=>({a,b,c,d,duration,reverse:false});
 function posePath(p,t){let a,b,dx,dz;if(p.c){let f=clamp(t,0,1),q=1-f;let [A,B,C,D]=[p.a,p.b,p.c,p.d];a=q*q*q*A[0]+3*q*q*f*B[0]+3*q*f*f*C[0]+f*f*f*D[0];b=q*q*q*A[1]+3*q*q*f*B[1]+3*q*f*f*C[1]+f*f*f*D[1];dx=3*q*q*(B[0]-A[0])+6*q*f*(C[0]-B[0])+3*f*f*(D[0]-C[0]);dz=3*q*q*(B[1]-A[1])+6*q*f*(C[1]-B[1])+3*f*f*(D[1]-C[1])}else{a=lerp(p.a[0],p.b[0],t);b=lerp(p.a[1],p.b[1],t);dx=p.b[0]-p.a[0];dz=p.b[1]-p.a[1]}return {x:a,z:b,yaw:Math.atan2(dx,dz)+(p.reverse?Math.PI:0)}}
-const waveSettings={quiet:{max:2,gap:[7,11]},normal:{max:3,gap:[3.5,7]},busy:{max:5,gap:[1.5,4]}};
+const waveSettings={quiet:{max:2,gap:[4,7]},normal:{max:3,gap:[2,4]},busy:{max:5,gap:[.9,2]}};
+const IN_LANE=-2,OUT_LANE=-6,ENTRY_HOLD=16.3;
 // Only capacity/work upgrades raise demand. Coin and point bonuses alone do not.
 const capacityWeights={turbo:1,stamina:1,patience:.5,hands:1,sweep:.5,muscle:2,instant:2,pickup:1,regen:.5,stress:.5,super:3,endless:1,express:3};
 function workLevel(){
@@ -1770,22 +1771,23 @@ function workLevel(){
  return strength>=5?3:strength>=3?2:strength>=1?1:0;
 }
 function trafficCapacity(level=workLevel(),mode=game.traffic){
- const base=waveSettings[mode].max;
- return mode==='quiet'?base+(level>=3?1:0):mode==='normal'?base+Math.min(2,level):base+(level>=3?1:0);
+ return [[2,3,5],[3,4,5],[4,5,6],[6,6,6]][level][mode==='quiet'?0:mode==='normal'?1:2];
 }
 function trafficGap(random=Math.random,level=workLevel()){
+ if(level>=3)return .65+random()*.35;
  const [lo,hi]=waveSettings[game.traffic].gap;
- return Math.max(1.2,(lo+(hi-lo)*random())*[1,.86,.72,.62][level]);
+ return Math.max(.65,(lo+(hi-lo)*random())*[1,.75,.45][level]);
 }
 function chooseTrafficMode(roll,level=workLevel()){
- const quiet=[.25,.19,.13,.08][level],busy=[.16,.27,.39,.52][level];
+ if(level>=3)return 'busy';
+ const quiet=[.15,.06,0][level],busy=[.25,.5,.75][level];
  return roll<quiet?'quiet':roll>=1-busy?'busy':'normal';
 }
 function makeCrowdedCargo(primary,random=Math.random,level=workLevel()){
  if(primary==='yellow')return [];
  const cargo=[primary];
- if(level===0||random()>=[0,.24,.46,.68][level])return cargo;
- const max=level+1,qty=2+Math.min(max-2,Math.floor(random()*(max-1)));
+ if(level===0||random()>=[0,.45,.75,1][level])return cargo;
+ const max=level>=3?4:level+1,qty=(level===3?3:2)+Math.floor(random()*(level===3?2:max-1));
  while(cargo.length<qty){
   if(random()<.4)cargo.push(primary);
   else cargo.push(disposalKinds[Math.min(disposalKinds.length-1,Math.floor(random()*disposalKinds.length))]);
@@ -1793,35 +1795,37 @@ function makeCrowdedCargo(primary,random=Math.random,level=workLevel()){
  return cargo;
 }
 function updateTraffic(random=Math.random){
+ const level=workLevel();
+ if(level>=3){game.traffic='busy';game.waveUntil=game.clock+12;return}
  if(game.clock<game.waveUntil)return;
- const level=workLevel(),mode=chooseTrafficMode(random(),level);
+ const mode=chooseTrafficMode(random(),level);
  game.traffic=mode;game.waveUntil=game.clock+(mode==='busy'?19+level*3:mode==='quiet'?Math.max(14,21-level*2):28)+random()*12;
  // The next arrival is recalculated from the last real entry, not accumulated
  // into an overdue burst. Quiet periods genuinely let the yard clear.
  if(Number.isFinite(game.nextSpawn))game.nextSpawn=Math.max(game.clock+.5,game.lastSpawn+trafficGap(random));
 }
 function spawnVisitor(random=Math.random){
- const used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),id=game.serial+1,level=workLevel();
+ const used=new Set(game.visitors.filter(v=>v.state!=='gone'&&(v.state!=='leaving'||v.seg===0&&v.x>v.parkX-5.1)).map(v=>v.slot)),id=game.serial+1,level=workLevel();
  let kind=taskSequence[(id-1)%taskSequence.length];
  let slot=bayZ.map((_,i)=>i).find(i=>!used.has(i)),x=9.6,z=bayZ[slot];
  // Sixth car can use the dedicated paper-press bay, but only with paper.
- const overflow=slot===undefined&&level>=3&&!used.has(paperBay.slot);
+ const overflow=slot===undefined&&level>=2&&!used.has(paperBay.slot);
  if(overflow)kind='paper';
- const crowded=game.traffic==='busy'||used.size>=3;
- const cargo=overflow?Array.from({length:1+Math.min(3,Math.floor(random()*4))},()=> 'paper'):crowded?makeCrowdedCargo(kind,random,level):makeVisitorCargo(kind,random);
+ const crowded=level>=2||game.traffic==='busy'||used.size>=3;
+ const cargo=overflow?Array.from({length:level>=3?3+Math.floor(random()*2):2},()=> 'paper'):crowded?makeCrowdedCargo(kind,random,level):makeVisitorCargo(kind,random);
  const onlyPaper=cargo.length>0&&cargo.every(k=>k==='paper');
  if(onlyPaper&&!used.has(paperBay.slot)){({slot,x,z}=paperBay)}
  if(slot===undefined)return false;
  game.serial=id;
- const v={id,slot,parkX:x,parkZ:z,kind,feePaid:false,x:-4,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col:carColors[(id-1)%carColors.length],path:[
- pathLine([-4,4.7],[-4,Math.max(17,z-11)],6.5),
- pathCurve([-4,Math.max(17,z-11)],[-4,Math.max(17.6,z-6.5)],[1.5,Math.max(17.6,z-8)],[1.5,z-4],2.1),
- pathCurve([1.5,z-4],[1.5,z-1.4],[-.8,z],[-3.2,z],1.9),
- pathLine([-3.2,z],[x,z],4.65,true)
+ const v={id,slot,parkX:x,parkZ:z,kind,feePaid:false,x:IN_LANE,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col:carColors[(id-1)%carColors.length],path:[
+ pathLine([IN_LANE,4.7],[IN_LANE,ENTRY_HOLD],8.0),
+ pathLine([IN_LANE,ENTRY_HOLD],[IN_LANE,z-5],8.5),
+ pathCurve([IN_LANE,z-5],[IN_LANE,z-1],[2.0,z],[0,z],1.55),
+ pathLine([0,z],[x,z],6.1,true)
  ]};
  setVisitorCargo(v,cargo);game.visitors.push(v);game.lastSpawn=game.clock;game.nextSpawn=game.clock+trafficGap(random);say('Ein neues Auto fährt auf den Hof.',2.1);return true
 }
-function beginDeparture(v){let x=v.parkX??9.6,z=v.parkZ??bayZ[v.slot];v.state='leaving';v.seg=0;v.t=0;v.path=[pathLine([x,z],[-1.3,z],6.8),pathCurve([-1.3,z],[-3.5,z],[-4,z-2.0],[-4,z-4.1],1.25),pathLine([-4,z-4.1],[-4,3.8],9.0)]}
+function beginDeparture(v){let x=v.parkX??9.6,z=v.parkZ??bayZ[v.slot];v.state='leaving';v.seg=0;v.t=0;v.path=[pathLine([x,z],[-3.1,z],8.5),pathCurve([-3.1,z],[-5.0,z],[OUT_LANE,z-2.1],[OUT_LANE,z-4.5],1.2),pathLine([OUT_LANE,z-4.5],[OUT_LANE,3.8],9.5)]}
 // Ground-aware pedestrian navigation. Direct routes are cheap; only when blocked
 // does the visitor use the same collision geometry Eddie uses, including stairs.
 function lineRect(ax,az,bx,bz,x1,x2,z1,z2){
@@ -1881,7 +1885,7 @@ function npcDistance(n,p){return Math.hypot(n.x-p.x,n.z-p.z,n.y-p.y)}
 function updateYellowVisitor(v,dt){
  let n=v.npc;if(!n)return;
  if(n.yieldUntil>game.clock)return;
- if(n.mode==='follow'&&game.clock-(n.followSince??game.clock)>patienceBoost(22)&&player.carId!==v.id){v.state='returning';n.mode='return';n.path=[];n.planned=null;n.replan=0;n.directAt=0;game.missed++;changePoints(-SELF_PENALTY,'Besucher für gelbe Säcke geht – zu lange gewartet.',2.4)}
+ if(n.mode==='follow'&&game.clock-(n.followSince??game.clock)>patienceBoost(22+[0,3,7,12][workLevel()])&&player.carId!==v.id){v.state='returning';n.mode='return';n.path=[];n.planned=null;n.replan=0;n.directAt=0;game.missed++;changePoints(-SELF_PENALTY,'Besucher für gelbe Säcke geht – zu lange gewartet.',2.4)}
  const returning=n.mode==='return',goal=returning?n.home:player,dist=npcDistance(n,goal),stop=returning?.18:1.55;
  if(returning){if(n.returnBest==null||dist<n.returnBest-.25){n.returnBest=dist;n.returnProgress=game.clock}if(game.clock-n.returnProgress>4.5){v.npc=null;v.state='served';v.departAt=game.clock+.65;return}}
  const nearby=dist<=stop&&walkLine(n,goal);
@@ -1945,7 +1949,7 @@ function selfTakeCargo(v,n,random=Math.random){
 }
 function beginSelfUnload(v,random=Math.random){
  if(v.state!=='waiting'||v.kind==='yellow'||v.remaining<=0)return false;
- v.state='self';v.selfServed=true;game.missed++;changePoints(-SELF_PENALTY,'Zu lange gewartet! Besucher lädt selbst aus · −'+SELF_PENALTY+' Punkte',3);
+ v.state='self';v.selfServed=true;v.selfStarted=game.clock;game.missed++;changePoints(-SELF_PENALTY,'Zu lange gewartet! Besucher lädt selbst aus · −'+SELF_PENALTY+' Punkte',3);
  const home={x:v.x+2.72,z:v.z+1.38,y:0};
  v.npc={...home,home,yaw:Math.PI/2,walk:0,anim:0,mode:'unload',carry:null,path:[],replan:0,planned:null};
  selfTakeCargo(v,v.npc,random);
@@ -1953,7 +1957,10 @@ function beginSelfUnload(v,random=Math.random){
 }
 function updateSelfVisitor(v,dt){
  let n=v.npc;if(!n)return;
+ // A missed customer that cannot navigate must not occupy a bay forever.
  if(n.mode==='throw')return;
+ if(n.progressX==null||Math.hypot(n.x-n.progressX,n.z-n.progressZ)>.65){n.progressX=n.x;n.progressZ=n.z;n.progressAt=game.clock}
+ if(game.clock-n.progressAt>9||game.clock-v.selfStarted>65){v.npc=null;v.state='served';v.departAt=game.clock+.65;v.load=false;return}
  if(n.mode==='unload'){
   const destKind=v.wrongKind||n.carry,goal=materials[destKind].dest;
   if(npcWalkTo(n,goal,dt,3.55,.28)){n.mode='throw';n.walk=0;startThrow(n,v,destKind,true)}
@@ -1972,21 +1979,19 @@ function stalliHorns(){playYardEffect('horn');playYardEffect('horn',null,.38)}
 function drinkPose(t){const u=clamp(t,0,1);return u<.26?smooth(u/.26):u<.72?1:smooth((1-u)/.28)}
 
 function spawnStalli(){
- if(game.stalli||movingCars()||game.clock>ROUND_SECONDS-35)return false;
+ if(game.stalli||game.visitors.some(v=>v.state==='leaving')||game.clock>ROUND_SECONDS-35)return false;
  const z=stalliPark.z;
- game.stalli={x:-4,z:4.7,yaw:0,state:'enter',seg:0,t:0,audioSpeed:0,npc:null,door:0,noticeAt:game.clock+.63,noticeShown:false,giftDone:false,path:[
-  pathLine([-4,4.7],[-4,z-5.0],5.4),
-  pathCurve([-4,z-5.0],[-4,z-1.6],[-8.3,z],[-10.6,z],2.65),
+ game.stalli={x:OUT_LANE,z:4.7,yaw:0,state:'enter',seg:0,t:0,audioSpeed:0,npc:null,door:0,noticeAt:game.clock+.63,noticeShown:false,giftDone:false,path:[
+  pathLine([OUT_LANE,4.7],[OUT_LANE,z-5.0],6.8),
+  pathCurve([OUT_LANE,z-5.0],[OUT_LANE,z-1.6],[-8.3,z],[-10.6,z],2.35),
   pathLine([-10.6,z],[stalliPark.x,z],2.25)
  ]};
  game.stalliCount++;stalliHorns();return true;
 }
 function stalliDeparture(v){
  const z=stalliPark.z;
- v.path=[{...pathCurve([stalliPark.x,z],[-8.4,z],[-5,z+2.6],[-5,z+6],3.05),reverse:true},
-  pathLine([-5,z+6],[-5,19],4.3),
-  pathCurve([-5,19],[-5,16.6],[-4,15],[-4,12.5],1.9),
-  pathLine([-4,12.5],[-4,3.8],5.4)];
+ v.path=[{...pathCurve([stalliPark.x,z],[-8.4,z],[OUT_LANE,z+2.6],[OUT_LANE,z+6],3.05),reverse:true},
+  pathLine([OUT_LANE,z+6],[OUT_LANE,3.8],6.5)];
  v.state='leaving';v.seg=0;v.t=0;
 }
 function updateStalli(dt){
@@ -2006,7 +2011,7 @@ function updateStalli(dt){
   }}
   return;
  }
- if(v.state==='ready'){if(!game.visitors.some(o=>o.state==='enter'||o.state==='leaving'))stalliDeparture(v);return}
+ if(v.state==='ready'){if(!game.visitors.some(o=>o.state==='leaving'))stalliDeparture(v);return}
  if(!v.npc){
   if(game.clock-v.arrived>48){v.state='ready';v.giftDone=true;v.door=0;return}
   if(v.exitStart===null&&Math.hypot(v.x-player.x,v.z-player.z)<5.4&&player.y<1)v.exitStart=game.clock;
@@ -2067,40 +2072,42 @@ function trafficBlocked(v,q,dt){
 }
 function updateVisitors(dt){
  updateTraffic();
- const served=game.visitors.filter(v=>v.state==='served'&&game.clock>=v.departAt).sort((a,b)=>a.departAt-b.departAt)[0];
- const activeVisitors=game.visitors.filter(v=>v.state!=='gone'),count=activeVisitors.length;
- // At the start, mixed cargo still limits the number of cars as before.
- // Improved carrying speed/strength gradually permits crowded mixed loads.
- const level=workLevel(),heavyLoad=activeVisitors.some(v=>v.remaining>1);
- const capacity=trafficCapacity(level);
+ const activeVisitors=game.visitors.filter(v=>v.state!=='gone');
+ const level=workLevel(),capacity=trafficCapacity(level),heavyLoad=activeVisitors.some(v=>v.remaining>1);
  const yardLimit=level===0&&heavyLoad?Math.min(3,capacity):capacity;
- const emptyOfWork=!activeVisitors.some(v=>!['served','leaving'].includes(v.state));
- const canEnter=((game.serial>0&&emptyOfWork)||game.clock>=game.nextSpawn)&&count<yardLimit;
- // Two arrivals can enter in convoy. Opposing traffic still uses the shared gate
- // exclusively; after a short burst, let a served visitor depart.
- const incoming=game.visitors.filter(v=>v.state==='enter'),outgoing=game.visitors.some(v=>v.state==='leaving');
+ const working=activeVisitors.filter(v=>!['served','leaving'].includes(v.state));
+ const incoming=activeVisitors.filter(v=>v.state==='enter'),leaving=activeVisitors.filter(v=>v.state==='leaving');
+ const served=activeVisitors.filter(v=>v.state==='served'&&game.clock>=v.departAt).sort((a,b)=>a.parkZ-b.parkZ||a.departAt-b.departAt)[0];
+ // The eight-metre gate now has a dedicated lane for each direction.
+ // Only the crossing/parking manoeuvre is reserved, not the entire yard.
+ const turningIn=incoming.find(v=>v.seg===2||v.seg===1&&v.t>0||v.seg===3&&v.x<2.8);
+ const turningOut=leaving.find(v=>v.seg<2);
  const stalliMoving=game.stalli&&['enter','leaving','ready'].includes(game.stalli.state);
- const gateClear=incoming.every(v=>v.seg>0||v.z>=11.5);
- const clearForEntry=!stalliDue()&&!outgoing&&!stalliMoving&&gateClear&&incoming.length<(game.traffic==='quiet'?1:2);
- // Ready customers have priority; don't start more arrivals while they wait.
- // If an outgoing convoy has already reached the gate lane, a second car
- // can start from a more distant bay with sufficient separation.
- const leaving=activeVisitors.filter(v=>v.state==='leaving');
- const departureLaneClear=served&&leaving.every(v=>v.seg===2&&v.z<served.parkZ-9);
- if(served&&!stalliDue()&&!incoming.length&&departureLaneClear&&!stalliMoving){
-  beginDeparture(served);game.lastDispatch='out';game.arrivalStreak=0;
- }else if(!served&&canEnter&&clearForEntry){
-  if(spawnVisitor()){game.lastDispatch='in';game.arrivalStreak++}
+ const outLaneClear=served&&leaving.every(v=>v.seg===2&&v.z<served.parkZ-10);
+ const waitingIn=incoming.filter(v=>v.seg===1&&v.t===0).sort((a,b)=>a.id-b.id)[0];
+ let turnOwner=turningIn||turningOut||null;
+ if(!turnOwner&&served&&!stalliDue()&&!stalliMoving&&outLaneClear&&(!waitingIn||game.lastDispatch!=='out'||!working.length)){
+  beginDeparture(served);turnOwner=served;game.lastDispatch='out'
  }
+ if(!turnOwner&&waitingIn){turnOwner=waitingIn;game.lastDispatch='in'}
+ // Refill immediately when there is spare work capacity at higher levels;
+ // a car in the outbound lane is no longer counted as a customer.
+ const gateClear=incoming.every(v=>v.seg>0||v.z>=10.3);
+ const canEnter=working.length<yardLimit&&gateClear&&incoming.length<(level>=2?4:game.traffic==='quiet'?2:3);
+ const due=game.clock>=game.nextSpawn||game.serial>0&&(!working.length||level>=2);
+ if(canEnter&&due)spawnVisitor();
  for(let v of game.visitors){
   if(v.state==='served')v.hatch=Math.max(0,v.hatch-dt*3);
   if(v.state==='enter'||v.state==='leaving'){
    v.audioSpeed=0;
    if(v.state==='leaving'&&v.hatch>.02){v.hatch=Math.max(0,v.hatch-dt*1.8);continue}
    let p=v.path[v.seg],newT=Math.min(p.duration,v.t+dt),q=posePath(p,newT/p.duration);
-   // A following car may advance up the gate lane, but stays behind the
-   // preceding car's turning area until that car is reversing into its bay.
-   if(v.state==='enter'&&game.visitors.some(o=>o.id<v.id&&o.state==='enter'&&!(o.seg===3&&o.x>=0)&&q.z>Math.min(o.seg===0?o.z:o.path[0].b[1],v.path[0].b[1])-6))continue;
+   // Arrivals queue in the inbound lane while another car crosses it.
+   if(v.state==='enter'){
+    if(v.seg>=1&&!(v.seg===3&&v.x>=2.8)&&turnOwner!==v)continue;
+    if(v.seg===0&&incoming.some(o=>o!==v&&o.id<v.id&&o.seg<=1&&q.z>o.z-5.4))continue;
+   }
+   if(v.state==='leaving'&&v.seg===2&&leaving.some(o=>o!==v&&o.seg===2&&o.z<v.z&&q.z<o.z+5.4))continue;
    if(trafficBlocked(v,q,dt))continue;
    v.audioSpeed=Math.hypot(q.x-v.x,q.z-v.z)/Math.max(.001,dt);Object.assign(v,q);v.t=newT;
    if(v.t>=p.duration-.00001){v.seg++;v.t=0;if(v.seg>=v.path.length){if(v.state==='enter'){v.state='waiting';v.readyAt=game.clock;v.waitSince=game.clock;v.yaw=-Math.PI/2;v.x=v.parkX;v.z=v.parkZ;if(v.kind==='yellow'){startYellowVisitor(v);say('Besucher für gelbe Säcke steigt aus und sucht Eddie.',2.6)}else say('Der Besucher öffnet den Kofferraum.',1.4)}else{v.state='gone'}}}
