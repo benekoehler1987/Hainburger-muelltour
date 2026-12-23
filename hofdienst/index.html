@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 121</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 123</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1466,7 +1466,7 @@ function buyUpgradeAndContinue(id){
 }
 function openUpgradeShop(){
  const tiers=affordableTiers();if(!tiers.length||!game.running||game.paused||game.tutorial||game.upgradeOpen||game.clock>=ROUND_SECONDS)return false;
- game.upgradeOpen=true;game.paused=true;game.upgradeTier=tiers[tiers.length-1];game.upgradeSeen=Math.max(game.upgradeSeen,game.upgradeTier);game.upgradeUnlockSeen=game.clock;resetInput();pauseRoundMusic();quietYard(true);drawUpgradeShop();$('upgradeModal').hidden=false;return true
+ game.upgradeOpen=true;game.paused=true;game.upgradeTier=tiers[tiers.length-1];game.upgradeSeen=Math.max(game.upgradeSeen,game.upgradeTier);game.upgradeUnlockSeen=game.clock;resetInput();quietYard(true);drawUpgradeShop();$('upgradeModal').hidden=false;return true
 }
 function closeUpgradeShop(){
  if(!game.upgradeOpen)return;
@@ -1626,8 +1626,9 @@ function ensureRadio(){
   return media;
  }catch(_){fallbackRadio();return null}
 }
+function roundMusicAllowed(){return musicActive&&audioOn&&game.running&&(!game.paused||game.upgradeOpen)&&!game.tutorial&&!document.hidden}
 function resumeRoundMusic(){
- if(!musicActive||!audioOn||!game.running||game.paused||game.tutorial||document.hidden)return;
+ if(!roundMusicAllowed())return;
  if(!silenceParentMenu())return;
  const media=radioMode?ensureRadio():roundMusic;if(!media)return;
  if(radioMode&&!media.hasAttribute('src')){media.src=radioTrack;radioProgressAt=null;radioPosition=-1}
@@ -1647,7 +1648,7 @@ function startRoundMusic(){
 }
 function syncRoundMusic(now){
  if(!musicActive)return;
- if(game.paused||game.tutorial||!game.running||!audioOn||document.hidden){if(activeRoundAudio()&&!activeRoundAudio().paused)pauseRoundMusic();return}
+ if(!roundMusicAllowed()){if(activeRoundAudio()&&!activeRoundAudio().paused)pauseRoundMusic();return}
  if(now-musicLastTick<120)return;musicLastTick=now;
  if(!silenceParentMenu()){pauseRoundMusic();return}
  const media=activeRoundAudio();
