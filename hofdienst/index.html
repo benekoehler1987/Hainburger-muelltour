@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 123</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 124</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1542,7 +1542,7 @@ function energyFactor(){return game.energy>=50?1:.72+.28*game.energy/50}
 function loseEnergy(amount=ENERGY_COST){if(!hasUpgrade('endless'))game.energy=Math.max(0,game.energy-amount*(hasUpgrade('stamina')?.75:1))}
 function restoreEnergy(amount=DRINK_RESTORE){game.energy=Math.min(100,game.energy+amount)}
 const ROUND_SECONDS=300;
-const YELLOW_FOLLOW_LIMIT=10;
+const YELLOW_FOLLOW_LIMIT=25;
 const WAIT_LIMIT=15,SELF_PENALTY=30,WRONG_PENALTY=50,FEE_POINTS=30,CLEAN_POINTS=20;
 function visitorPatience(v,returnTrip=false){
  const ahead=game.visitors.filter(o=>o!==v&&['waiting','collected','payment'].includes(o.state)&&(o.kind!=='yellow'||o.npc?.mode==='follow')).length;
@@ -1564,7 +1564,8 @@ let audioOn=true,ac=null;
 // across rounds. Only the current file is fetched, not the entire playlist.
 const HR4_LIVE='https://dispatcher.rndfnk.com/hr/hr4/live/mp3/low';
 const FFH_LIVE='https://mp3.ffh.de/radioffh/hqlivestream.mp3';
-const liveRoundTracks=[HR4_LIVE,FFH_LIVE];
+const BOLLERWAGEN_LIVE='https://player.ffn.de/radiobollerwagen.mp3';
+const liveRoundTracks=[HR4_LIVE,FFH_LIVE,BOLLERWAGEN_LIVE];
 const localRoundTracks=['woodkid','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
 const roundTracks=[...localRoundTracks,...liveRoundTracks];
 const MUSIC_LEVEL=.18,MUSIC_FADE=15,YARD_LEVEL=1.0;
@@ -2031,7 +2032,7 @@ function updateYellowVisitor(v,dt){
  if(nearby){
   n.walk=0;n.path=[];n.planned=null;
   if(returning){v.npc=null;v.state='served';v.departAt=game.clock+.65;return}
-  if(n.mode==='approach'){n.mode='follow';n.followSince=game.clock;ping(610);say('Besucher: Eine Rolle gelbe Säcke, bitte! Du hast 10 Sekunden!',3.1)}
+  if(n.mode==='approach'){n.mode='follow';n.followSince=game.clock;ping(610);say('Besucher: Eine Rolle gelbe Säcke, bitte! Du hast 25 Sekunden!',3.1)}
   let yaw=Math.atan2(goal.x-n.x,goal.z-n.z);n.yaw+=clamp(angleDiff(yaw,n.yaw),-dt*12,dt*12);return
  }
  if(game.clock>=(n.directAt||0)){
