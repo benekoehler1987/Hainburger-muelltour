@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 119</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 120</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1562,9 +1562,13 @@ function say(str,seconds=2.2){game.message=str;game.messageUntil=game.clock+seco
 let audioOn=true,ac=null;
 // Shuffle bag: every supplied title plays once before any repeats, even
 // across rounds. Only the current file is fetched, not the entire playlist.
-const roundTracks=['woodkid','satisfaction','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
+const HR4_LIVE='https://dispatcher.rndfnk.com/hr/hr4/live/mp3/low';
+const localRoundTracks=['woodkid','satisfaction','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
+const roundTracks=[...localRoundTracks,HR4_LIVE];
 const MUSIC_LEVEL=.18,MUSIC_FADE=15,YARD_LEVEL=1.0;
 let musicBag=[],lastTrack=-1,roundMusic=null,musicGain=null,musicActive=false,musicLastTick=-Infinity,musicLastAttempt=-Infinity;
+let radioMode=false,radioMusic=null,radioGain=null,radioSource=null,radioProgressAt=null,radioPosition=-1;
+const appleMobile=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pickRoundTrack(random=Math.random){
  if(!musicBag.length){
   musicBag=roundTracks.map((_,i)=>i);
@@ -1573,43 +1577,86 @@ function pickRoundTrack(random=Math.random){
  }
  lastTrack=musicBag.shift();return roundTracks[lastTrack]
 }
+function pickLocalTrack(){const choices=localRoundTracks.filter(p=>!roundMusic?.src.endsWith(p));return choices[Math.floor(Math.random()*choices.length)]}
 function roundMusicVolume(clock=game.clock){
  return MUSIC_LEVEL*clamp((ROUND_SECONDS-clock)/MUSIC_FADE,0,1)
 }
+function activeRoundAudio(){return radioMode?radioMusic:roundMusic}
 function setRoundMusicVolume(){
- if(!roundMusic)return;
- const volume=roundMusicVolume();
- if(musicGain&&ac){musicGain.gain.setTargetAtTime(volume,ac.currentTime,.05);roundMusic.volume=1}
- else roundMusic.volume=volume;
+ const media=activeRoundAudio();if(!media)return;
+ const volume=roundMusicVolume(),gain=radioMode?radioGain:musicGain;
+ if(gain&&ac){gain.gain.setTargetAtTime(volume,ac.currentTime,.05);media.volume=1}
+ else media.volume=volume;
 }
 function ensureRoundMusic(){
  if(roundMusic||typeof Audio==='undefined')return roundMusic;
  try{
   roundMusic=new Audio();roundMusic.preload='auto';
-  roundMusic.addEventListener('ended',()=>{if(musicActive&&game.running&&!game.tutorial&&game.clock<ROUND_SECONDS-.4){roundMusic.src=pickRoundTrack();resumeRoundMusic()}});
-  roundMusic.addEventListener('error',()=>{if(musicActive)musicActive=false});
-  // Separate gain bus keeps music quiet on mobile, including iOS where
-  // setting HTMLMediaElement.volume alone may not be effective.
+  roundMusic.addEventListener('ended',()=>{if(musicActive&&!radioMode&&game.running&&!game.tutorial&&game.clock<ROUND_SECONDS-.4){roundMusic.src=pickLocalTrack();resumeRoundMusic()}});
+  roundMusic.addEventListener('error',()=>{if(musicActive&&!radioMode)musicActive=false});
   if(ac?.createMediaElementSource)try{const source=ac.createMediaElementSource(roundMusic);musicGain=ac.createGain();musicGain.gain.value=0;source.connect(musicGain);musicGain.connect(ac.destination)}catch(_){musicGain=null}
  }catch(_){roundMusic=null}
  return roundMusic;
 }
-function resumeRoundMusic(){
- if(!musicActive||!audioOn||!game.running||game.paused||game.tutorial||document.hidden||!roundMusic)return;
- if(!silenceParentMenu())return;
- setRoundMusicVolume();try{const promise=roundMusic.play();promise?.catch(()=>{})}catch(_){}
+function closeRadio(){
+ const media=radioMusic;radioMusic=null;radioProgressAt=null;radioPosition=-1;
+ if(media){media.pause();media.removeAttribute('src');media.load()}
+ try{radioSource?.disconnect();radioGain?.disconnect()}catch(_){}
+ radioSource=null;radioGain=null;
 }
-function pauseRoundMusic(){roundMusic?.pause()}
-function stopRoundMusic(){musicActive=false;pauseRoundMusic();if(roundMusic){try{roundMusic.currentTime=0}catch(_){}if(musicGain)musicGain.gain.value=0;else roundMusic.volume=0}}
+function fallbackRadio(){
+ if(!radioMode||!musicActive)return;
+ radioMode=false;closeRadio();
+ if(!ensureRoundMusic()){musicActive=false;return}
+ roundMusic.src=pickLocalTrack();musicLastAttempt=-Infinity;resumeRoundMusic()
+}
+function ensureRadio(){
+ if(radioMusic)return radioMusic;
+ try{
+  const media=new Audio();radioMusic=media;media.preload='none';
+  // iOS ignores media-element volume; use a gain node if the provider permits CORS.
+  if(appleMobile){
+   if(!ac?.createMediaElementSource)throw Error('No adjustable audio gain');
+   media.crossOrigin='anonymous';radioSource=ac.createMediaElementSource(media);radioGain=ac.createGain();radioGain.gain.value=0;radioSource.connect(radioGain);radioGain.connect(ac.destination);
+  }
+  media.addEventListener('error',()=>{if(radioMusic===media&&media.hasAttribute('src'))fallbackRadio()});
+  media.addEventListener('ended',()=>{if(radioMusic===media&&media.hasAttribute('src'))fallbackRadio()});
+  return media;
+ }catch(_){fallbackRadio();return null}
+}
+function resumeRoundMusic(){
+ if(!musicActive||!audioOn||!game.running||game.paused||game.tutorial||document.hidden)return;
+ if(!silenceParentMenu())return;
+ const media=radioMode?ensureRadio():roundMusic;if(!media)return;
+ if(radioMode&&!media.hasAttribute('src')){media.src=HR4_LIVE;radioProgressAt=null;radioPosition=-1}
+ setRoundMusicVolume();try{const promise=media.play();promise?.catch(()=>{})}catch(_){}
+}
+function pauseRoundMusic(){
+ roundMusic?.pause();
+ if(radioMusic){radioMusic.pause();radioMusic.removeAttribute('src');radioMusic.load();radioProgressAt=null;radioPosition=-1}
+}
+function stopRoundMusic(){
+ musicActive=false;radioMode=false;closeRadio();pauseRoundMusic();
+ if(roundMusic){try{roundMusic.currentTime=0}catch(_){}if(musicGain)musicGain.gain.value=0;else roundMusic.volume=0}
+}
 function startRoundMusic(){
- if(!ensureRoundMusic())return;musicActive=true;musicLastTick=-Infinity;musicLastAttempt=-Infinity;roundMusic.src=pickRoundTrack();setRoundMusicVolume();resumeRoundMusic();
+ stopRoundMusic();if(!ensureRoundMusic())return;musicActive=true;musicLastTick=-Infinity;musicLastAttempt=-Infinity;
+ const track=pickRoundTrack();radioMode=track===HR4_LIVE;if(!radioMode)roundMusic.src=track;resumeRoundMusic();
 }
 function syncRoundMusic(now){
- if(!musicActive||!roundMusic)return;
- if(game.paused||game.tutorial||!game.running||!audioOn||document.hidden){if(!roundMusic.paused)pauseRoundMusic();return}
+ if(!musicActive)return;
+ if(game.paused||game.tutorial||!game.running||!audioOn||document.hidden){if(activeRoundAudio()&&!activeRoundAudio().paused)pauseRoundMusic();return}
  if(now-musicLastTick<120)return;musicLastTick=now;
  if(!silenceParentMenu()){pauseRoundMusic();return}
- if(roundMusic.paused){if(now-musicLastAttempt>=1000){musicLastAttempt=now;resumeRoundMusic()}}else setRoundMusicVolume()
+ const media=activeRoundAudio();
+ if(radioMode){
+  if(!media||!media.hasAttribute('src')){if(now-musicLastAttempt>=1000){musicLastAttempt=now;resumeRoundMusic()}return}
+  if(media.currentTime>radioPosition+.04){radioPosition=media.currentTime;radioProgressAt=now}
+  if(radioProgressAt==null)radioProgressAt=now;
+  if(now-radioProgressAt>8000){fallbackRadio();return}
+ }
+ if(!media)return;
+ if(media.paused){if(now-musicLastAttempt>=1000){musicLastAttempt=now;resumeRoundMusic()}}else setRoundMusicVolume()
 }
 function beginRound(){
  if(!game.running||game.paused||!game.tutorial)return false;
