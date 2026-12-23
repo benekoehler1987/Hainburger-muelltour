@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 125</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 126</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -453,6 +453,7 @@ function schnappsBottle(m,x,y,z){
 // The old painter used [x,depth,height], the free-roaming world uses [x,height,z].
 const M=staticMesh,hallRoofMesh=new Mesh();
 let drawMesh=M,buildingHall=false,depotLayoutFrame=null,crossVehicleTransform=null,pos=0;
+const HALL_SHIFT_X=3.5,HALL_FLEET_SHIFT_X=2.6;
 const depotExtraWidth=5,depotExtraLength=12,depotArrival=59,viewLeft=-100000,viewRight=100000;
 const state='',cargo=[],phase=0,cl=clamp,rnd=rand,passingLengths={car:4.4,suv:4.6,van:5.4};
 const g={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},closePath(){},clip(){},ellipse(){},stroke(){}};
@@ -666,7 +667,7 @@ function depotPaperCompactor(u,z,W=3.55,L=8.6,H=3.4){
  for(let d of [-1,1])box(u+d*W*.43,z+.04,.14,.14,H,'#a7513e','#d28a65','#914835',.15);
 }
 
-function depotVehicleHall(){withDepotAnchor(-16.0,34.225,()=>{
+function depotVehicleHall(){withDepotWorldAnchor(-16.0,34.225,depotLayoutX(-16.0)+HALL_SHIFT_X,depotLayoutZ(34.225),()=>{
  const x=-12.5,back=-20.1,Z=15.45,L=37.55,H=4.8,wall='#d4d0c4',inside='#777b76';
  const a=t=>t-pos;
  // Six wide workshop bays. No opaque wall behind an open door: the
@@ -1257,27 +1258,28 @@ for(let v of depotDisposalRow)withDepotWorldAnchor(v.u,v.z,v.x,v.worldZ,()=>{
  crossVehicleTransform=null;
 });
 withDepotWorldAnchor(15.4,26.85,depotYard.stair.x,depotYard.stair.z,()=>{crossVehicleTransform={u:15.4,z:26.85,cs:0,sn:1};depotSteelStair(15.4,26.85-2.8);crossVehicleTransform=null});
-for(let v of depotOutdoorFleet){let [x,z]=depotLayoutPoint(v.u,v.t);vehicle(M,x,z,0,v.kind==='sprinter'?'#e4e6df':'#ed842c',v.kind==='sprinter'?'van':'pickup');collider(x-1.09,x+1.09,z-v.len/2,z+v.len/2,0,2.5)}
+for(let v of depotOutdoorFleet){let [x,z]=depotLayoutPoint(v.u,v.t);x+=HALL_FLEET_SHIFT_X;vehicle(M,x,z,0,v.kind==='sprinter'?'#e4e6df':'#ed842c',v.kind==='sprinter'?'van':'pickup');collider(x-1.09,x+1.09,z-v.len/2,z+v.len/2,0,2.5)}
 vehicle(M,depotYard.dacia.x,depotYard.dacia.z,Math.PI/2,'#e7e9e2','car');collider(16.6,21.5,69.0,71.2,0,1.7);
 // Original hall's workshop bays. Colliders correspond to the visible closed doors and walls.
-const hall={left:-25.1,right:-17.5,start:18.69,end:67.50,H:4.7};
+const hall={left:-25.1+HALL_SHIFT_X,right:-17.5+HALL_SHIFT_X,start:18.69,end:67.50,H:4.7};
+const hallCollider=(x1,x2,z1,z2,y1,y2)=>collider(x1+HALL_SHIFT_X,x2+HALL_SHIFT_X,z1,z2,y1,y2);
 const hz=t=>depotLayoutZ(34.225)+(t-34.225)*1.30;
-collider(-25.35,-25.03,hz(15.45),hz(53),0,4.7);
-for(let t of [15.45,53])collider(-25.3,-17.5,hz(t)-.13,hz(t)+.13,0,4.7);
+hallCollider(-25.35,-25.03,hz(15.45),hz(53),0,4.7);
+for(let t of [15.45,53])hallCollider(-25.3,-17.5,hz(t)-.13,hz(t)+.13,0,4.7);
 const bays=[{lo:16.05,hi:21.75,mode:'open'},{lo:22.10,hi:28.02,mode:'open'},{lo:28.40,hi:34.21,mode:'closed'},{lo:34.58,hi:40.49,mode:'open'},{lo:40.86,hi:46.80,mode:'open'},{lo:47.15,hi:52.55,mode:'closed'}];
 let edge=15.45;
-for(let b of bays){collider(-17.8,-17.39,hz(edge),hz(b.lo),0,4.7);
- if(b.mode!=='open')collider(-17.67,-17.42,hz(b.lo),hz(b.mode==='half'?(b.lo+b.hi)/2:b.hi),0,3.83);
+for(let b of bays){hallCollider(-17.8,-17.39,hz(edge),hz(b.lo),0,4.7);
+ if(b.mode!=='open')hallCollider(-17.67,-17.42,hz(b.lo),hz(b.mode==='half'?(b.lo+b.hi)/2:b.hi),0,3.83);
  edge=b.hi;
 }
-collider(-17.8,-17.39,hz(edge),hz(53),0,4.7);
+hallCollider(-17.8,-17.39,hz(edge),hz(53),0,4.7);
 // Eddie's FIRST bay, open to the yard. Right wall (when looking out)
 // is the low-z end wall. The little metal cabinet is just inside the corner.
-const hallStairZ=hz(15.45)+.94,loftEndX=-23.20;
-stairs(-19.68,loftEndX,hallStairZ,1.10,2.55,0);
-walks.push({kind:'platform',x1:-25.03,x2:loftEndX,z1:hz(15.45)+.14,z2:hz(21.75),h:2.55});
-const startX=-18.62,startZ=hz(17.65),stockX=-18.48,stockZ=hz(15.45)+.52;
-const arminCar={x:-21.97,z:hz(20.20)};
+const hallStairZ=hz(15.45)+.94,loftEndX=-23.20+HALL_SHIFT_X;
+stairs(-19.68+HALL_SHIFT_X,loftEndX,hallStairZ,1.10,2.55,0);
+walks.push({kind:'platform',x1:-25.03+HALL_SHIFT_X,x2:loftEndX,z1:hz(15.45)+.14,z2:hz(21.75),h:2.55});
+const startX=-18.62+HALL_SHIFT_X,startZ=hz(17.65),stockX=-18.48+HALL_SHIFT_X,stockZ=hz(15.45)+.52;
+const arminCar={x:-21.97+HALL_SHIFT_X,z:hz(20.20)};
 vehicle(M,arminCar.x,arminCar.z,Math.PI/2,'#e7e9e5','pickup');
 collider(arminCar.x-2.49,arminCar.x+2.49,arminCar.z-.98,arminCar.z+.98,0,2.1);
 M.box(stockX,0,stockZ,1.14,1.08,.64,'#84908e','#c3cbca');
@@ -2126,7 +2128,7 @@ function updateSelfVisitor(v,dt){
   }
  }
 }
-const stalliPark={x:-12.85,z:startZ+.45};
+const stalliPark={x:-11.20,z:startZ+.45};
 function stalliSchedule(random=Math.random){const stalliTotal=random()<.5?1:2;return {stalliCount:0,stalliTotal,nextStalli:48+random()*34,stalliSecond:stalliTotal===2?154+random()*42:Infinity}}
 function stalliDue(){return !game.stalli&&game.clock>=game.nextStalli&&game.clock<=ROUND_SECONDS-35}
 function stalliNoticeActive(){const v=game.stalli;return !!(v&&v.noticeShown&&!v.giftDone&&['enter','parked'].includes(v.state))}
@@ -2437,8 +2439,8 @@ function getTarget(){
 let vw=0,vh=0,pixelRatio=1,VP=null,cameraYaw=player.yaw,cameraEye=[0,0,0],cameraAim=[0,0,0],frameNow=0,frameCount=0;
 function resize(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight),ratio=Math.min(devicePixelRatio||1,1.55,Math.sqrt(1000000/(w*h)));if(w===vw&&h===vh&&ratio===pixelRatio)return;vw=w;vh=h;pixelRatio=ratio;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);oc.width=Math.round(w*ratio);oc.height=Math.round(h*ratio);gl.viewport(0,0,canvas.width,canvas.height);og.setTransform(ratio,0,0,ratio,0,0)}
 window.addEventListener('resize',resize);
-function insideHall(){return player.x<-17.52&&player.z>hall.start-.4&&player.z<hall.end+.4}
-function hallCutaway(){return player.x<-14.9&&player.x>hall.left-1&&player.z>hall.start-.4&&player.z<hall.end+.4}
+function insideHall(){return player.x<-17.52+HALL_SHIFT_X&&player.z>hall.start-.4&&player.z<hall.end+.4}
+function hallCutaway(){return player.x<-14.9+HALL_SHIFT_X&&player.x>hall.left-1&&player.z>hall.start-.4&&player.z<hall.end+.4}
 function camera(dt){
  // Elevated, stable world orientation. Turning Eddie never rotates the view.
  cameraYaw=VIEW_YAW;
