@@ -121,7 +121,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 105</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 106</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Trinkgeld bringt Upgrade-Münzen: ab 5, 10 oder 20 Münzen stehen drei zufällige Verbesserungen zur Wahl. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1397,11 +1397,12 @@ function maybeOfferUpgrade(){
 function purchaseUpgrade(id){
  const u=UPGRADE_CATALOG.find(x=>x.id===id);
  if(!game.upgradeOpen||!u||hasUpgrade(id)||game.coins<u.cost||!(game.upgradeOffers[u.cost]||[]).includes(id))return false;
- game.coins-=u.cost;game.upgrades.push(id);game.upgradeOffers[u.cost]=[];game.upgradeSeen=0;game.upgradeNextOfferAt=game.coins+1;
+ const previousLevel=workLevel();game.coins-=u.cost;game.upgrades.push(id);game.upgradeOffers[u.cost]=[];game.upgradeSeen=0;game.upgradeNextOfferAt=game.coins+1;
  if(id==='patience'||id==='stress'){for(let v of game.visitors){if(Number.isFinite(v.waitLimit)){if(id==='patience')v.waitLimit+=hasUpgrade('stress')?15:10;else v.waitLimit*=1.5}}}
  if(id==='freeze')game.freezeUntil=game.clock+20;
  if(id==='helper')game.helper={x:startX,z:startZ,y:floorY(startX,startZ),yaw:Math.PI/2,walk:0,anim:0,carry:null,v:null,until:game.clock+30,path:[],replan:0};
- say(u.name+' aktiviert!',2.6);return true
+ if(workLevel()>previousLevel){game.nextSpawn=Math.min(game.nextSpawn,game.clock+trafficGap());game.waveUntil=Math.min(game.waveUntil,game.clock+6)}
+ say(u.name+' aktiviert!'+(workLevel()>previousLevel?' Mehr Betrieb auf dem Hof!':''),2.6);return true
 }
 $('upgradeBtn').onclick=openUpgradeShop;$('upSkip').onclick=closeUpgradeShop;
 function updateUpgradeEffects(dt){
@@ -1717,7 +1718,7 @@ function takeCargo(v){
 function nextCargo(v){return v.cargo[0]||v.kind}
 function cargoLabel(cargo){
  const counts={};for(const kind of cargo)counts[kind]=(counts[kind]||0)+1;
- return Object.entries(counts).map(([k,n])=>k==='rubble'?n+' Bauschuttbütte'+(n===1?'':'n'):materials[k].name).join(' + ');
+ return Object.entries(counts).map(([k,n])=>k==='rubble'?n+' Bauschuttbütte'+(n===1?'':'n'):(n>1?n+'× ':'')+materials[k].name).join(' + ');
 }
 function feeDue(v){return v.rubbleQuantity>2&&!v.feePaid}
 function finishCargo(v,self=false,helper=false){
@@ -1732,19 +1733,53 @@ const pathLine=(a,b,speed=4.7,reverse=false)=>({a,b,duration:Math.hypot(b[0]-a[0
 const pathCurve=(a,b,c,d,duration)=>({a,b,c,d,duration,reverse:false});
 function posePath(p,t){let a,b,dx,dz;if(p.c){let f=clamp(t,0,1),q=1-f;let [A,B,C,D]=[p.a,p.b,p.c,p.d];a=q*q*q*A[0]+3*q*q*f*B[0]+3*q*f*f*C[0]+f*f*f*D[0];b=q*q*q*A[1]+3*q*q*f*B[1]+3*q*f*f*C[1]+f*f*f*D[1];dx=3*q*q*(B[0]-A[0])+6*q*f*(C[0]-B[0])+3*f*f*(D[0]-C[0]);dz=3*q*q*(B[1]-A[1])+6*q*f*(C[1]-B[1])+3*f*f*(D[1]-C[1])}else{a=lerp(p.a[0],p.b[0],t);b=lerp(p.a[1],p.b[1],t);dx=p.b[0]-p.a[0];dz=p.b[1]-p.a[1]}return {x:a,z:b,yaw:Math.atan2(dx,dz)+(p.reverse?Math.PI:0)}}
 const waveSettings={quiet:{max:2,gap:[15,27]},normal:{max:3,gap:[5,12]},busy:{max:5,gap:[2,5.5]}};
-function trafficGap(random=Math.random){const [lo,hi]=waveSettings[game.traffic].gap;return lo+(hi-lo)*random()}
+// Only capacity/work upgrades raise demand. Coin and point bonuses alone do not.
+const capacityWeights={turbo:1,stamina:1,patience:.5,hands:1,sweep:.5,muscle:2,instant:2,pickup:1,regen:.5,stress:.5,super:3,endless:1,express:3};
+function workLevel(){
+ const strength=game.upgrades.reduce((sum,id)=>sum+(capacityWeights[id]||0),0)+(game.helper?1:0);
+ return strength>=5?3:strength>=3?2:strength>=1?1:0;
+}
+function trafficCapacity(level=workLevel(),mode=game.traffic){
+ const base=waveSettings[mode].max;
+ return mode==='quiet'?base+(level>=3?1:0):mode==='normal'?base+Math.min(2,level):base+(level>=3?1:0);
+}
+function trafficGap(random=Math.random,level=workLevel()){
+ const [lo,hi]=waveSettings[game.traffic].gap;
+ return Math.max(1.2,(lo+(hi-lo)*random())*[1,.86,.72,.62][level]);
+}
+function chooseTrafficMode(roll,level=workLevel()){
+ const quiet=[.25,.19,.13,.08][level],busy=[.16,.27,.39,.52][level];
+ return roll<quiet?'quiet':roll>=1-busy?'busy':'normal';
+}
+function makeCrowdedCargo(primary,random=Math.random,level=workLevel()){
+ if(primary==='yellow')return [];
+ const cargo=[primary];
+ if(level===0||random()>=[0,.24,.46,.68][level])return cargo;
+ const max=level+1,qty=2+Math.min(max-2,Math.floor(random()*(max-1)));
+ while(cargo.length<qty){
+  if(random()<.4)cargo.push(primary);
+  else cargo.push(disposalKinds[Math.min(disposalKinds.length-1,Math.floor(random()*disposalKinds.length))]);
+ }
+ return cargo;
+}
 function updateTraffic(random=Math.random){
  if(game.clock<game.waveUntil)return;
- const r=random(),mode=r<.25?'quiet':r<.84?'normal':'busy';
- game.traffic=mode;game.waveUntil=game.clock+(mode==='busy'?19:mode==='quiet'?21:28)+random()*12;
+ const level=workLevel(),mode=chooseTrafficMode(random(),level);
+ game.traffic=mode;game.waveUntil=game.clock+(mode==='busy'?19+level*3:mode==='quiet'?Math.max(14,21-level*2):28)+random()*12;
  // The next arrival is recalculated from the last real entry, not accumulated
  // into an overdue burst. Quiet periods genuinely let the yard clear.
  if(Number.isFinite(game.nextSpawn))game.nextSpawn=Math.max(game.clock+.5,game.lastSpawn+trafficGap(random));
 }
 function spawnVisitor(random=Math.random){
- const used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),id=game.serial+1,kind=taskSequence[(id-1)%taskSequence.length],cargo=makeVisitorCargo(kind,random,game.traffic==='busy'||used.size>=3);
- const onlyPaper=cargo.length>0&&cargo.every(k=>k==='paper');
+ const used=new Set(game.visitors.filter(v=>v.state!=='gone').map(v=>v.slot)),id=game.serial+1,level=workLevel();
+ let kind=taskSequence[(id-1)%taskSequence.length];
  let slot=bayZ.map((_,i)=>i).find(i=>!used.has(i)),x=9.6,z=bayZ[slot];
+ // Sixth car can use the dedicated paper-press bay, but only with paper.
+ const overflow=slot===undefined&&level>=3&&!used.has(paperBay.slot);
+ if(overflow)kind='paper';
+ const crowded=game.traffic==='busy'||used.size>=3;
+ const cargo=overflow?Array.from({length:1+Math.min(3,Math.floor(random()*4))},()=> 'paper'):crowded?makeCrowdedCargo(kind,random,level):makeVisitorCargo(kind,random);
+ const onlyPaper=cargo.length>0&&cargo.every(k=>k==='paper');
  if(onlyPaper&&!used.has(paperBay.slot)){({slot,x,z}=paperBay)}
  if(slot===undefined)return false;
  game.serial=id;
@@ -1977,10 +2012,11 @@ function updateVisitors(dt){
  updateTraffic();
  const served=game.visitors.find(v=>v.state==='served'&&game.clock>=v.departAt);
  const activeVisitors=game.visitors.filter(v=>v.state!=='gone'),count=activeVisitors.length;
- // Four or five cars are only admitted when existing customers have at
- // most one unload task left. Never remove previously assigned cargo.
- const heavyLoad=activeVisitors.some(v=>v.remaining>1);
- const yardLimit=heavyLoad?Math.min(3,waveSettings[game.traffic].max):waveSettings[game.traffic].max;
+ // At the start, mixed cargo still limits the number of cars as before.
+ // Improved carrying speed/strength gradually permits crowded mixed loads.
+ const level=workLevel(),heavyLoad=activeVisitors.some(v=>v.remaining>1);
+ const capacity=trafficCapacity(level);
+ const yardLimit=level===0&&heavyLoad?Math.min(3,capacity):capacity;
  const canEnter=game.clock>=game.nextSpawn&&count<yardLimit;
  // Two arrivals can enter in convoy. Opposing traffic still uses the shared gate
  // exclusively; after a short burst, let a served visitor depart.
@@ -1988,7 +2024,7 @@ function updateVisitors(dt){
  const stalliMoving=game.stalli&&['enter','leaving','ready'].includes(game.stalli.state);
  const gateClear=incoming.every(v=>v.seg>0||v.z>=11.5);
  const clearForEntry=!stalliDue()&&!outgoing&&!stalliMoving&&gateClear&&incoming.length<(game.traffic==='quiet'?1:2);
- const departureDue=served&&(game.traffic==='quiet'||game.arrivalStreak>=2||game.clock-served.departAt>=12);
+ const departureDue=served&&(game.traffic==='quiet'||game.arrivalStreak>=2+(level>=2?1:0)||game.clock-served.departAt>=12);
  if(served&&departureDue&&!stalliDue()&&!incoming.length&&!outgoing&&!stalliMoving){
   beginDeparture(served);game.lastDispatch='out';game.arrivalStreak=0;
  }else if(canEnter&&clearForEntry&&(!served||(!departureDue&&game.clock-served.departAt<12))){
@@ -2383,6 +2419,6 @@ function render(dt){resize();if(frameCount%3===0||!drunkActive())updateRauschVie
 let lastRAF=0;
 function frame(now){let dt=lastRAF?clamp((now-lastRAF)/1000,0,.065):.016;lastRAF=now;if(game.running&&!game.paused&&!game.tutorial&&!document.hidden){dt=Math.min(dt,Math.max(0,ROUND_SECONDS-game.clock));game.clock+=dt;updateUpgradeEffects(dt);updatePlayer(dt);updateStalli(dt);updateVisitors(dt);updateHelper(dt);if(game.clock>=ROUND_SECONDS)finishRound();else updateRewards();}syncCarAudio(now);syncRoundMusic(now);render(dt);requestAnimationFrame(frame)}
 resize();render(.016);requestAnimationFrame(frame);
-if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={UPGRADE_CATALOG,hasUpgrade,affordableTiers,offerForTier,purchaseUpgrade,openUpgradeShop,closeUpgradeShop,updateUpgradeEffects,updateHelper,beginRound,pickRoundTrack,roundMusicVolume,roundTracks,MUSIC_LEVEL,MUSIC_FADE,guideUrgency,guideColor,stalliPerson,screenGuide,stockGuideTarget,stockGuideMarker,visitorGuideTargets,guideIsOffscreen,edgeGuide,drawGuides,stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame:(waitForTouch=false)=>resetGame(waitForTouch),act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
+if((!location.hostname||location.hostname==='localhost'||location.hostname==='127.0.0.1')&&location.search.includes('test=1'))window.__hofTest={workLevel,trafficCapacity,chooseTrafficMode,makeCrowdedCargo,UPGRADE_CATALOG,hasUpgrade,affordableTiers,offerForTier,purchaseUpgrade,openUpgradeShop,closeUpgradeShop,updateUpgradeEffects,updateHelper,beginRound,pickRoundTrack,roundMusicVolume,roundTracks,MUSIC_LEVEL,MUSIC_FADE,guideUrgency,guideColor,stalliPerson,screenGuide,stockGuideTarget,stockGuideMarker,visitorGuideTargets,guideIsOffscreen,edgeGuide,drawGuides,stalliSchedule,stalliDue,stalliNoticeActive,drinkPose,cargoVisible,visitorPatience,waitRemaining,makeTT,BEER_RESTORE,spawnStalli,updateStalli,stalliDeparture,stalliPark,drunkActive,updateRauschView,RAUSCH_SECONDS,posePath,carHit,stalliTT,audioStart,playYardEffect,syncCarAudio,quietYard,yardBuffers,yardClips,finishRound,roundPayload,resultPoints,frame,ROUND_SECONDS,player,game,materials,bins,walks,solid,resetGame:(waitForTouch=false)=>resetGame(waitForTouch),act,context,getTarget,floorY,canStand,movePlayer,updateVisitors,updatePlayer,render,visitorPoint,spawnVisitor,beginDeparture,camera,staticCount,joystick,keys,releaseSteering,project,depotYard,taskSequence,makeVisitorCargo,setVisitorCargo,cargoLabel,feeDue,MIXED_LOAD_CHANCE,pedestrianPath,walkLine,startYellowVisitor,updateYellowVisitor,yellowRequests,rewardTypes,rewardSpot,leaveRewards,updateRewards,finish,FAST_SERVICE,BONUS_LIFETIME,WAIT_LIMIT,SELF_PENALTY,WRONG_PENALTY,FEE_POINTS,CLEAN_POINTS,beginSelfUnload,updateSelfVisitor,startThrow,throwObject,completeThrow,updateWorkAnimations,spillGreens,arminCar,stock:{x:stockX,z:stockZ},bayZ,paperBay,waveSettings,updateTraffic,trafficGap,energyFactor,loseEnergy,restoreEnergy,ENERGY_COST,DRINK_RESTORE,curse,getCamera:()=>({eye:[...cameraEye],aim:[...cameraAim],yaw:cameraYaw})};
 </script>
 </body></html>
