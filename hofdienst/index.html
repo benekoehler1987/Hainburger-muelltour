@@ -91,7 +91,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
 #upgradeModal{position:absolute;inset:0;z-index:20;background:#06130be8;display:grid;place-items:center;align-items:safe center;overflow:auto;padding:12px;touch-action:pan-y}
 #upgradeModal[hidden]{display:none}
 .upPanel{width:min(710px,100%);background:linear-gradient(145deg,#193a2b,#0d241a);border:1px solid #e3c66a65;border-radius:20px;padding:clamp(12px,3vw,24px);text-align:center;box-shadow:0 12px 50px #000b}
-.upHudLabel{font-size:.82em}.upPanel h2{color:#e8c86d;font-size:clamp(20px,5vw,32px);line-height:1.04;margin:5px 0}.upPanel p{color:#d7e3d1;margin:7px 0;font-size:13px}
+.upHudLabel{font-size:.82em}#upPurchased{color:#dafa30;font-size:13px;font-weight:850;margin:4px 0}#upPurchased[hidden]{display:none}.upPanel h2{color:#e8c86d;font-size:clamp(20px,5vw,32px);line-height:1.04;margin:5px 0}.upPanel p{color:#d7e3d1;margin:7px 0;font-size:13px}
 .upTiers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}.upTiers button{border:1px solid #98ad8d60;border-radius:8px;padding:8px 8px;background:#284b39;font-weight:800;font-size:12px}.upTiers button[aria-pressed=true]{background:#e5c76d;color:#18291a}.upTiers button:disabled{opacity:.32}
 .upChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
 .upCard{--rim:#87b99b;min-width:0;position:relative;background:linear-gradient(180deg,#244837,#10281c);border:1px solid var(--rim);border-radius:13px;padding:6px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;align-items:start;min-height:164px;color:#f4f7ed;box-shadow:0 4px 12px #0005;text-align:center;overflow:hidden}
@@ -122,7 +122,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
   <div id="hint" role="status"></div>
   <div id="controls"><div class="rightCtl"><div id="carry">Hände frei</div><button id="action" class="idle">AKTION</button></div></div>
  </div>
- <div id="upgradeModal" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle"><section class="upPanel"><h2 id="upTitle">UPGRADE FREIGESCHALTET!</h2><p id="upBalance"></p><div class="upTiers" id="upTiers"></div><div class="upChoices" id="upChoices"></div><p class="upOwned" id="upOwned"></p><button class="upSkip" id="upSkip" type="button">GELD SPAREN &amp; WEITERSPIELEN</button></section></div>
+ <div id="upgradeModal" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle"><section class="upPanel"><h2 id="upTitle">UPGRADE FREIGESCHALTET!</h2><p id="upBalance"></p><p id="upPurchased" hidden role="status"></p><div class="upTiers" id="upTiers"></div><div class="upChoices" id="upChoices"></div><p class="upOwned" id="upOwned"></p><button class="upSkip" id="upSkip" type="button">GELD SPAREN &amp; WEITERSPIELEN</button></section></div>
  <div id="modal" class="intro-menu">
   <header class="hof-intro-header"><div class="brand">HAINBURGER <i>HOFDIENST</i></div><button id="hofPlayer" type="button"></button></header>
   <div class="panel" id="panel"><div class="hof-opening-art">
@@ -132,10 +132,10 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 115</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 116</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
-  <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
+  <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
   <div class="guide"><b>↟</b><span>Daumen irgendwo auf das Spielbild legen und in die gewünschte Richtung ziehen. Eddie läuft direkt dorthin.</span><b>+</b><span>Am Kofferraum jede Bütte, jeden Sack und jedes Stück einzeln aufnehmen und zum richtigen Container bringen. Manche Autos haben verschiedene Wertstoffe geladen.</span><b>↗</b><span>Grünschnitt: über die Metalltreppe auf das Podest gehen. Besucher für gelbe Säcke folgen Eddie zum Hallentor.</span><b>€</b><span>Zwei Bauschuttbütten sind frei. Ab drei Bütten nach dem Entladen am Auto einmalig 3 € kassieren. Schnelle Hilfe bringt Trinkgeld oder ein Getränk. Besucher warten mindestens 15 Sekunden. Bei mehreren gleichzeitig wartenden Autos ist die Wartezeit etwas länger. Richtungspfeile zeigen zum Vorrat an gelben Säcken (immer gelb) und zu wartenden Besuchern außerhalb der Ansicht (von Grün über Gelb zu Rot). Bei der Arbeit sinkt die Energie. Bier gibt 15 % und 25 Punkte. Wenn Stalli hupt, geh zur Halle: Der Schnaps füllt die Energie vollständig auf, Eddie schwankt danach 15 Sekunden.</span></div>
    <button id="hofHelpClose" class="secondary" type="button">Schließen</button>
  </dialog>
@@ -1428,9 +1428,9 @@ function offerForTier(cost,random=Math.random){
  while(previous.length<3&&pool.length){previous.push(pool.splice(Math.min(pool.length-1,Math.floor(random()*pool.length)),1)[0].id)}
  game.upgradeOffers[cost]=previous;return previous.map(id=>UPGRADE_CATALOG.find(u=>u.id===id));
 }
-function drawUpgradeShop(){
+function drawUpgradeShop(purchasedName=''){
  const cost=game.upgradeTier;
- $('upBalance').textContent='🪙 '+game.coins+' Münzen verfügbar';
+ $('upBalance').textContent='🪙 '+game.coins+' Münzen verfügbar';$('upPurchased').hidden=!purchasedName;$('upPurchased').textContent=purchasedName?'✓ '+purchasedName+' aktiviert – weitere Upgrades möglich':'';
  const tiers=affordableTiers();$('upTiers').replaceChildren();for(const n of tiers){
   const b=document.createElement('button');b.type='button';b.textContent=tierNames[n]+' · '+n;b.title=tierNames[n]+' · '+n+' Münzen';
   b.disabled=false;b.setAttribute('aria-pressed',String(n===cost));b.onclick=()=>{game.upgradeTier=n;drawUpgradeShop()};$('upTiers').append(b)
@@ -1439,9 +1439,17 @@ function drawUpgradeShop(){
   const b=document.createElement('button');b.type='button';b.className='upCard';b.dataset.tier=String(u.cost);
   const a=u.artIndex%12,atlas=Math.floor(u.artIndex/12),x=(a%4)*100/3,y=Math.floor(a/4)*50;
   b.innerHTML='<span class="uArt" aria-hidden="true"><span class="uIcon">'+u.icon+'</span><span class="uImage" data-atlas="'+atlas+'" style="--ax:'+x+'%;--ay:'+y+'%"></span></span><strong>'+u.name+'</strong><small>'+u.desc+'</small><b>🪙 '+u.cost+' Münzen</b>';
-  b.onclick=()=>{if(purchaseUpgrade(u.id))closeUpgradeShop()};$('upChoices').append(b)
+  b.onclick=()=>buyUpgradeAndContinue(u.id);$('upChoices').append(b)
  }
  $('upOwned').textContent=game.upgrades.length?'Aktiv: '+game.upgrades.map(id=>UPGRADE_CATALOG.find(u=>u.id===id).name).join(' · '):'';
+}
+function buyUpgradeAndContinue(id){
+ const u=UPGRADE_CATALOG.find(x=>x.id===id);if(!u||!purchaseUpgrade(id))return false;
+ const tiers=affordableTiers();if(!tiers.length){closeUpgradeShop();return true}
+ // Keep the remaining offers on the same tier if affordable; otherwise
+ // switch to the highest remaining tier. Each purchase is charged once.
+ if(!tiers.includes(game.upgradeTier))game.upgradeTier=tiers[tiers.length-1];
+ drawUpgradeShop(u.name);renderHUD();return true
 }
 function openUpgradeShop(){
  const tiers=affordableTiers();if(!tiers.length||!game.running||game.paused||game.tutorial||game.upgradeOpen||game.clock>=ROUND_SECONDS)return false;
@@ -1460,7 +1468,7 @@ function maybeOfferUpgrade(){
 function purchaseUpgrade(id){
  const u=UPGRADE_CATALOG.find(x=>x.id===id);
  if(!game.upgradeOpen||!u||!availableUpgrades(u.cost).some(a=>a.id===id)||game.coins<u.cost||!(game.upgradeOffers[u.cost]||[]).includes(id))return false;
- const previousLevel=workLevel();game.coins-=u.cost;game.upgrades.push(id);game.upgradeOffers[u.cost]=[];game.upgradeSeen=0;game.upgradeNextOfferAt=Math.min(game.coins+5,UPGRADE_TIERS.find(n=>n>game.coins&&availableUpgrades(n).length)??Infinity);
+ const previousLevel=workLevel();game.coins-=u.cost;game.upgrades.push(id);game.upgradeOffers[u.cost]=(game.upgradeOffers[u.cost]||[]).filter(offered=>offered!==id);game.upgradeSeen=0;game.upgradeNextOfferAt=Math.min(game.coins+5,UPGRADE_TIERS.find(n=>n>game.coins&&availableUpgrades(n).length)??Infinity);
  if(id==='patience'||id==='stress'){for(let v of game.visitors){if(Number.isFinite(v.waitLimit)){if(id==='patience')v.waitLimit+=hasUpgrade('stress')?15:10;else v.waitLimit*=1.5}}}
  if(id==='freeze')game.freezeUntil=game.clock+20;
  if(id==='helper'||id==='crew'){const until=id==='crew'?ROUND_SECONDS:game.clock+30;if(game.helper){game.helper.until=Math.max(game.helper.until,until)}else game.helper={x:startX,z:startZ,y:floorY(startX,startZ),yaw:Math.PI/2,walk:0,anim:0,carry:null,v:null,until,path:[],replan:0};}
