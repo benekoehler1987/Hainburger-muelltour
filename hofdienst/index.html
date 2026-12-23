@@ -121,7 +121,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 109</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 110</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen: ab 5, 10 oder 20 Münzen stehen drei zufällige Verbesserungen zur Wahl. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -142,10 +142,33 @@ function rememberHofName(n){hofName=n;try{sessionStorage.setItem('hainburg-playe
 $('hofNameForm').addEventListener('submit',e=>{e.preventDefault();const n=$('hofNameInput').value.trim().slice(0,24);if(!n)return;rememberHofName(n);$('hofNameDialog').close()});
 $('hofNameDialog').addEventListener('cancel',e=>{if(!hofName)e.preventDefault()});
 const hofEmbedded=!!(window.parent&&window.parent!==window&&new URLSearchParams(location.search).has('embedded'));
-function notifyParent(type){if(!hofEmbedded)return;
- if(type==='hof-start')try{window.parent.stopHofMenuMusic?.(window)}catch(_){}
- window.parent.postMessage({type},location.origin)
+let menuMusicCleared=!hofEmbedded;
+function silenceParentMenu(){
+ if(!hofEmbedded)return true;
+ try{
+  const owner=window.parent;
+  // Also work with a cached older parent: stop and detach its real audio
+  // source directly, including any pending autoplay/loop.
+  const media=owner.document.getElementById('openingMusic');
+  if(media){
+   if(!menuMusicCleared||media.hasAttribute('src')||!media.paused)owner.stopHofMenuMusic?.(window);
+   media.autoplay=false;media.loop=false;media.muted=true;media.pause();
+   if(media.hasAttribute('src')){media.removeAttribute('src');media.load()}
+   menuMusicCleared=media.paused&&!media.hasAttribute('src');
+  }else menuMusicCleared=true;
+ }catch(_){}
+ return menuMusicCleared
 }
+function notifyParent(type){
+ if(type==='hof-start'){
+  silenceParentMenu();
+  try{localStorage.setItem('hainburg-round-audio-lock',String(Date.now())+':'+Math.random())}catch(_){}
+ }
+ if(hofEmbedded)window.parent.postMessage({type},location.origin)
+}
+window.addEventListener('message',e=>{
+ if(hofEmbedded&&e.source===window.parent&&e.origin===location.origin&&e.data?.type==='hof-menu-stopped'){menuMusicCleared=true;if(typeof resumeRoundMusic==='function')resumeRoundMusic()}
+});
 function goSelection(){if(hofEmbedded)notifyParent('hof-back');else location.href='../?zurueck=1'}
 function bindStart(){if(hofName)rememberHofName(hofName);else $('hofPlayer').textContent='Spielername eingeben';$('hofPlayer').onclick=showHofName;$('start').onclick=()=>{if(!hofName){showHofName();return}lastHofResult=null;notifyParent('hof-start');resetGame()};$('hofRanks').onclick=openHofRanks;$('hofBack').onclick=goSelection;$('hofHelp').onclick=()=>{if(!$('hofHelpDialog').open)$('hofHelpDialog').showModal()};$('hofHelpClose').onclick=()=>$('hofHelpDialog').close()}
 const hofRankUrl='https://cszwdpzqxrocmshqwbhh.supabase.co/rest/v1/hofdienst_leaderboard',hofKey='sb_publishable_5hH-74Dkj59ySF1TjNoEgw_ZrZffTRA';
@@ -1482,7 +1505,7 @@ let audioOn=true,ac=null;
 // across rounds. Only the current file is fetched, not the entire playlist.
 const roundTracks=['woodkid','satisfaction','my-life-be-like','du','ballermann','stronger-narcotic'].map(p=>'music/'+p+'.m4a');
 const MUSIC_LEVEL=.18,MUSIC_FADE=15,YARD_LEVEL=1.0;
-let musicBag=[],lastTrack=-1,roundMusic=null,musicGain=null,musicActive=false,musicLastTick=-Infinity;
+let musicBag=[],lastTrack=-1,roundMusic=null,musicGain=null,musicActive=false,musicLastTick=-Infinity,musicLastAttempt=-Infinity;
 function pickRoundTrack(random=Math.random){
  if(!musicBag.length){
   musicBag=roundTracks.map((_,i)=>i);
@@ -1514,17 +1537,20 @@ function ensureRoundMusic(){
 }
 function resumeRoundMusic(){
  if(!musicActive||!audioOn||!game.running||game.paused||game.tutorial||document.hidden||!roundMusic)return;
+ if(!silenceParentMenu())return;
  setRoundMusicVolume();try{const promise=roundMusic.play();promise?.catch(()=>{})}catch(_){}
 }
 function pauseRoundMusic(){roundMusic?.pause()}
 function stopRoundMusic(){musicActive=false;pauseRoundMusic();if(roundMusic){try{roundMusic.currentTime=0}catch(_){}if(musicGain)musicGain.gain.value=0;else roundMusic.volume=0}}
 function startRoundMusic(){
- if(!ensureRoundMusic())return;musicActive=true;musicLastTick=-Infinity;roundMusic.src=pickRoundTrack();setRoundMusicVolume();resumeRoundMusic();
+ if(!ensureRoundMusic())return;musicActive=true;musicLastTick=-Infinity;musicLastAttempt=-Infinity;roundMusic.src=pickRoundTrack();setRoundMusicVolume();resumeRoundMusic();
 }
 function syncRoundMusic(now){
  if(!musicActive||!roundMusic)return;
  if(game.paused||game.tutorial||!game.running||!audioOn||document.hidden){if(!roundMusic.paused)pauseRoundMusic();return}
- if(now-musicLastTick<120)return;musicLastTick=now;setRoundMusicVolume()
+ if(now-musicLastTick<120)return;musicLastTick=now;
+ if(!silenceParentMenu()){pauseRoundMusic();return}
+ if(roundMusic.paused){if(now-musicLastAttempt>=1000){musicLastAttempt=now;resumeRoundMusic()}}else setRoundMusicVolume()
 }
 function beginRound(){
  if(!game.running||game.paused||!game.tutorial)return false;
@@ -1631,6 +1657,7 @@ touchSurface.addEventListener('pointermove',e=>{if(e.pointerId===joystick.id){e.
 for(let n of ['pointerup','pointercancel','lostpointercapture'])touchSurface.addEventListener(n,e=>{if(e.pointerId===joystick.id)releaseSteering()});
 window.addEventListener('resize',resetInput);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resetInput();pauseRoundMusic();quietYard(true)}else resumeRoundMusic()});
+window.addEventListener('pagehide',()=>{stopRoundMusic();quietYard(true)});
 window.addEventListener('keydown',e=>{if(e.target?.matches?.('input,textarea,button')||$('hofNameDialog').open||$('hofRankDialog').open)return;const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright',' ','e','escape'].includes(k)){e.preventDefault();if(!e.repeat&&(k===' '||k==='e')){act();return}if(!e.repeat&&k==='escape'){pauseGame();return}beginRound();keys.add(k)}});
 window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',resetInput);
 $('action').addEventListener('pointerdown',e=>{e.preventDefault();act()});
