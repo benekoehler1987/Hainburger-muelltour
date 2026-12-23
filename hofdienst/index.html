@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 117</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 118</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1372,7 +1372,7 @@ function person(m,x,y,z,yaw,walk=0,phase=0,carry=null,eddie=true,pose=0,sweep=0,
  })
 }
 const player={x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null};
-const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
+const game={running:false,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,taskBag:[],lastTask:null,lastCarColor:null,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0};
 
 const UPGRADE_CATALOG=[
  ['turbo',5,'👟','Turbo-Eddie','15 % schneller laufen'],
@@ -1551,7 +1551,7 @@ function patienceBoost(n){return (n+(hasUpgrade('patience')?10:0))*(hasUpgrade('
 function waitRemaining(v){return Math.max(0,(v.waitLimit??WAIT_LIMIT)-(game.clock-v.waitSince))}
 
 const joystick={id:null,x:0,y:0,originX:0,originY:0,radius:48};const keys=new Set();
-function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});$('upgradeModal').hidden=true;Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
+function resetGame(waitForTouch=true){stopRoundMusic();quietYard(true);Object.assign(player,{x:startX,z:startZ,y:0,yaw:Math.PI/2,walk:0,anim:0,carry:null,carryQueue:[],carId:null});Object.assign(game,{running:true,paused:false,clock:0,done:0,points:0,tips:0,fees:0,beers:0,drinks:0,energy:100,lastCurse:null,traffic:'normal',waveUntil:40,lastDispatch:'out',arrivalStreak:0,coins:0,extraTips:0,heroBonus:0,upgrades:[],upgradeOffers:{},upgradeSeen:0,upgradeUnlockSeen:-1,upgradeNextOfferAt:3,upgradeOpen:false,upgradeTier:3,freezeUntil:0,helper:null,pickupUntil:0,lastSpawn:-10,missed:0,wrongBins:0,swept:0,spills:[],spillSerial:0,throws:[],clean:null,rewards:[],rewardSerial:0,nextSpawn:.6,serial:0,taskBag:[],lastTask:null,lastCarColor:null,visitors:[],message:'',messageUntil:0,flashUntil:0,flashAmount:0,stalli:null,nextStalli:Infinity,stalliCount:0,stalliTotal:1,stalliSecond:Infinity,schnappsDrink:null,drunkUntil:0,drunkStarted:0});$('upgradeModal').hidden=true;Object.assign(game,stalliSchedule());game.waveUntil=28+Math.random()*19;game.taskBag=shuffleVisitorTasks(Math.random,null,true);game.nextSpawn=.5+Math.random()*.55;updateRauschView();cameraYaw=VIEW_YAW;resetInput();game.tutorial=true;$('moveTutorial').classList.add('visible');$('modal').classList.remove('intro-menu');$('modal').classList.add('hidden');$('pause').textContent='Pause';$('hint').classList.remove('show');renderHUD();audioStart();if(!waitForTouch)beginRound()}
 function releaseSteering(){
  const id=joystick.id;joystick.id=null;joystick.x=joystick.y=0;
  if(id!==null&&$('game').hasPointerCapture?.(id))$('game').releasePointerCapture(id);
@@ -1775,6 +1775,22 @@ function updatePlayer(dt){
 // open the hatch and wait for the corresponding disposal or yellow-sack task.
 const taskSequence=['green','rubble','metal','paper','yellow','electro','green','metal','yellow','rubble','paper','electro'];
 const disposalKinds=['green','rubble','metal','paper','electro'];
+// A fresh balanced shuffle every round and after every six visitor types.
+// No fixed sequence; every material still appears regularly for fair runs.
+function shuffleVisitorTasks(random=Math.random,last=null,first=false){
+ const bag=[...new Set(taskSequence)];
+ for(let i=bag.length-1;i>0;i--){const j=Math.min(i,Math.floor(random()*(i+1)));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ const allowed=k=>k!==last&&(!first||k!=='yellow');
+ if(!allowed(bag[0])){const j=bag.findIndex(allowed);if(j>0)[bag[0],bag[j]]=[bag[j],bag[0]]}
+ return bag
+}
+function peekVisitorTask(random=Math.random){
+ if(!game.taskBag?.length)game.taskBag=shuffleVisitorTasks(random,game.lastTask,game.serial===0);
+ if(game.taskBag[0]===game.lastTask&&game.taskBag.length>1){
+  const j=game.taskBag.findIndex(k=>k!==game.lastTask);if(j>0)[game.taskBag[0],game.taskBag[j]]=[game.taskBag[j],game.taskBag[0]]
+ }
+ return game.taskBag[0]
+}
 const MIXED_LOAD_CHANCE=.24;
 function makeVisitorCargo(primary,random=Math.random,singleLoad=false){
  if(primary==='yellow')return [];
@@ -1869,8 +1885,9 @@ function updateTraffic(random=Math.random){
 }
 function spawnVisitor(random=Math.random){
  const used=new Set(game.visitors.filter(v=>v.state!=='gone'&&(v.state!=='leaving'||v.seg===0&&v.x>v.parkX-5.1)).map(v=>v.slot)),id=game.serial+1,level=workLevel();
- let kind=taskSequence[(id-1)%taskSequence.length];
- let slot=bayZ.map((_,i)=>i).find(i=>!used.has(i)),x=9.6,z=bayZ[slot];
+ let kind=peekVisitorTask(random);
+ const free=bayZ.map((_,i)=>i).filter(i=>!used.has(i));
+ let slot=free[level>=1&&free.length>1?Math.min(1,Math.floor(random()*2)):0],x=9.6,z=bayZ[slot];
  // Sixth car can use the dedicated paper-press bay, but only with paper.
  const overflow=slot===undefined&&level>=2&&!used.has(paperBay.slot);
  if(overflow)kind='paper';
@@ -1879,8 +1896,9 @@ function spawnVisitor(random=Math.random){
  const onlyPaper=cargo.length>0&&cargo.every(k=>k==='paper');
  if(onlyPaper&&!used.has(paperBay.slot)){({slot,x,z}=paperBay)}
  if(slot===undefined)return false;
- game.serial=id;
- const v={id,slot,parkX:x,parkZ:z,kind,feePaid:false,x:IN_LANE,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col:carColors[(id-1)%carColors.length],path:[
+ if(!overflow)game.taskBag.shift();game.lastTask=kind;game.serial=id;
+ const colors=carColors.filter(c=>c!==game.lastCarColor),col=colors[Math.min(colors.length-1,Math.floor(random()*colors.length))];game.lastCarColor=col;
+ const v={id,slot,parkX:x,parkZ:z,kind,feePaid:false,x:IN_LANE,z:4.7,yaw:0,state:'enter',hatch:0,load:true,seg:0,t:0,col,path:[
  pathLine([IN_LANE,4.7],[IN_LANE,ENTRY_HOLD],8.0),
  pathLine([IN_LANE,ENTRY_HOLD],[IN_LANE,z-5],8.5),
  pathCurve([IN_LANE,z-5],[IN_LANE,z-1],[2.0,z],[0,z],1.55),
