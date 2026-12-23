@@ -88,14 +88,25 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
 /* Round upgrades */
 #upgradeActive{margin-bottom:4px;color:#ffe28a;font-size:12px;font-weight:800}#upgradeActive[hidden]{display:none}
 #upgradeBtn{color:#ffe28a;border-color:#e6c46c8a;white-space:nowrap}#upgradeBtn:disabled{opacity:.55;cursor:default}
-#upgradeModal{position:absolute;inset:0;z-index:20;background:#06130be8;display:grid;place-items:center;overflow:auto;padding:12px;touch-action:pan-y}
+#upgradeModal{position:absolute;inset:0;z-index:20;background:#06130be8;display:grid;place-items:center;align-items:safe center;overflow:auto;padding:12px;touch-action:pan-y}
 #upgradeModal[hidden]{display:none}
 .upPanel{width:min(710px,100%);background:linear-gradient(145deg,#193a2b,#0d241a);border:1px solid #e3c66a65;border-radius:20px;padding:clamp(12px,3vw,24px);text-align:center;box-shadow:0 12px 50px #000b}
 .upHudLabel{font-size:.82em}.upPanel h2{color:#e8c86d;font-size:clamp(20px,5vw,32px);line-height:1.04;margin:5px 0}.upPanel p{color:#d7e3d1;margin:7px 0;font-size:13px}
 .upTiers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}.upTiers button{border:1px solid #98ad8d60;border-radius:8px;padding:8px 8px;background:#284b39;font-weight:800;font-size:12px}.upTiers button[aria-pressed=true]{background:#e5c76d;color:#18291a}.upTiers button:disabled{opacity:.32}
-.upChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.upCard{min-width:0;background:#203e30;border:1px solid #adca8955;border-radius:12px;padding:10px 6px;display:grid;gap:6px;align-content:center;min-height:132px;color:#f4f7ed}.upCard:hover,.upCard:focus-visible{border-color:#f0d47a}.upCard .uIcon{font-size:clamp(23px,6vw,36px)}.upCard strong{font-size:clamp(12px,3vw,16px);overflow-wrap:anywhere}.upCard small{font-size:clamp(10px,2.4vw,13px);line-height:1.25;color:#d9e7d3}.upCard b{font-size:13px;color:#ffe27c}.upSkip{display:block;width:100%;min-height:54px;background:#dafa30;color:#14251b;border:2px solid #f1ff9d;border-radius:12px;font-size:clamp(17px,4.2vw,22px);font-weight:950;margin:12px 0 0;padding:10px 12px;box-shadow:0 3px 12px #0005}.upSkip:active{background:#b9db23}.upSkip:focus-visible{outline:3px solid white;outline-offset:2px}.upOwned{font-size:11px;color:#c3d6ba;max-height:42px;overflow:auto}
-@media(max-height:500px) and (orientation:landscape){.upPanel{padding:10px 16px}.upCard{min-height:95px;gap:3px;padding:6px}.upPanel h2{font-size:23px}.upPanel p{margin:4px 0}.upTiers{margin:6px 0}.upSkip{margin:5px 0 0;min-height:48px;font-size:17px;padding:7px 10px}}
+.upChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.upCard{--rim:#87b99b;min-width:0;position:relative;background:linear-gradient(180deg,#244837,#10281c);border:1px solid var(--rim);border-radius:13px;padding:6px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;align-items:start;min-height:164px;color:#f4f7ed;box-shadow:0 4px 12px #0005;text-align:center;overflow:hidden}
+.upCard[data-tier="5"]{--rim:#7eb0a2}.upCard[data-tier="10"]{--rim:#91b5f0}.upCard[data-tier="20"]{--rim:#d2a4f5}.upCard[data-tier="30"]{--rim:#f0cb69;background:linear-gradient(180deg,#544324,#282818);box-shadow:0 0 15px #e6c46c35}
+.upCard:hover,.upCard:focus-visible{border-color:#fff1b7;outline:2px solid #ffe27c;outline-offset:-2px}.upCard:active{transform:scale(.98)}
+.uArt{position:relative;display:grid;place-items:center;justify-self:center;width:100%;max-width:180px;aspect-ratio:1;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4b724c,#11261d 72%);box-shadow:inset 0 0 0 1px #ffffff18}
+.upCard .uIcon{font-size:clamp(28px,8vw,48px);line-height:1}
+.uImage{position:absolute;inset:0;background-image:var(--art,none);background-size:400% 300%;background-position:var(--ax) var(--ay);background-repeat:no-repeat}
+.upCard strong{font-size:clamp(12px,3.2vw,17px);font-weight:900;line-height:1.13;overflow-wrap:anywhere;align-self:start}
+.upCard small{display:block;font-size:clamp(11px,2.8vw,14px);line-height:1.28;color:#e3eedb;overflow-wrap:anywhere;align-self:start}
+.upCard b{display:block;align-self:end;font-size:14px;color:#ffdf72;background:#0b2117;border-radius:7px;padding:6px 3px;white-space:nowrap;line-height:1.25}
+@media(max-width:370px){.upChoices{gap:5px}.upCard{padding:4px;gap:4px}.upCard strong{font-size:11.5px}.upCard small{font-size:10.5px}.upCard b{font-size:12px}}.upSkip{display:block;width:100%;min-height:54px;background:#dafa30;color:#14251b;border:2px solid #f1ff9d;border-radius:12px;font-size:clamp(17px,4.2vw,22px);font-weight:950;margin:12px 0 0;padding:10px 12px;box-shadow:0 3px 12px #0005}.upSkip:active{background:#b9db23}.upSkip:focus-visible{outline:3px solid white;outline-offset:2px}.upOwned{font-size:11px;color:#c3d6ba;max-height:42px;overflow:auto}
+@media(max-height:500px) and (orientation:landscape){.upPanel{padding:10px 16px}.upCard{min-height:130px;gap:4px;padding:5px}.uArt{max-width:min(100%,84px)}.upCard strong{font-size:13px}.upCard small{font-size:11px;line-height:1.2}.upCard b{font-size:12px;padding:4px}.upPanel h2{font-size:23px}.upPanel p{margin:4px 0}.upTiers{margin:6px 0}.upSkip{margin:5px 0 0;min-height:48px;font-size:17px;padding:7px 10px}}
 </style>
+<link rel="stylesheet" href="upgrade-art.css?v=114">
 </head>
 <body>
 <div id="game">
@@ -121,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 113</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 114</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1397,7 +1408,7 @@ const UPGRADE_CATALOG=[
  ['crew',30,'👷','Stammkollege','Verstärkung bis zum Feierabend'],
  ['coinRadar',30,'🧲','Super-Münzmagnet','Münzen aus bis zu 6 m einsammeln'],
  ['bulk',30,'🛒','Mega-Träger','Fünf Gegenstände tragen, 20 % schneller mit Ladung']
-].map(([id,cost,icon,name,desc])=>({id,cost,icon,name,desc,unlockAt:['instant','stack'].includes(id)?180:({3:0,5:30,10:60,20:120,30:240})[cost]}));
+].map(([id,cost,icon,name,desc],artIndex)=>({id,cost,icon,name,desc,artIndex,unlockAt:['instant','stack'].includes(id)?180:({3:0,5:30,10:60,20:120,30:240})[cost]}));
 function hasUpgrade(id){return game.upgrades.includes(id)}
 function awardPoints(n){const bonus=hasUpgrade('hero')&&n>0?Math.floor(n/5):0;game.heroBonus+=bonus;game.points+=n+bonus;return n+bonus}
 const UPGRADE_TIERS=[3,5,10,20,30];
@@ -1428,7 +1439,9 @@ function drawUpgradeShop(){
   b.disabled=!affordableTiers().includes(n);b.setAttribute('aria-pressed',String(n===cost));b.onclick=()=>{game.upgradeTier=n;drawUpgradeShop()};$('upTiers').append(b)
  }
  $('upChoices').replaceChildren();for(const u of offerForTier(cost)){
-  const b=document.createElement('button');b.type='button';b.className='upCard';b.innerHTML='<span class="uIcon">'+u.icon+'</span><strong>'+u.name+'</strong><small>'+u.desc+'</small><b>🪙 '+u.cost+'</b>';
+  const b=document.createElement('button');b.type='button';b.className='upCard';b.dataset.tier=String(u.cost);
+  const a=u.artIndex%12,atlas=Math.floor(u.artIndex/12),x=(a%4)*100/3,y=Math.floor(a/4)*50;
+  b.innerHTML='<span class="uArt" aria-hidden="true"><span class="uIcon">'+u.icon+'</span><span class="uImage" data-atlas="'+atlas+'" style="--ax:'+x+'%;--ay:'+y+'%"></span></span><strong>'+u.name+'</strong><small>'+u.desc+'</small><b>🪙 '+u.cost+' Münzen</b>';
   b.onclick=()=>{if(purchaseUpgrade(u.id))closeUpgradeShop()};$('upChoices').append(b)
  }
  $('upOwned').textContent=game.upgrades.length?'Aktiv: '+game.upgrades.map(id=>UPGRADE_CATALOG.find(u=>u.id===id).name).join(' · '):'';
