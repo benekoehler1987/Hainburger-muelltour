@@ -92,7 +92,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
 #upgradeModal[hidden]{display:none}
 .upPanel{width:min(710px,100%);background:linear-gradient(145deg,#193a2b,#0d241a);border:1px solid #e3c66a65;border-radius:20px;padding:clamp(12px,3vw,24px);text-align:center;box-shadow:0 12px 50px #000b}
 .upHudLabel{font-size:.82em}#upPurchased{color:#dafa30;font-size:13px;font-weight:850;margin:4px 0}#upPurchased[hidden]{display:none}.upPanel h2{color:#e8c86d;font-size:clamp(20px,5vw,32px);line-height:1.04;margin:5px 0}.upPanel p{color:#d7e3d1;margin:7px 0;font-size:13px}
-.upTiers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}.upTiers button{border:1px solid #98ad8d60;border-radius:8px;padding:8px 8px;background:#284b39;font-weight:800;font-size:12px}.upTiers button[aria-pressed=true]{background:#e5c76d;color:#18291a}.upTiers button:disabled{opacity:.32}
+.upTiers{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}.upTiers button{border:1px solid #98ad8d60;border-radius:8px;padding:8px 8px;background:#284b39;font-weight:800;font-size:12px}.upTiers button[aria-pressed=true]{background:#e5c76d;color:#18291a}.upTiers button:disabled{opacity:.55}.upTiers button[data-state="locked"]{background:#263b32;color:#b9c9b8;border-color:#78908077}.upTiers button[data-state="locked"][aria-pressed=true]{background:#354a39;color:#fff4c2;border-color:#e5c76d}.upTiers button[data-state="complete"]{color:#c0d0bb;background:#203529;border-style:dashed}#upPreviewStatus{color:#f3d992;font-weight:750;font-size:12px;margin:6px 0}#upPreviewStatus[hidden]{display:none}.upChoices[data-preview="true"]{max-height:min(46vh,350px);overflow:auto;align-items:start;padding:2px}.upCard.lockedPreview{border-style:dashed;cursor:default;filter:saturate(.8)}.upCard.lockedPreview:hover{outline:none;transform:none}.upCard.lockedPreview b{color:#e4d6aa}
 .upChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
 .upCard{--rim:#87b99b;min-width:0;position:relative;background:linear-gradient(180deg,#244837,#10281c);border:1px solid var(--rim);border-radius:13px;padding:6px;display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;align-items:start;min-height:164px;color:#f4f7ed;box-shadow:0 4px 12px #0005;text-align:center;overflow:hidden}
 .upCard[data-tier="5"]{--rim:#7eb0a2}.upCard[data-tier="10"]{--rim:#91b5f0}.upCard[data-tier="20"]{--rim:#d2a4f5}.upCard[data-tier="30"]{--rim:#f0cb69;background:linear-gradient(180deg,#544324,#282818);box-shadow:0 0 15px #e6c46c35}
@@ -122,7 +122,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
   <div id="hint" role="status"></div>
   <div id="controls"><div class="rightCtl"><div id="carry">Hände frei</div><button id="action" class="idle">AKTION</button></div></div>
  </div>
- <div id="upgradeModal" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle"><section class="upPanel"><h2 id="upTitle">UPGRADE FREIGESCHALTET!</h2><p id="upBalance"></p><p id="upPurchased" hidden role="status"></p><div class="upTiers" id="upTiers"></div><div class="upChoices" id="upChoices"></div><p class="upOwned" id="upOwned"></p><button class="upSkip" id="upSkip" type="button">GELD SPAREN &amp; WEITERSPIELEN</button></section></div>
+ <div id="upgradeModal" hidden role="dialog" aria-modal="true" aria-labelledby="upTitle"><section class="upPanel"><h2 id="upTitle">UPGRADE FREIGESCHALTET!</h2><p id="upBalance"></p><p id="upPurchased" hidden role="status"></p><div class="upTiers" id="upTiers"></div><p id="upPreviewStatus" hidden></p><div class="upChoices" id="upChoices"></div><p class="upOwned" id="upOwned"></p><button class="upSkip" id="upSkip" type="button">GELD SPAREN &amp; WEITERSPIELEN</button></section></div>
  <div id="modal" class="intro-menu">
   <header class="hof-intro-header"><div class="brand">HAINBURGER <i>HOFDIENST</i></div><button id="hofPlayer" type="button"></button></header>
   <div class="panel" id="panel"><div class="hof-opening-art">
@@ -132,7 +132,7 @@ button{font:inherit;border:0;color:inherit;cursor:pointer}
    <div class="hof-art-fallback"><h1>HAINBURGER <em>HOFDIENST</em></h1><p>5 Minuten pro Runde</p></div>
    <div class="hof-begin-wrap"><button class="begin" id="start">DIENST BEGINNEN</button></div>
   </div></div>
-  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 116</span></footer>
+  <footer class="hof-intro-footer"><button id="hofHelp" type="button">Anleitung</button><span>5 Minuten · Version 117</span></footer>
  </div>
  <dialog id="hofHelpDialog" class="hofDialog"><h2>So funktioniert der Hofdienst</h2>
   <p>Du hast fünf Minuten Zeit. Hilf den Besuchern, sammle Trinkgeld und Getränke und bringe alle Wertstoffe an den richtigen Platz. Jeder erledigte Auftrag bringt Upgrade-Münzen. Verbesserungen kosten 3, 5, 10, 20 oder 30 Münzen und werden nach und nach im Spiel freigeschaltet. Die stärksten Meister-Upgrades sind erst in der letzten Minute verfügbar. Du kannst mehrere Upgrades direkt hintereinander kaufen, solange deine Münzen reichen. Die Zeit pausiert bei der Auswahl. Gebühren zählen nicht als Münzen.</p>
@@ -1413,7 +1413,8 @@ function hasUpgrade(id){return game.upgrades.includes(id)}
 function awardPoints(n){const bonus=hasUpgrade('hero')&&n>0?Math.floor(n/5):0;game.heroBonus+=bonus;game.points+=n+bonus;return n+bonus}
 const UPGRADE_TIERS=[3,5,10,20,30];
 const tierNames={3:'Basis',5:'Normal',10:'Selten',20:'Legendär',30:'Meister'};
-function availableUpgrades(cost){return UPGRADE_CATALOG.filter(u=>u.cost===cost&&game.clock>=u.unlockAt&&!hasUpgrade(u.id)&&!(u.id==='helper'&&hasUpgrade('crew'))&&!(u.id==='muscle'&&(hasUpgrade('super')||hasUpgrade('stack')||hasUpgrade('bulk')))&&!(u.id==='stack'&&hasUpgrade('bulk'))&&!(u.id==='pocket'&&(hasUpgrade('magnet')||hasUpgrade('coinRadar')))&&!(u.id==='magnet'&&hasUpgrade('coinRadar')))}
+function remainingUpgrades(cost){return UPGRADE_CATALOG.filter(u=>u.cost===cost&&!hasUpgrade(u.id)&&!(u.id==='helper'&&hasUpgrade('crew'))&&!(u.id==='muscle'&&(hasUpgrade('super')||hasUpgrade('stack')||hasUpgrade('bulk')))&&!(u.id==='stack'&&hasUpgrade('bulk'))&&!(u.id==='pocket'&&(hasUpgrade('magnet')||hasUpgrade('coinRadar')))&&!(u.id==='magnet'&&hasUpgrade('coinRadar')))}
+function availableUpgrades(cost){return remainingUpgrades(cost).filter(u=>game.clock>=u.unlockAt)}
 function affordableTiers(){return UPGRADE_TIERS.filter(cost=>game.coins>=cost&&availableUpgrades(cost).length)}
 function carryingCapacity(){return hasUpgrade('bulk')?5:hasUpgrade('stack')?4:hasUpgrade('super')?3:hasUpgrade('muscle')?2:1}
 function movementMultiplier(carrying=false){return Math.min(2.8,(hasUpgrade('turbo')?1.15:1)*(hasUpgrade('super')?1.4:1)*(hasUpgrade('runner')?1.10:1)*(hasUpgrade('flash')?1.5:1)*(carrying&&hasUpgrade('carrySprint')?1.3:1)*(carrying&&hasUpgrade('bulk')?1.2:1))}
@@ -1431,15 +1432,27 @@ function offerForTier(cost,random=Math.random){
 function drawUpgradeShop(purchasedName=''){
  const cost=game.upgradeTier;
  $('upBalance').textContent='🪙 '+game.coins+' Münzen verfügbar';$('upPurchased').hidden=!purchasedName;$('upPurchased').textContent=purchasedName?'✓ '+purchasedName+' aktiviert – weitere Upgrades möglich':'';
- const tiers=affordableTiers();$('upTiers').replaceChildren();for(const n of tiers){
-  const b=document.createElement('button');b.type='button';b.textContent=tierNames[n]+' · '+n;b.title=tierNames[n]+' · '+n+' Münzen';
-  b.disabled=false;b.setAttribute('aria-pressed',String(n===cost));b.onclick=()=>{game.upgradeTier=n;drawUpgradeShop()};$('upTiers').append(b)
+ const tiers=affordableTiers(),available=availableUpgrades(cost),remaining=remainingUpgrades(cost);
+ $('upTiers').replaceChildren();for(const n of UPGRADE_TIERS){
+  const b=document.createElement('button');b.type='button';
+  const canBuy=tiers.includes(n),hasMore=remainingUpgrades(n).length>0;
+  b.dataset.state=canBuy?'available':hasMore?'locked':'complete';
+  b.textContent=(canBuy?'':hasMore?'🔒 ':'✓ ')+tierNames[n]+' · '+n;
+  b.title=canBuy?tierNames[n]+' · '+n+' Münzen':hasMore?'Vorschau der gesperrten Fähigkeiten':'Keine weiteren Fähigkeiten dieser Stufe';
+  b.setAttribute('aria-pressed',String(n===cost));b.onclick=()=>{game.upgradeTier=n;drawUpgradeShop()};$('upTiers').append(b)
  }
- $('upChoices').replaceChildren();for(const u of offerForTier(cost)){
-  const b=document.createElement('button');b.type='button';b.className='upCard';b.dataset.tier=String(u.cost);
+ const canBuy=tiers.includes(cost),preview=!canBuy;
+ const info=$('upPreviewStatus');info.hidden=false;
+ if(!remaining.length)info.textContent='Keine weiteren Fähigkeiten in dieser Stufe.';
+ else if(preview){const reasons=[];if(game.coins<cost)reasons.push('Noch '+(cost-game.coins)+' Münzen');if(!available.length)reasons.push(cost===30?'Meister-Upgrades erst in der letzten Spielminute':'Weitere Fähigkeiten werden später im Spiel freigeschaltet');info.textContent='🔒 '+reasons.join(' · ')}
+ else if(remaining.length>available.length)info.textContent='🔒 Später erreichbar: '+remaining.filter(u=>game.clock<u.unlockAt).map(u=>u.name).join(' · ');
+ else {info.hidden=true;info.textContent=''}
+ const list=$('upChoices');list.replaceChildren();list.dataset.preview=String(preview);
+ for(const u of preview?remaining:offerForTier(cost)){
+  const b=document.createElement(preview?'div':'button');if(!preview)b.type='button';b.className='upCard'+(preview?' lockedPreview':'');b.dataset.tier=String(u.cost);
   const a=u.artIndex%12,atlas=Math.floor(u.artIndex/12),x=(a%4)*100/3,y=Math.floor(a/4)*50;
-  b.innerHTML='<span class="uArt" aria-hidden="true"><span class="uIcon">'+u.icon+'</span><span class="uImage" data-atlas="'+atlas+'" style="--ax:'+x+'%;--ay:'+y+'%"></span></span><strong>'+u.name+'</strong><small>'+u.desc+'</small><b>🪙 '+u.cost+' Münzen</b>';
-  b.onclick=()=>buyUpgradeAndContinue(u.id);$('upChoices').append(b)
+  b.innerHTML='<span class="uArt" aria-hidden="true"><span class="uIcon">'+u.icon+'</span><span class="uImage" data-atlas="'+atlas+'" style="--ax:'+x+'%;--ay:'+y+'%"></span></span><strong>'+u.name+'</strong><small>'+u.desc+'</small><b>'+(preview?'🔒 ':'🪙 ')+u.cost+' Münzen</b>';
+  if(!preview)b.onclick=()=>buyUpgradeAndContinue(u.id);list.append(b)
  }
  $('upOwned').textContent=game.upgrades.length?'Aktiv: '+game.upgrades.map(id=>UPGRADE_CATALOG.find(u=>u.id===id).name).join(' · '):'';
 }
